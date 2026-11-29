@@ -23,7 +23,7 @@
 --
 -- REMPLACEMENT
 -- ------------
--- ', ' devient ', ' : c'est la ponctuation qui remplace l'incise dans la
+-- ' — ' devient ', ' : c'est la ponctuation qui remplace l'incise dans la
 -- quasi-totalité des cas. Un tiret résiduel sans espaces (rare, on le trouve
 -- dans un libellé composé) devient un tiret simple.
 --
@@ -33,32 +33,32 @@
 
 -- --- Conseils déjà émis --------------------------------------------------
 UPDATE recommendations
-   SET content = replace(replace(content, ', ', ', '), '-', '-')
+   SET content = replace(replace(content, ' — ', ', '), '—', '-')
  WHERE content LIKE '%' || chr(8212) || '%';
 
 -- --- Base de connaissance pilotable --------------------------------------
 UPDATE recommendation_arbitration
-   SET synthesis = replace(replace(synthesis, ', ', ', '), '-', '-')
+   SET synthesis = replace(replace(synthesis, ' — ', ', '), '—', '-')
  WHERE synthesis LIKE '%' || chr(8212) || '%';
 
 UPDATE knowledge_rules
-   SET proposed_action = replace(replace(proposed_action, ', ', ', '), '-', '-')
+   SET proposed_action = replace(replace(proposed_action, ' — ', ', '), '—', '-')
  WHERE proposed_action LIKE '%' || chr(8212) || '%';
 
 UPDATE knowledge_rules
-   SET condition_text = replace(replace(condition_text, ', ', ', '), '-', '-')
+   SET condition_text = replace(replace(condition_text, ' — ', ', '), '—', '-')
  WHERE condition_text LIKE '%' || chr(8212) || '%';
 
 UPDATE correlation_rules
-   SET extra_recommendation = replace(replace(extra_recommendation, ', ', ', '), '-', '-')
+   SET extra_recommendation = replace(replace(extra_recommendation, ' — ', ', '), '—', '-')
  WHERE extra_recommendation LIKE '%' || chr(8212) || '%';
 
 UPDATE disease_knowledge
-   SET display_name        = replace(replace(display_name, ', ', ', '), '-', '-'),
-       symptoms            = replace(replace(symptoms, ', ', ', '), '-', '-'),
-       favorable_conditions = replace(replace(favorable_conditions, ', ', ', '), '-', '-'),
-       treatment           = replace(replace(treatment, ', ', ', '), '-', '-'),
-       prevention          = replace(replace(prevention, ', ', ', '), '-', '-')
+   SET display_name        = replace(replace(display_name, ' — ', ', '), '—', '-'),
+       symptoms            = replace(replace(symptoms, ' — ', ', '), '—', '-'),
+       favorable_conditions = replace(replace(favorable_conditions, ' — ', ', '), '—', '-'),
+       treatment           = replace(replace(treatment, ' — ', ', '), '—', '-'),
+       prevention          = replace(replace(prevention, ' — ', ', '), '—', '-')
  WHERE display_name         LIKE '%' || chr(8212) || '%'
     OR symptoms             LIKE '%' || chr(8212) || '%'
     OR favorable_conditions LIKE '%' || chr(8212) || '%'
@@ -66,11 +66,11 @@ UPDATE disease_knowledge
     OR prevention           LIKE '%' || chr(8212) || '%';
 
 UPDATE disease_risk_condition
-   SET label = replace(replace(label, ', ', ', '), '-', '-')
+   SET label = replace(replace(label, ' — ', ', '), '—', '-')
  WHERE label LIKE '%' || chr(8212) || '%';
 
 UPDATE crop_stage_requirement
-   SET label = replace(replace(label, ', ', ', '), '-', '-')
+   SET label = replace(replace(label, ' — ', ', '), '—', '-')
  WHERE label LIKE '%' || chr(8212) || '%';
 
 -- --- Alertes et notifications --------------------------------------------
@@ -78,13 +78,13 @@ UPDATE crop_stage_requirement
 -- normalisé ici pour la même raison, et pour la même raison seulement : la
 -- cohérence typographique de ce qui s'affiche.
 UPDATE alerts
-   SET message = replace(replace(message, ', ', ', '), '-', '-')
+   SET message = replace(replace(message, ' — ', ', '), '—', '-')
  WHERE message LIKE '%' || chr(8212) || '%';
 
 UPDATE notification_outbox
-   SET subject = replace(replace(subject, ', ', ', '), '-', '-')
+   SET subject = replace(replace(subject, ' — ', ', '), '—', '-')
  WHERE subject LIKE '%' || chr(8212) || '%';
 
 UPDATE notification_outbox
-   SET body = replace(replace(body, ', ', ', '), '-', '-')
+   SET body = replace(replace(body, ' — ', ', '), '—', '-')
  WHERE body LIKE '%' || chr(8212) || '%';

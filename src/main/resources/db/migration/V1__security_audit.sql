@@ -1,5 +1,5 @@
 -- ============================================================
--- V1, Socle SÉCURITÉ, AUTH, AUDIT, IDEMPOTENCY
+-- V1 — Socle SÉCURITÉ, AUTH, AUDIT, IDEMPOTENCY
 -- Aligné exactement sur les entités JPA (ddl-auto: validate).
 -- Convention d'ID :
 --   * @IdGeneration (Snowflake, fourni par l'app)  -> BIGINT

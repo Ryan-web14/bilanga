@@ -1,5 +1,5 @@
 -- ============================================================
--- V16, Champs métier manquants et géolocalisation
+-- V16 — Champs métier manquants et géolocalisation
 --
 -- Ces colonnes ne sont pas des formulaires de plus : ce sont les entrées qui
 -- manquaient à des calculs que le système ne pouvait pas faire.
@@ -9,7 +9,7 @@
 --                            voisinage, ni carte.
 --   · irrigation_type      : le moteur conseille « irriguer » sans savoir si
 --                            c'est possible. Sur une parcelle pluviale, ce
---                            conseil est inapplicable, et un conseil
+--                            conseil est inapplicable — et un conseil
 --                            inapplicable est ce qui fait qu'un exploitant
 --                            cesse de lire les recommandations.
 --   · cycle_duration_days  : permet de DÉDUIRE le stade de croissance au lieu
@@ -17,7 +17,7 @@
 --                            périme en silence et tout le moteur agronomique
 --                            raisonne sur un stade faux.
 --   · temperature_sol      : la colonne « temperature » est comparée aux seuils
---                            tempMin/tempMax de la culture, c'est donc l'air.
+--                            tempMin/tempMax de la culture — c'est donc l'air.
 --                            Elle n'est PAS renommée ici (le contrat d'API et la
 --                            feature map du microservice d'inférence en
 --                            dépendent) ; on ajoute la mesure du sol, qui
@@ -29,7 +29,7 @@
 -- ============================================================
 
 -- ------------------------------------------------------------
--- 1. plots, géolocalisation, irrigation, référence lisible
+-- 1. plots — géolocalisation, irrigation, référence lisible
 -- ------------------------------------------------------------
 ALTER TABLE plots ADD COLUMN IF NOT EXISTS latitude        DOUBLE PRECISION;
 ALTER TABLE plots ADD COLUMN IF NOT EXISTS longitude       DOUBLE PRECISION;
@@ -67,7 +67,7 @@ CREATE INDEX IF NOT EXISTS idx_plots_coordinates
     ON plots (latitude, longitude) WHERE latitude IS NOT NULL AND longitude IS NOT NULL;
 
 -- ------------------------------------------------------------
--- 2. crops, cycle cultural, densité, traçabilité du lot
+-- 2. crops — cycle cultural, densité, traçabilité du lot
 -- ------------------------------------------------------------
 ALTER TABLE crops ADD COLUMN IF NOT EXISTS expected_harvest_date DATE;
 ALTER TABLE crops ADD COLUMN IF NOT EXISTS cycle_duration_days   INTEGER;
@@ -89,7 +89,7 @@ CREATE INDEX IF NOT EXISTS idx_crops_seed_lot
     ON crops (seed_lot) WHERE seed_lot IS NOT NULL;
 
 -- ------------------------------------------------------------
--- 3. sensor_readings, mesures complémentaires
+-- 3. sensor_readings — mesures complémentaires
 --
 -- « temperature » reste la température de l'AIR : c'est elle que les moteurs
 -- confrontent aux seuils tempMin/tempMax de la culture, et elle que le
@@ -106,7 +106,7 @@ COMMENT ON COLUMN sensor_readings.temperature_sol IS
     'Température du SOL (°C). Commande la germination et la tubérisation du manioc.';
 
 -- Bornes larges, comme en V11 : le contrôle fin appartient à PlausibilityChecker,
--- qui marque le relevé sans le refuser, la trace de la panne a de la valeur.
+-- qui marque le relevé sans le refuser — la trace de la panne a de la valeur.
 ALTER TABLE sensor_readings ADD CONSTRAINT chk_readings_temperature_sol
     CHECK (temperature_sol IS NULL OR (temperature_sol >= -100 AND temperature_sol <= 200));
 
@@ -121,7 +121,7 @@ ALTER TABLE sensor_readings ADD CONSTRAINT chk_readings_signal_strength
     CHECK (signal_strength IS NULL OR (signal_strength >= -150 AND signal_strength <= 0));
 
 -- ------------------------------------------------------------
--- 4. iot_devices, gestion de parc
+-- 4. iot_devices — gestion de parc
 -- ------------------------------------------------------------
 ALTER TABLE iot_devices ADD COLUMN IF NOT EXISTS last_seen_at     TIMESTAMP;
 ALTER TABLE iot_devices ADD COLUMN IF NOT EXISTS firmware_version VARCHAR(40);
@@ -147,7 +147,7 @@ CREATE INDEX IF NOT EXISTS idx_devices_last_seen
     ON iot_devices (last_seen_at);
 
 -- ------------------------------------------------------------
--- 5. alerts / recommendations, de l'information à l'action
+-- 5. alerts / recommendations — de l'information à l'action
 --
 -- Une alerte sans responsable désigné n'est traitée par personne, et un conseil
 -- sans échéance n'engage à rien. Le cycle de vie existait (V8, V13) ; il lui

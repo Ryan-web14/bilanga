@@ -1,11 +1,11 @@
 -- ============================================================
--- V2, Schéma MÉTIER agricole (projet BILANGA)
+-- V2 — Schéma MÉTIER agricole (projet BILANGA)
 -- Dépend de V1 (référence users(id)).
 -- PK en BIGINT (générateur Snowflake @IdGeneration).
 -- ============================================================
 
 -- ============================================================
--- DOMAINE FARM, parcelles et cultures
+-- DOMAINE FARM — parcelles et cultures
 -- ============================================================
 CREATE TABLE IF NOT EXISTS plots (
                                      id          BIGINT PRIMARY KEY,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS crops (
 );
 
 -- ============================================================
--- DOMAINE IOT, capteurs et mesures
+-- DOMAINE IOT — capteurs et mesures
 -- ============================================================
 CREATE TABLE IF NOT EXISTS iot_devices (
                                            id            BIGINT PRIMARY KEY,
@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS observations (
 );
 
 -- ============================================================
--- DOMAINE KNOWLEDGE, base de connaissance
+-- DOMAINE KNOWLEDGE — base de connaissance
 -- ============================================================
 CREATE TABLE IF NOT EXISTS crop_requirement (
                                                 id                    BIGINT PRIMARY KEY,
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS correlation_rules (
 );
 
 -- ============================================================
--- DOMAINE DIAGNOSIS, résultats
+-- DOMAINE DIAGNOSIS — résultats
 -- ============================================================
 CREATE TABLE IF NOT EXISTS ai_models (
                                          id              BIGINT PRIMARY KEY,
