@@ -83,8 +83,8 @@ public class AlertServiceImpl implements AlertService {
                 .count();
 
         // Un diagnostic peu fiable ne conclut rien : il ne doit ni lever d'alerte,
-        // ni servir de motif pour en refermer une. L'exploitant se déplacerait —
-        // ou cesserait de se déplacer — sur la foi d'une conclusion que le
+        // ni servir de motif pour en refermer une. L'exploitant se déplacerait -
+        // ou cesserait de se déplacer, sur la foi d'une conclusion que le
         // système lui-même ne soutient pas.
         if (!reliable) {
             return;
@@ -192,7 +192,7 @@ public class AlertServiceImpl implements AlertService {
     }
 
     /**
-     * La situation dure. On ne crée pas de doublon — c'était déjà le cas — mais
+     * La situation dure. On ne crée pas de doublon, c'était déjà le cas, mais
      * on ne se contente plus de l'ignorer : l'alerte est datée à nouveau, et si
      * elle reste sans acquittement au fil des reconstats, elle monte d'un niveau.
      * Une alerte ignorée qui reste au même rang finit par se confondre avec le
@@ -392,7 +392,7 @@ public class AlertServiceImpl implements AlertService {
 
     /**
      * Une alerte résolue est définitive, et on n'acquitte pas deux fois.
-     * Sans ce contrôle, réacquitter écrasait la date d'acquittement d'origine —
+     * Sans ce contrôle, réacquitter écrasait la date d'acquittement d'origine -
      * la trace de qui avait pris la main en premier était perdue.
      */
     private void transitionTo(Alert alert, AlertStatus target) {

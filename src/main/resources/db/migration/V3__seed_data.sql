@@ -1,5 +1,5 @@
 -- ============================================================
--- V2 — Données de référence de la base de connaissance
+-- V2, Données de référence de la base de connaissance
 -- Codes maladie NORMALISÉS (sans préfixe de culture) : le
 -- backend retire le préfixe "Xxx___" avant de chercher ici.
 -- IDs explicites (générateur custom non utilisé pour le seed).

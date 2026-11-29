@@ -15,7 +15,7 @@ import java.util.List;
  * <p><strong>Ce que cela permet de voir.</strong> Une parcelle n'est pas une suite de
  * campagnes indépendantes : ce qui y a poussé l'an dernier conditionne ce qui y pousse
  * cette année. Le système stockait toutes les campagnes sans jamais les présenter comme
- * une <em>suite</em> — impossible donc de repérer une monoculture, un sol laissé nu six
+ * une <em>suite</em>, impossible donc de repérer une monoculture, un sol laissé nu six
  * mois, ou un rendement qui décroche d'une campagne à l'autre.
  *
  * <p>Aucune donnée nouvelle n'a été nécessaire : tout se dérive de l'ordre des dates de
@@ -31,7 +31,7 @@ public class PlotSuccession {
     private String plotName;
     private String plotCode;
 
-    /** Nombre de campagnes retenues — les erreurs de saisie sont exclues. */
+    /** Nombre de campagnes retenues, les erreurs de saisie sont exclues. */
     private Integer campaignCount;
 
     /** De la plus récente à la plus ancienne. */
@@ -51,7 +51,7 @@ public class PlotSuccession {
      *
      * <p>Signal agronomique réel : la monoculture épuise le sol et concentre les
      * ravageurs spécifiques d'une espèce. Le système dispose de l'information depuis
-     * toujours — il ne la disait à personne.
+     * toujours, il ne la disait à personne.
      */
     private List<String> monocultureWarnings;
 
@@ -73,7 +73,7 @@ public class PlotSuccession {
      *
      * @param daysSincePrevious jours écoulés depuis la fin de la campagne précédente ;
      *                          {@code null} sur la plus ancienne. Négatif si les deux se
-     *                          chevauchent — cas possible sur des données héritées, et
+     *                          chevauchent, cas possible sur des données héritées, et
      *                          signalé plutôt qu'écrasé
      */
     @AllArgsConstructor
@@ -92,7 +92,7 @@ public class PlotSuccession {
          * Fin retenue pour le calcul des intervalles.
          *
          * <p>{@code actualEndDate} si la campagne a été close proprement, sinon
-         * {@code expectedHarvestDate} — et {@code endDateIsEstimated} le dit.
+         * {@code expectedHarvestDate}, et {@code endDateIsEstimated} le dit.
          */
         private LocalDate endDate;
 
@@ -110,7 +110,7 @@ public class PlotSuccession {
         private String closureReason;
         private String closureReasonLabel;
 
-        /** Vrai si la campagne a effectivement produit — voir {@code CropClosureReason}. */
+        /** Vrai si la campagne a effectivement produit, voir {@code CropClosureReason}. */
         private Boolean harvested;
 
         private Double plantedArea;
@@ -138,7 +138,7 @@ public class PlotSuccession {
         private LocalDate to;
         private Integer days;
 
-        /** Culture qui précédait — le précédent cultural, information agronomique. */
+        /** Culture qui précédait, le précédent cultural, information agronomique. */
         private String previousCrop;
         private String nextCrop;
     }

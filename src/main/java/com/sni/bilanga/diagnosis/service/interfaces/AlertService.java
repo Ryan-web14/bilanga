@@ -44,14 +44,14 @@ public interface AlertService {
     AlertResponse assign(Long id, Long userId, java.time.Instant dueAt);
 
     /**
-     * Lève — ou referme — une alerte de panne matérielle.
+     * Lève, ou referme, une alerte de panne matérielle.
      *
      * <p>Distincte des alertes agronomiques : elle s'adresse au technicien et
      * dit quelle sonde changer, non ce qu'il faudrait faire au champ. Les mêler
      * conduirait chacun à filtrer celles de l'autre.
      *
      * @param deviceKey identifiant technique du boîtier, qui compose l'empreinte
-     *                  de déduplication — une sonde en panne depuis trois jours
+     *                  de déduplication, une sonde en panne depuis trois jours
      *                  produit une alerte, pas trois cents
      * @param faulty    faux lorsque la panne a cessé : l'alerte est alors
      *                  refermée, sans quoi une sonde remplacée laisserait un

@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * diagnostics. Les deux se jouent sur des comparaisons d'une ligne, exactement
  * le genre de code qu'une relecture valide à tort.
  */
-@DisplayName("PlausibilityChecker — le physiquement possible, pas l'agronomiquement souhaitable")
+@DisplayName("PlausibilityChecker, le physiquement possible, pas l'agronomiquement souhaitable")
 class PlausibilityCheckerTest {
 
     private final PlausibilityChecker checker = new PlausibilityChecker();
@@ -72,7 +72,7 @@ class PlausibilityCheckerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Bornes encadrées — la valeur limite est ACCEPTÉE")
+    @DisplayName("Bornes encadrées, la valeur limite est ACCEPTÉE")
     class BoundedRanges {
 
         @ParameterizedTest(name = "pH {0} → plausible ? {1}")
@@ -113,7 +113,7 @@ class PlausibilityCheckerTest {
         }
 
         @Test
-        @DisplayName("65 °C passe pour l'air et échoue pour le sol — ce sont deux bornes distinctes")
+        @DisplayName("65 °C passe pour l'air et échoue pour le sol, ce sont deux bornes distinctes")
         void soilBoundIsStricterThanAir() {
             SensorReading air = new SensorReading();
             air.setTemperature(65d);
@@ -140,7 +140,7 @@ class PlausibilityCheckerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Mesures sans maximum — seul le négatif est impossible")
+    @DisplayName("Mesures sans maximum, seul le négatif est impossible")
     class NonNegativeOnly {
 
         /**

@@ -12,15 +12,15 @@ import java.util.Set;
  * Écriture d'une série agrégée au format CSV.
  *
  * <p><strong>Pourquoi le CSV.</strong> Une courbe affichée dans un tableau de
- * bord ne se vérifie pas. En annexe d'un mémoire — ou entre les mains d'un
- * agronome — les données brutes valent la démonstration : elles se recalculent.
+ * bord ne se vérifie pas. En annexe d'un mémoire, ou entre les mains d'un
+ * agronome, les données brutes valent la démonstration : elles se recalculent.
  * Un tableur les ouvre sans outil ni compte.
  *
  * <p><strong>Point-virgule et virgule décimale.</strong> Un tableur configuré en
  * français attend le point-virgule comme séparateur de colonnes, parce que la
  * virgule y est le séparateur décimal. Livrer un CSV « standard » à virgules
  * produit un fichier dont toutes les valeurs atterrissent dans la première
- * colonne — techniquement conforme, pratiquement inutilisable.
+ * colonne, techniquement conforme, pratiquement inutilisable.
  */
 public final class CsvSeriesWriter {
 

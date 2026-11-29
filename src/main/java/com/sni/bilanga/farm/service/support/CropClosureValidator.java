@@ -39,7 +39,7 @@ public class CropClosureValidator {
      * Une campagne déjà close ne se referme pas.
      *
      * <p>Sans ce contrôle, une seconde clôture écraserait {@code closedAt},
-     * {@code closureReason} et — le plus grave — le <strong>bilan figé</strong>, qui
+     * {@code closureReason} et, le plus grave, le <strong>bilan figé</strong>, qui
      * n'est censé être écrit qu'une seule fois. Tout l'intérêt d'un instantané est
      * qu'il ne bouge plus ; le réécrire en ferait un total mis en cache, c'est-à-dire
      * exactement ce que le contrat de {@code MarginCalculator} interdit.
@@ -62,7 +62,7 @@ public class CropClosureValidator {
      * {@code RECOLTE_NORMALE} signale un problème agronomique à chercher, le même
      * rendement nul après {@code PERTE_CLIMATIQUE} ne signale que la météo. Sans motif,
      * comparer deux campagnes revient à comparer deux chiffres dont on ignore ce qu'ils
-     * mesurent — et c'est précisément le défaut que la clôture riche corrige.
+     * mesurent, et c'est précisément le défaut que la clôture riche corrige.
      */
     private void requireReason(CropClosureReason reason) {
         if (reason == null) {
@@ -79,7 +79,7 @@ public class CropClosureValidator {
      * <p>Les deux erreurs sont symétriques mais pas de même nature. Une fin antérieure
      * à la plantation est une incohérence pure. Une fin dans le futur est plus
      * insidieuse : elle passerait les contrôles de base, puis ferait apparaître la
-     * campagne comme close alors qu'elle pousse encore — et le bilan figé compterait
+     * campagne comme close alors qu'elle pousse encore, et le bilan figé compterait
      * des récoltes qui n'ont pas eu lieu.
      */
     private void requireCoherentEndDate(Crop crop, LocalDate actualEndDate) {

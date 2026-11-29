@@ -55,7 +55,7 @@ public class CropController {
      * Calendrier cultural : les stades franchis et ceux <strong>à venir</strong>.
      *
      * <p>La seule vue du système qui <em>annonce</em> au lieu de constater. Tout le
-     * reste est réactif par construction — une mesure, un symptôme, un écart. Ici,
+     * reste est réactif par construction, une mesure, un symptôme, un écart. Ici,
      * « floraison attendue dans neuf jours, prévoyez le traitement préventif ».
      *
      * <p>⚠️ {@code limitation} est toujours renseigné et doit être affiché à côté
@@ -71,7 +71,7 @@ public class CropController {
     /**
      * Clôture riche : date de fin réelle, motif, et bilan économique <strong>figé</strong>.
      *
-     * <p>S'ajoute à {@code DELETE /crops/{id}}, qui reste inchangé — celui-ci se
+     * <p>S'ajoute à {@code DELETE /crops/{id}}, qui reste inchangé, celui-ci se
      * contente de passer le statut à {@code TERMINEE} sans dire ni quand ni pourquoi, ni
      * ce que la campagne a rapporté. Casser une route n'étant pas additif, les deux
      * coexistent : le {@code DELETE} archive, ce {@code POST} clôt.
@@ -84,7 +84,7 @@ public class CropController {
      * <p>Non rejouable : une seconde clôture répond <strong>400</strong>. Un bilan figé
      * qu'on réécrirait ne serait plus un bilan figé.
      *
-     * <p>⚠️ Expose des marges — à masquer sur {@code HARVEST:READ} côté client, comme
+     * <p>⚠️ Expose des marges, à masquer sur {@code HARVEST:READ} côté client, comme
      * {@code /plots/{id}/economics}.
      */
     @PostMapping("/{id}/close")
@@ -103,8 +103,8 @@ public class CropController {
      * <p><strong>Les deux côte à côte, et c'est le point.</strong>
      * {@code MarginCalculator} pose que rien n'est stocké, au motif qu'« un total en
      * cache diverge dès la première correction de saisie, et personne ne sait plus lequel
-     * croire ». La réponse n'est pas de renoncer au figé — un bilan de campagne qui bouge
-     * n'est pas un bilan de campagne — mais de rendre les deux, datés, avec leur écart
+     * croire ». La réponse n'est pas de renoncer au figé, un bilan de campagne qui bouge
+     * n'est pas un bilan de campagne, mais de rendre les deux, datés, avec leur écart
      * expliqué. Le chiffre arrêté est la référence ; l'écart <em>devient</em> le signal
      * d'audit.
      *
@@ -129,7 +129,7 @@ public class CropController {
      * permet de lire « 2 300 kg/ha contre 1 900 l'an dernier » comme une information et
      * non comme un artefact.
      *
-     * <p>Porte sur les bilans <strong>figés</strong> des deux campagnes — c'est ce qui
+     * <p>Porte sur les bilans <strong>figés</strong> des deux campagnes, c'est ce qui
      * rend la comparaison stable. Les recalculer à chaque appel les ferait bouger dès
      * qu'une récolte est saisie, et deux consultations donneraient des écarts différents.
      *
@@ -148,13 +148,13 @@ public class CropController {
     /**
      * Journal des révisions d'une campagne, du plus récent au plus ancien.
      *
-     * <p>Les entrées d'effacement — {@code before} renseigné vers {@code after: null} —
+     * <p>Les entrées d'effacement, {@code before} renseigné vers {@code after: null} -
      * résultent d'un {@code clearFields} <strong>explicite</strong>. La mise à jour est
      * partielle : un champ absent n'est plus touché, et ne produit donc plus d'entrée.
      * {@code changeCount} permet de replier les entrées volumineuses.
      *
-     * <p>{@code humanAction: false} distingue les {@code STADE_RECALCULE} — le temps qui
-     * passe, non une décision — des vraies modifications. Les afficher au même rang
+     * <p>{@code humanAction: false} distingue les {@code STADE_RECALCULE}, le temps qui
+     * passe, non une décision, des vraies modifications. Les afficher au même rang
      * ferait porter à un utilisateur des changements qui ne sont pas les siens.
      */
     @GetMapping("/{id}/journal")
@@ -163,7 +163,7 @@ public class CropController {
     }
 
     /**
-     * Sur quoi le moteur agronomique juge cette campagne — stade par stade.
+     * Sur quoi le moteur agronomique juge cette campagne, stade par stade.
      *
      * <p><strong>Le manque comblé.</strong> Le système compare chaque mesure à des seuils
      * et en tire un conseil ; l'exploitant voyait le conseil et jamais le seuil. Quand le
@@ -172,7 +172,7 @@ public class CropController {
      *
      * <p><strong>{@code origin} est le champ à afficher.</strong> {@code GENERALE} = seuil
      * de la culture ; {@code STADE} = propre à cette phase. C'est ce qui explique qu'une
-     * même mesure déclenche un conseil à un stade et pas à un autre — sans quoi le
+     * même mesure déclenche un conseil à un stade et pas à un autre, sans quoi le
      * système paraît changer d'avis.
      *
      * <p>Tous les stades sont rendus, futurs compris : lire les seuils à venir permet
@@ -198,7 +198,7 @@ public class CropController {
      * <p><strong>Seule {@code plantingDate} est obligatoire</strong> ; tout le reste est
      * repris, et chaque champ envoyé surcharge la source.
      *
-     * <p>⚠️ {@code seedLot} n'est <strong>jamais</strong> repris — un lot est consommé, et
+     * <p>⚠️ {@code seedLot} n'est <strong>jamais</strong> repris, un lot est consommé, et
      * le reporter serait un mensonge de traçabilité. Prévoyez le champ dans le formulaire
      * de clonage, vide, avec la mention de son usage.
      *
@@ -221,10 +221,10 @@ public class CropController {
      * ({@code /interventions}) et ce qu'il conseille ({@code /recommendations}), jamais
      * ce qui était prévu. Sans lui, une opération oubliée est indiscernable d'une
      * opération jamais planifiée, et le coût d'une campagne ne se connaît qu'après la
-     * récolte — trop tard pour arbitrer.
+     * récolte, trop tard pour arbitrer.
      *
      * <p><strong>Deux natures de rapprochement, à distinguer visuellement.</strong>
-     * {@code matchConfirmed: true} est un fait — quelqu'un l'a validé. {@code false} est
+     * {@code matchConfirmed: true} est un fait, quelqu'un l'a validé. {@code false} est
      * une <em>hypothèse</em> du système, recalculée à chaque appel : elle peut changer si
      * une date est corrigée ou une intervention saisie après coup. Les afficher au même
      * rang ferait passer une inférence pour un constat.
@@ -257,7 +257,7 @@ public class CropController {
                 "Opération ajoutée à l'itinéraire.", cropService.addOperation(id, request)));
     }
 
-    /** Remplacement complet de l'opération — non partiel, contrairement à {@code PUT /crops/{id}}. */
+    /** Remplacement complet de l'opération, non partiel, contrairement à {@code PUT /crops/{id}}. */
     @PutMapping("/{id}/itinerary/{operationId}")
     public ResponseEntity<ApiResponse<PlannedOperationResponse>> updateOperation(
             @PathVariable Long id, @PathVariable Long operationId,
@@ -271,7 +271,7 @@ public class CropController {
      * Suppression <strong>réelle</strong>, comme pour les interventions et les récoltes.
      *
      * <p>Une opération planifiée par erreur fausse le coût prévisionnel et le taux de
-     * réalisation — les deux chiffres qui font la valeur de l'itinéraire. L'archiver
+     * réalisation, les deux chiffres qui font la valeur de l'itinéraire. L'archiver
      * reviendrait à conserver une erreur dans un calcul.
      */
     @DeleteMapping("/{id}/itinerary/{operationId}")
@@ -291,7 +291,7 @@ public class CropController {
      * appariement recalculé disparaît dès que la donnée s'améliore.
      *
      * <p>{@code interventionId} <strong>omis ou nul</strong> défait la confirmation et
-     * rend l'opération à l'inférence — sans quoi une erreur de saisie serait définitive.
+     * rend l'opération à l'inférence, sans quoi une erreur de saisie serait définitive.
      */
     @PostMapping("/{id}/itinerary/{operationId}/match")
     public ResponseEntity<ApiResponse<PlannedOperationResponse>> confirmMatch(

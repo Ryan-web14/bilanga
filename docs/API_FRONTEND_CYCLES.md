@@ -1,8 +1,8 @@
-# API Bilanga — Cycles de culture & historique des mesures
+# API Bilanga, Cycles de culture & historique des mesures
 
 > **Public** : Rolle (React) et toute personne qui consomme l'API.
 > **Établi le 2026-07-30.** Complément de **`API_FRONTEND.md`**, qui reste la
-> référence pour tout le reste — enveloppe `ApiResponse`, pagination `data.data`,
+> référence pour tout le reste, enveloppe `ApiResponse`, pagination `data.data`,
 > identifiants sérialisés en chaînes, codes d'erreur, authentification.
 >
 > Ce document couvre **sept routes neuves** et **un changement de comportement**
@@ -40,7 +40,7 @@ n'envoyait que la variété effaçait la surface plantée, la densité, le lot d
 et la date de plantation. Silencieusement : `200 OK`, aucune erreur, aucune trace.
 
 **Pourquoi c'était grave, et pas seulement gênant.** `plantedArea` conditionne
-`yieldPerHectare` et `marginPerHectare` — les deux seuls chiffres comparables entre
+`yieldPerHectare` et `marginPerHectare` : les deux seuls chiffres comparables entre
 parcelles. Une mise à jour partielle rendait donc la campagne incomparable, et
 `/plots/{id}/economics` affichait `null` **des semaines plus tard**, sans que rien ne
 relie l'effet à sa cause.
@@ -53,14 +53,14 @@ PUT /sni/api/v1/crops/7
 { "plotId": "42", "cropName": "TOMATE", "variety": "Marmande" }
 ```
 
-**Si vous envoyez l'objet complet** — le cas d'un formulaire — **rien ne change pour
+**Si vous envoyez l'objet complet** : le cas d'un formulaire, **rien ne change pour
 vous** : tous les champs sont renseignés, donc tous s'appliquent, exactement comme
 avant.
 
 ### Effacer un champ : `clearFields`
 
 En JSON, un champ *absent* et un champ *`null`* sont indiscernables. Sans mécanisme
-dédié, la règle ci-dessus rendrait tout effacement impossible — on aurait troqué une
+dédié, la règle ci-dessus rendrait tout effacement impossible, on aurait troqué une
 perte de données silencieuse contre une donnée indélébile.
 
 ```jsonc
@@ -76,7 +76,7 @@ PUT /sni/api/v1/crops/7
 `expectedHarvestDate`, `plantedArea`, `plantDensity`, `seedLot`, `growthStage`.
 
 - Insensible à la casse et aux espaces.
-- **Un nom inconnu répond 400**, il n'est jamais ignoré — un effacement qui n'a pas
+- **Un nom inconnu répond 400**, il n'est jamais ignoré, un effacement qui n'a pas
   lieu et ne le dit pas serait le défaut qu'on vient de corriger, en sens inverse.
 - Un champ à la fois renseigné **et** listé finit **vidé** : l'intention explicite
   l'emporte sur la valeur.
@@ -96,7 +96,7 @@ PUT /sni/api/v1/crops/7
 
 > **Le chaînon manquant de l'historique.** `GET /plots/{id}/history` rend des
 > intervalles agrégés : un point de courbe porte un `bucket`, un décompte et des
-> min/moy/max — mais **ni `readingId` ni `diagnosticId`**. Cliquer sur un creux
+> min/moy/max, mais **ni `readingId` ni `diagnosticId`**. Cliquer sur un creux
 > d'humidité du 12 mars ne menait nulle part, alors que c'est exactement le geste qu'on
 > fait pour comprendre un incident.
 
@@ -112,7 +112,7 @@ PUT /sni/api/v1/crops/7
 **Le système ne conclut pas à chaque relevé.** Entre le régulateur (intervalle minimal
 de 5 minutes + aucune variation), `SONDE_DEFAILLANTE`, `CONTEXTE_ABSENT` et
 `ML_INDISPONIBLE`, **un boîtier qui émet toutes les 30 secondes laisse 9 relevés sur 10
-sans aucun diagnostic** — le relevé étant conservé dans tous les cas.
+sans aucun diagnostic**, le relevé étant conservé dans tous les cas.
 
 C'est le cas **nominal**, pas l'exception. D'où deux notions distinctes, exposées
 séparément dans `alignment` :
@@ -120,7 +120,7 @@ séparément dans `alignment` :
 | `alignment` | Signification | Fréquence |
 |---|---|---|
 | `SUR_CE_RELEVE` | Le diagnostic a été **produit par** ces mesures | rare |
-| `EN_VIGUEUR` | Le diagnostic est le **dernier antérieur** — celui qui s'affichait alors. `diagnosticAgeMinutes` en donne l'âge | **le cas ordinaire** |
+| `EN_VIGUEUR` | Le diagnostic est le **dernier antérieur** : celui qui s'affichait alors. `diagnosticAgeMinutes` en donne l'âge | **le cas ordinaire** |
 | `AUCUN` | Aucune conclusion n'existait | fréquent |
 
 **Les confondre attribuerait à une mesure une conclusion qu'elle n'a pas produite.**
@@ -177,13 +177,13 @@ Affichez la nuance : « diagnostic issu de ce relevé » ou « diagnostic en vig
 - **`offsetMinutes` est signé** : négatif si le relevé précède l'instant demandé,
   positif s'il le suit. « 40 minutes plus tôt » et « 40 minutes plus tard » ne se valent
   pas quand on cherche la cause d'un événement.
-- **À écart égal, le passé gagne** — déterministe : deux appels identiques rendent le
+- **À écart égal, le passé gagne** : déterministe : deux appels identiques rendent le
   même relevé.
 - **`readingSelection: "AUCUN"`** ⇒ `reading`, `nowWouldConclude` et `differences` sont
   vides. Ce n'est **pas** une erreur : la parcelle ne transmettait pas, ou l'écart
   dépasse la tolérance. `limitation` invite à élargir `toleranceMinutes`.
 - **`differences` vide avec `alignment: "AUCUN"`** ne veut **pas** dire « rien n'a
-  changé » : il n'y avait rien à comparer. `limitation` le dit explicitement — ne
+  changé » : il n'y avait rien à comparer. `limitation` le dit explicitement, ne
   l'affichez pas comme une comparaison réussie.
 - **Une mesure absente est omise** de `measures`, jamais rendue à zéro : un boîtier ne
   porte pas forcément toutes les sondes, et « pH 0 » se lirait comme une acidité extrême.
@@ -194,7 +194,7 @@ Affichez la nuance : « diagnostic issu de ce relevé » ou « diagnostic en vig
 > présenter au même rang ferait passer une reconstitution pour un enregistrement.
 >
 > En particulier : **le modèle d'image n'est jamais rappelé**. Sur un relevé sans
-> diagnostic, seuls les moteurs agronomiques déterministes tournent — le modèle a pu
+> diagnostic, seuls les moteurs agronomiques déterministes tournent, le modèle a pu
 > être réentraîné depuis, et le rejouer mêlerait deux variables.
 
 ---
@@ -214,7 +214,7 @@ Affichez la nuance : « diagnostic issu de ce relevé » ou « diagnostic en vig
 POST /sni/api/v1/crops/7/close
 {
   "reason": "RECOLTE_NORMALE",           // OBLIGATOIRE
-  "actualEndDate": "2026-08-19",         // facultatif — aujourd'hui à défaut
+  "actualEndDate": "2026-08-19",         // facultatif, aujourd'hui à défaut
   "note": "Rendement conforme, deux rangs perdus à la grêle du 12 juin."
 }
 ```
@@ -235,7 +235,7 @@ revient à comparer deux chiffres dont on ignore ce qu'ils mesurent.
 | `PERTE_RAVAGEURS` | ❌ | |
 | `ABANDON` | ❌ | Non récoltée, laissée en place |
 | `RETOURNEE` | ❌ | Sol retravaillé |
-| `ERREUR_DE_SAISIE` | ❌ | ⚠️ **La seule à exclure de l'historique** — la campagne n'a jamais existé |
+| `ERREUR_DE_SAISIE` | ❌ | ⚠️ **La seule à exclure de l'historique** : la campagne n'a jamais existé |
 
 La réponse porte `harvested` (booléen) : il sépare « rendement nul parce que rien n'a
 poussé » de « rendement nul parce que la campagne n'a jamais été menée à terme ». Sans
@@ -254,7 +254,7 @@ lui, une moyenne de rendements mêlerait des campagnes et des accidents.
 > une date ; le réécrire en ferait un total mis en cache, c'est-à-dire exactement ce que
 > l'architecture du projet interdit. Grisez le bouton dès que `status === "TERMINEE"`.
 
-Accepte `Idempotency-Key` (§15 de `API_FRONTEND.md`) — recommandé, la route n'étant pas
+Accepte `Idempotency-Key` (§15 de `API_FRONTEND.md`), recommandé, la route n'étant pas
 rejouable.
 
 ---
@@ -266,7 +266,7 @@ rejouable.
 > **Rend DEUX bilans côte à côte, et c'est tout l'intérêt.**
 >
 > Le projet pose que les totaux économiques se recalculent toujours et ne se stockent
-> jamais — au motif juste qu'« un total en cache diverge dès la première correction de
+> jamais, au motif juste qu'« un total en cache diverge dès la première correction de
 > saisie, et personne ne sait plus lequel croire ».
 >
 > Un bilan de campagne qui bouge n'est pourtant pas un bilan de campagne. La réponse
@@ -304,7 +304,7 @@ rejouable.
     "le produit brut est passé de 920000.00 à 880000.00",
     "la marge est passée de 607500.00 à 567500.00"
   ],
-  "divergenceStatement": "Le bilan a divergé depuis la clôture : le produit brut est passé de 920000.00 à 880000.00 ; la marge est passée de 607500.00 à 567500.00. Le chiffre arrêté reste la référence de la campagne ; l'écart signale des saisies ou des corrections postérieures — une récolte ajoutée, une intervention renseignée, ou une ligne supprimée.",
+  "divergenceStatement": "Le bilan a divergé depuis la clôture : le produit brut est passé de 920000.00 à 880000.00 ; la marge est passée de 607500.00 à 567500.00. Le chiffre arrêté reste la référence de la campagne ; l'écart signale des saisies ou des corrections postérieures, une récolte ajoutée, une intervention renseignée, ou une ligne supprimée.",
 
   "limitation": "…",
   "generatedAt": "…"
@@ -321,24 +321,24 @@ rejouable.
   le signal.
 - **Le cas concret que cela attrape** : la suppression d'une récolte est **réelle** dans
   ce projet (pas d'archivage). Une récolte supprimée après clôture rend le bilan figé
-  faux — et cette ligne est exactement ce qui le rend visible.
+  faux, et cette ligne est exactement ce qui le rend visible.
 - **Campagne close par l'ancien `DELETE`** ⇒ `frozenEconomics` absent, et
   `divergenceStatement` dit « close avant que le système ne fige un bilan ». Ce n'est
   pas une donnée manquante à corriger : l'information n'a jamais été demandée.
 - ⚠️ **`scope` et `zoneId`** figurent dans `frozenEconomics` et valent toujours
   `"PARCELLE"` / `null` aujourd'hui. Ils préparent le zonage de parcelle : ignorez-les
-  pour l'instant, mais **ne les filtrez pas** — le jour où des bilans de zone existeront,
+  pour l'instant, mais **ne les filtrez pas** : le jour où des bilans de zone existeront,
   c'est le seul champ qui les distinguera.
 
 ---
 
 ## 4. Journal des révisions
 
-### `GET /sni/api/v1/crops/{id}/journal` — une campagne
-### `GET /sni/api/v1/plots/{id}/crop-journal` — toutes les campagnes, **paginé**
+### `GET /sni/api/v1/crops/{id}/journal` : une campagne
+### `GET /sni/api/v1/plots/{id}/crop-journal` : toutes les campagnes, **paginé**
 
 > Répond à « qui a changé la surface plantée, et quand ? ». Le premier n'est pas paginé
-> — quelques dizaines d'entrées par campagne. Le second l'est : une parcelle cumule les
+> quelques dizaines d'entrées par campagne. Le second l'est : une parcelle cumule les
 > journaux de toutes ses campagnes successives, et le volume croît sans borne.
 >
 > **À ne pas confondre avec `/plots/{id}/timeline`** : la chronologie raconte ce qui est
@@ -369,7 +369,7 @@ rejouable.
 - **`humanAction: false`** distingue les `STADE_RECALCULE` : c'est le temps qui passe,
   pas une décision. Les afficher au même rang ferait porter à un utilisateur des
   changements qui ne sont pas les siens. **Repliez-les par défaut.** Leur volume est
-  borné — quatre ou cinq par campagne, une par changement de stade.
+  borné, quatre ou cinq par campagne, une par changement de stade.
 - Sur `CREATION` et `CLONAGE`, `before` vaut systématiquement `null` : c'est l'état
   initial, exprimé sous la même forme qu'un diff pour qu'**un seul gabarit d'affichage
   suffise**.
@@ -397,7 +397,7 @@ rejouable.
 Détaillé au **§5.3 de `API_FRONTEND.md`**. Les trois points à retenir :
 
 - **`nextStage`** porte le « dans N jours » d'un bandeau. **`null` quand le cycle est
-  achevé** — il n'y a alors plus rien à annoncer.
+  achevé**, il n'y a alors plus rien à annoncer.
 - **`daysUntil` est négatif** quand la phase a commencé : « commencée depuis 27 jours »
   sans refaire le calcul.
 - ⚠️ **`limitation` doit être affiché à côté des dates.** Ce sont des **projections** sur
@@ -420,7 +420,7 @@ Nouveaux champs sur `CropResponse` : `actualEndDate`, `closureReason`, `closureN
 `closedAt`, `updatedAt`.
 
 Un type de recommandation `ITINERAIRE` est **autorisé en base** mais **rien ne l'émet
-encore** — il prépare l'itinéraire technique. Ne le traitez pas comme un moteur actif.
+encore**, il prépare l'itinéraire technique. Ne le traitez pas comme un moteur actif.
 
 ---
 
@@ -429,14 +429,14 @@ encore** — il prépare l'itinéraire technique. Ne le traitez pas comme un mot
 | Route | Permission serveur | À masquer sur |
 |---|---|---|
 | `GET /diagnosis/at` | `DIAGNOSIS:READ` | `DIAGNOSIS:READ` |
-| `POST /crops/{id}/close` | `FARM:CREATE` | 🔴 **`HARVEST:READ`** — voir ci-dessous |
+| `POST /crops/{id}/close` | `FARM:CREATE` | 🔴 **`HARVEST:READ`** : voir ci-dessous |
 | `GET /crops/{id}/closure` | `FARM:READ` | 🔴 **`HARVEST:READ`** |
 | `GET /crops/{id}/journal` | `FARM:READ` | `FARM:READ` |
 | `GET /plots/{id}/crop-journal` | `FARM:READ` | `FARM:READ` |
 | `GET /crops/{id}/calendar` | `FARM:READ` | `FARM:READ` |
 
 > 🔴 **`/crops/{id}/closure` expose des marges et des prix de vente.** Le serveur ne
-> l'exige aujourd'hui que sous `FARM:READ` — mais un `TECHNICIEN` porte `FARM:READ` et
+> l'exige aujourd'hui que sous `FARM:READ` : mais un `TECHNICIEN` porte `FARM:READ` et
 > **n'a aucune raison de voir la comptabilité**. Masquez ces deux écrans sur
 > `HARVEST:READ`, exactement comme `/plots/{id}/economics` (§4.2 de
 > `RBAC_FRONTEND.md`).
@@ -502,7 +502,7 @@ GET /crops/{id}/journal       → ce qui a été modifié, et par qui
    affiché n'a alors *pas* été produit par les mesures affichées (§1).
 3. **`differences` vide ≠ « rien n'a changé »** quand `alignment === "AUCUN"` : il n'y
    avait rien à comparer (§1).
-4. **La clôture n'est pas rejouable** — 400 au second appel. Ce n'est pas une panne
+4. **La clôture n'est pas rejouable** : 400 au second appel. Ce n'est pas une panne
    (§2).
 5. **`divergenceStatement` n'est jamais nul** et doit toujours être affiché, y compris
    quand il dit « identique » (§3).
@@ -520,4 +520,4 @@ suppose.
 | Itinéraire technique planifié | 5 routes neuves sous `/crops/{id}/itinerary` |
 | Clonage de campagne | 1 route, `POST /crops/{id}/clone` |
 | Seuils effectifs par stade | 1 route, `GET /crops/{id}/thresholds` |
-| **Zonage de parcelle** | ⚠️ Reporté. Touchera `plotId` sur de nombreuses vues — c'est pourquoi `scope`/`zoneId` apparaissent déjà dans `frozenEconomics` |
+| **Zonage de parcelle** | ⚠️ Reporté. Touchera `plotId` sur de nombreuses vues, c'est pourquoi `scope`/`zoneId` apparaissent déjà dans `frozenEconomics` |

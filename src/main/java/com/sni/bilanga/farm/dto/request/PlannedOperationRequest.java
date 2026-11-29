@@ -19,7 +19,7 @@ import java.time.LocalDate;
  *
  * <p><strong>Seul {@code type} est obligatoire, et l'une des deux datations.</strong>
  * Un itinéraire se saisit souvent en amont de la campagne, avec des produits et des
- * doses qui ne seront arrêtés qu'au moment de faire — refuser la ligne parce que la
+ * doses qui ne seront arrêtés qu'au moment de faire, refuser la ligne parce que la
  * dose manque reviendrait à n'avoir aucun plan plutôt qu'un plan incomplet.
  *
  * <p>La contrainte « {@code plannedOn} ou {@code daysAfterPlanting} » est tenue par le
@@ -72,7 +72,7 @@ public class PlannedOperationRequest {
     @PositiveOrZero(message = "Le coût estimé ne peut être négatif.")
     private BigDecimal estimatedCost;
 
-    /** Facultatif à la création — {@code PREVUE} par défaut. */
+    /** Facultatif à la création, {@code PREVUE} par défaut. */
     private PlannedOperationStatus status;
 
     private String note;

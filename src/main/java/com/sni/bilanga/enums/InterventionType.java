@@ -13,7 +13,7 @@ public enum InterventionType {
 
     IRRIGATION("Irrigation", "humidite_sol", true),
 
-    /** Vise l'azote en premier lieu — l'élément le plus mobile et le plus suivi. */
+    /** Vise l'azote en premier lieu, l'élément le plus mobile et le plus suivi. */
     FERTILISATION("Fertilisation", "azote", true),
 
     /**
@@ -62,7 +62,7 @@ public enum InterventionType {
     /**
      * Vrai lorsque l'effet peut se lire sur une mesure de sonde.
      *
-     * Pour les autres, l'effet se juge sur les diagnostics qui suivent — et le
+     * Pour les autres, l'effet se juge sur les diagnostics qui suivent, et le
      * dire est plus honnête que de produire un chiffre sans fondement.
      */
     public boolean hasMeasurableEffect() {

@@ -22,7 +22,7 @@ public interface CropRepository extends JpaRepository<Crop, Long> {
      *
      * <p>Base de l'historique de succession. <strong>Aucune migration nécessaire</strong> :
      * {@code idx_crops_plot_status_date (plot_id, status, planting_date DESC)} existe
-     * depuis la V5 et sert cet accès — le préfixe {@code plot_id} suffit, le tri sur
+     * depuis la V5 et sert cet accès, le préfixe {@code plot_id} suffit, le tri sur
      * {@code planting_date} est déjà dans l'index.
      */
     List<Crop> findByPlot_IdOrderByPlantingDateDesc(Long plotId);

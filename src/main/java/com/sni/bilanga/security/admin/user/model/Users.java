@@ -57,7 +57,7 @@ public class Users {
      *
      * <p>Aucune table n'en portait jusqu'ici : le seul canal implémenté écrivait
      * dans les journaux et n'avait donc besoin de personne, ce qui a masqué le
-     * manque. Or le SMS est le canal qui atteint réellement l'exploitant —
+     * manque. Or le SMS est le canal qui atteint réellement l'exploitant -
      * il fonctionne sur téléphone simple, sans forfait données, avec une
      * couverture bien supérieure à celle de l'internet mobile.
      *

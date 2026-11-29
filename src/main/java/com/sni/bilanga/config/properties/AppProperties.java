@@ -11,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
  *
  * <p>Pendant de {@link BilangaProperties} pour le préfixe {@code app}. Ces vingt-cinq
  * clés étaient lues par autant d'annotations {@code @Value} réparties dans dix
- * classes, chacune redéclarant sa valeur par défaut — dont, à trois endroits,
+ * classes, chacune redéclarant sa valeur par défaut, dont, à trois endroits,
  * la durée de vie du jeton de rafraîchissement, avec le risque que deux copies
  * finissent par diverger.
  *
@@ -73,7 +73,7 @@ public class AppProperties {
          * <h2>Le problème résolu</h2>
          *
          * <p>Après la V24, la base contient 36 permissions, 5 rôles et leurs 116
-         * liaisons — mais <strong>aucun utilisateur</strong>. Personne ne peut donc se
+         * liaisons, mais <strong>aucun utilisateur</strong>. Personne ne peut donc se
          * connecter, et la seule porte d'entrée est un appel manuel à
          * {@code POST /admin/provisioning/bootstrap-admin}. C'est une étape à refaire
          * après chaque base neuve, et son oubli produit un symptôme trompeur :
@@ -83,7 +83,7 @@ public class AppProperties {
          * <h2>Pourquoi ici et pas dans une migration Flyway</h2>
          *
          * <p><strong>Une migration s'applique partout, y compris en production</strong>,
-         * et le hachage du mot de passe resterait dans le dépôt pour toujours — lisible
+         * et le hachage du mot de passe resterait dans le dépôt pour toujours, lisible
          * par quiconque a accès au code. Un compte administrateur au mot de passe
          * public dans un système qui gère des exploitations agricoles n'est pas une
          * commodité, c'est une porte ouverte.
@@ -91,7 +91,7 @@ public class AppProperties {
          * <p>L'amorçage est donc porté par un composant <strong>annoté
          * {@code @Profile("dev")}</strong> : le bean n'existe tout simplement pas
          * ailleurs. Même en forçant {@code enabled=true} en production, rien ne se
-         * produirait — il n'y a pas de code pour le faire.
+         * produirait, il n'y a pas de code pour le faire.
          *
          * <h2>Trois propriétés à connaître</h2>
          *
@@ -148,7 +148,7 @@ public class AppProperties {
          * <p><strong>Pourquoi une clé et non une suppression.</strong> Retirer la
          * ligne du code ferme les routes métier à l'instant où l'on recompile. Or
          * cela n'est tenable qu'une fois un compte administrateur amorcé et le
-         * frontend émettant son jeton — sans quoi plus personne n'entre, y compris
+         * frontend émettant son jeton, sans quoi plus personne n'entre, y compris
          * pour amorcer le compte. Une clé de configuration rend le durcissement
          * <em>réversible et daté</em> : on le bascule quand les prérequis sont
          * réunis, pas quand le code est prêt.
@@ -163,8 +163,8 @@ public class AppProperties {
         public static class OpenBusinessRoutes {
 
             /**
-             * {@code true} — état historique : les routes métier répondent sans
-             * autorisation. {@code false} — chaque route est confrontée à la
+             * {@code true}, état historique : les routes métier répondent sans
+             * autorisation. {@code false}, chaque route est confrontée à la
              * matrice de {@code AdminApiAuthorizationManager}.
              */
             private boolean enabled = true;
@@ -174,7 +174,7 @@ public class AppProperties {
          * Origines autorisées en partage de ressources entre origines.
          *
          * <p>Le motif {@code "*"} était codé en dur. Il est acceptable en
-         * développement — le frontend tourne sur un port arbitraire — mais laisse
+         * développement, le frontend tourne sur un port arbitraire, mais laisse
          * n'importe quelle page appeler l'API dès que celle-ci est joignable. La
          * liste est donc déclarée par profil : permissive en {@code dev},
          * énumérée ailleurs.
@@ -182,7 +182,7 @@ public class AppProperties {
          * <p>{@code allowCredentials} reste à {@code false} : l'authentification
          * passe par un en-tête {@code Authorization}, jamais par un cookie. Le
          * navigateur n'a donc rien à envoyer d'implicite, et le motif {@code "*"}
-         * ne peut pas être détourné pour rejouer une session — ce qui serait le
+         * ne peut pas être détourné pour rejouer une session, ce qui serait le
          * cas avec des cookies.
          */
         @Data
@@ -201,7 +201,7 @@ public class AppProperties {
          * Cloisonnement des données par propriétaire.
          *
          * <p>À {@code false}, {@code ?userId=} est honoré tel quel et n'importe
-         * qui peut consulter n'importe quelle parcelle — l'état historique du
+         * qui peut consulter n'importe quelle parcelle, l'état historique du
          * projet. À {@code true}, un utilisateur non privilégié ne voit que ses
          * propres parcelles, quel que soit le paramètre transmis.
          *

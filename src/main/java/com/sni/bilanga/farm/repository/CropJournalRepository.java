@@ -17,7 +17,7 @@ import java.util.List;
  *
  * <p>Aucune méthode d'écriture au-delà de celles de {@code JpaRepository} : le seul
  * écrivain est {@code CropJournalWriter}. Un journal auquel plusieurs endroits
- * écriraient perdrait sa cohérence de format — et c'est précisément le format qui
+ * écriraient perdrait sa cohérence de format, et c'est précisément le format qui
  * permet de le relire.
  */
 @Repository
@@ -26,7 +26,7 @@ public interface CropJournalRepository extends JpaRepository<CropJournal, Long> 
     /**
      * Le journal d'un cycle, du plus récent au plus ancien.
      *
-     * <p>Non paginé : un cycle porte quelques dizaines d'entrées au plus — une par
+     * <p>Non paginé : un cycle porte quelques dizaines d'entrées au plus, une par
      * modification, quatre ou cinq changements de stade, une clôture. Paginer
      * obligerait le client à un second appel pour un volume qui tient dans une
      * réponse.
@@ -40,11 +40,11 @@ public interface CropJournalRepository extends JpaRepository<CropJournal, Long> 
      * successives, et le volume croît sans borne avec les années.
      *
      * <p>C'est cet accès qui justifie la dénormalisation de {@code plot_id} dans la
-     * table — sans elle, il faudrait joindre {@code crops} pour une lecture dont
+     * table, sans elle, il faudrait joindre {@code crops} pour une lecture dont
      * l'axe naturel est la parcelle.
      */
     Page<CropJournal> findByPlotIdOrderByChangedAtDesc(Long plotId, Pageable pageable);
 
-    /** Combien de fois ce cycle a été touché — utile à l'affichage d'un badge. */
+    /** Combien de fois ce cycle a été touché, utile à l'affichage d'un badge. */
     long countByCropId(Long cropId);
 }

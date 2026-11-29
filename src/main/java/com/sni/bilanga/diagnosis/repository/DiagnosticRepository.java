@@ -24,7 +24,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      *
      * <p>Elle calcule une distance géographique, ce que JPQL ne sait pas exprimer.
      * Deux choix s'imposaient : PostGIS, ou la trigonométrie en SQL. PostGIS a été
-     * écarté — ajouter une extension géospatiale entière pour un rayon de deux
+     * écarté, ajouter une extension géospatiale entière pour un rayon de deux
      * kilomètres serait exactement la dépendance surdimensionnée dont le projet
      * vient de se débarrasser.
      *
@@ -35,7 +35,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      * planificateur d'utiliser {@code idx_plots_coordinates}. Sans lui, la formule
      * de distance apparaîtrait seule dans le {@code WHERE}, aucun index ne serait
      * exploitable, et <em>chaque diagnostic</em> balaierait toute la table des
-     * parcelles — sur un chemin déclenché à chaque relevé reçu.
+     * parcelles, sur un chemin déclenché à chaque relevé reçu.
      *
      * <p>Le rectangle est volontairement un peu large : il retient des parcelles
      * situées dans les coins, au-delà du rayon. La formule de Haversine, appliquée
@@ -48,7 +48,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      * {@code [diseaseCode, cropName, plotName, distanceKm, diagnosedAt, confidence]}.
      *
      * <p>La distance est rendue, et non seulement utilisée pour filtrer : le moteur
-     * en tire la pondération, et le conseil peut dire « détecté à 800 m » — une
+     * en tire la pondération, et le conseil peut dire « détecté à 800 m », une
      * information qui change ce que l'exploitant fera, là où « détecté à proximité »
      * ne dit rien d'actionnable.
      *
@@ -56,7 +56,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      * @param radiusKm       rayon de recherche, en kilomètres
      * @param since          borne de fraîcheur : un mildiou détecté il y a trois
      *                       semaines n'annonce plus rien
-     * @param minConfidence  confiance minimale du diagnostic voisin — un diagnostic
+     * @param minConfidence  confiance minimale du diagnostic voisin, un diagnostic
      *                       non fiable ne doit pas déclencher une alerte chez le
      *                       voisin, exactement comme il n'en déclenche pas chez lui
      */
@@ -111,7 +111,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      * pas un défaut : {@code DiagnosisThrottle} n'autorise un diagnostic qu'au-delà
      * d'un intervalle minimal et à condition qu'une mesure ait bougé, et trois motifs
      * d'abandon s'y ajoutent ({@code SONDE_DEFAILLANTE}, {@code CONTEXTE_ABSENT},
-     * {@code ML_INDISPONIBLE}) — le relevé étant conservé dans tous les cas.
+     * {@code ML_INDISPONIBLE}), le relevé étant conservé dans tous les cas.
      *
      * <p>C'est pourquoi elle ne suffit pas seule : voir
      * {@link #findFirstByPlot_IdAndDiagnosedAtLessThanEqualOrderByDiagnosedAtDesc}.
@@ -125,7 +125,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
      *
      * <p>C'est l'autre moitié de la question, et la plus utile. Elle ne demande pas
      * « ce relevé a-t-il conclu ? » mais « quelle conclusion l'exploitant avait-il
-     * sous les yeux à ce moment-là ? » — à quoi la réponse est presque toujours oui.
+     * sous les yeux à ce moment-là ? », à quoi la réponse est presque toujours oui.
      *
      * <p>Les deux ne disent pas la même chose, et l'appelant doit <strong>exposer
      * laquelle a répondu</strong> : confondre « diagnostic issu de ce relevé » et
@@ -147,7 +147,7 @@ public interface DiagnosticRepository extends JpaRepository<Diagnostic, Long> {
     /**
      * Historique paginé et filtrable.
      *
-     * {@code minConfidence} permet d'écarter les diagnostics peu fiables — ceux
+     * {@code minConfidence} permet d'écarter les diagnostics peu fiables, ceux
      * qui n'ont jamais levé d'alerte et qu'il est trompeur de présenter au même
      * rang que les autres.
      */

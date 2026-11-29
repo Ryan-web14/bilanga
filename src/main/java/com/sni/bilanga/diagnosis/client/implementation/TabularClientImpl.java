@@ -12,8 +12,8 @@ import java.time.Duration;
 import java.util.Map;
 
 /**
- * Analyse tabulaire du sol. L'inférence est légère — un RandomForest sur huit
- * mesures — d'où un délai d'attente court : au-delà, c'est le service qui va mal,
+ * Analyse tabulaire du sol. L'inférence est légère, un RandomForest sur huit
+ * mesures, d'où un délai d'attente court : au-delà, c'est le service qui va mal,
  * pas le calcul qui traîne.
  */
 @Service

@@ -5,7 +5,7 @@ package com.sni.bilanga.enums;
  *
  * À ne pas confondre avec {@link DeviceStatus}, qui décrit la <em>vivacité</em>
  * observée du matériel (actif, silencieux). Un boîtier peut être déclaré
- * {@code ACTIVE} et pourtant muet depuis trois jours — c'est précisément le
+ * {@code ACTIVE} et pourtant muet depuis trois jours, c'est précisément le
  * genre de situation que le tableau de bord doit faire ressortir.
  */
 public enum EquipmentStatus {

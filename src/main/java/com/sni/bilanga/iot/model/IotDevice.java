@@ -61,7 +61,7 @@ public class IotDevice {
     private Double batteryVoltage;
 
     /**
-     * Dernier contact du boîtier, quelle qu'en soit la nature — dépôt de relevé
+     * Dernier contact du boîtier, quelle qu'en soit la nature, dépôt de relevé
      * ou simple appel de liveness.
      *
      * <p>La vue d'ensemble déduisait jusqu'ici le silence d'un boîtier de
@@ -76,7 +76,7 @@ public class IotDevice {
     @Column(name = "firmware_version", length = 40)
     private String firmwareVersion;
 
-    /** Pose sur le terrain — à distinguer de l'enregistrement en base. */
+    /** Pose sur le terrain, à distinguer de l'enregistrement en base. */
     @Column(name = "installed_at")
     private Instant installedAt;
 
@@ -84,7 +84,7 @@ public class IotDevice {
      * Fiabilité des sondes, vocabulaire de {@code SensorHealth}.
      *
      * <p>Distinct de {@link #status}, qui dit si le boîtier est en service. Un
-     * boîtier peut être parfaitement ACTIVE et remonter des mesures fausses —
+     * boîtier peut être parfaitement ACTIVE et remonter des mesures fausses -
      * c'est même le cas le plus dangereux, puisque rien ne le signale.
      */
     @Column(name = "sensor_health", length = 20)

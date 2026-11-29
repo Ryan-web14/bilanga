@@ -40,7 +40,7 @@ public class Plot {
     private Users user;
 
     /**
-     * Exploitation de rattachement — <strong>facultative</strong>.
+     * Exploitation de rattachement, <strong>facultative</strong>.
      *
      * <p>Nulle, la parcelle appartient à son utilisateur et se comporte
      * exactement comme avant l'introduction de ce niveau. C'est le cas

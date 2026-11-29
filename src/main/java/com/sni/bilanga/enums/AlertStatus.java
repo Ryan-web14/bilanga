@@ -5,7 +5,7 @@ import java.util.Set;
 /**
  * Cycle de vie d'une alerte : NOUVELLE → ACQUITTEE → RESOLUE.
  *
- * Une alerte peut être résolue sans avoir été acquittée — c'est le cas quand la
+ * Une alerte peut être résolue sans avoir été acquittée, c'est le cas quand la
  * situation se normalise d'elle-même avant que quiconque l'ait vue.
  */
 public enum AlertStatus {

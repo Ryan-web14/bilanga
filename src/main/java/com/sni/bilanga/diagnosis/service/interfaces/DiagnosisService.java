@@ -54,20 +54,20 @@ public interface DiagnosisService {
      *
      * <p>Rend la base de connaissance <em>expérimentable</em> : « qu'aurait dit le
      * système, sur ce relevé précis, si ce seuil avait été à 32 % ? ». La question
-     * devient vérifiable au lieu d'être théorique — jusqu'ici un agronome ajustait
+     * devient vérifiable au lieu d'être théorique, jusqu'ici un agronome ajustait
      * un seuil puis attendait le prochain relevé, sur des conditions différentes de
      * celles qui l'avaient interrogé.
      *
-     * <p><strong>N'écrit rien</strong> — ni diagnostic, ni recommandation, ni
+     * <p><strong>N'écrit rien</strong>, ni diagnostic, ni recommandation, ni
      * alerte. Une simulation qui laisserait des traces polluerait l'historique de la
      * parcelle avec des situations qui n'ont pas eu lieu, puis les compterait dans le
-     * taux de suivi des conseils — faussant précisément l'indicateur qui sert à
+     * taux de suivi des conseils, faussant précisément l'indicateur qui sert à
      * réviser les règles.
      */
     DiagnosisReplay replay(Long id);
 
     /**
-     * Ce que le système voyait, avait conclu, et conclurait aujourd'hui — à un
+     * Ce que le système voyait, avait conclu, et conclurait aujourd'hui, à un
      * instant choisi.
      *
      * <p>Comble le chaînon manquant de l'historique : {@code /plots/{id}/history} rend
@@ -77,7 +77,7 @@ public interface DiagnosisService {
      * <p>Deux notions de « le diagnostic d'alors » sont exposées séparément, et cette
      * distinction est le cœur de la fonctionnalité : celui <em>issu de ce relevé</em>
      * (rare) et celui <em>en vigueur à cet instant</em> (le cas ordinaire). Le système
-     * ne conclut pas à chaque mesure — un intervalle minimal, l'absence de variation,
+     * ne conclut pas à chaque mesure, un intervalle minimal, l'absence de variation,
      * une sonde défaillante ou un service d'inférence muet suffisent à ce qu'un relevé
      * n'ait aucun diagnostic, le relevé étant conservé dans tous les cas.
      *

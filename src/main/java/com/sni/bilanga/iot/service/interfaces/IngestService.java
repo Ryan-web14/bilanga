@@ -17,7 +17,7 @@ public interface IngestService {
     /**
      * Écrit le relevé dans une transaction <strong>séparée</strong>, validée aussitôt.
      *
-     * <p>Exposée sur l'interface parce qu'elle doit être appelée à travers le proxy —
+     * <p>Exposée sur l'interface parce qu'elle doit être appelée à travers le proxy -
      * une invocation interne court-circuiterait l'intercepteur transactionnel, et la
      * séparation n'aurait pas lieu. Ce n'est pas une opération métier ; ne l'appelez pas
      * ailleurs que depuis {@link #ingest}.

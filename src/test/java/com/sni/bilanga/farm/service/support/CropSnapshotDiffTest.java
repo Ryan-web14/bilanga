@@ -15,19 +15,19 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Ce que le journal consigne — et surtout ce qu'il ne doit jamais consigner.
+ * Ce que le journal consigne, et surtout ce qu'il ne doit jamais consigner.
  *
  * <p>Ces tests figent la raison d'être de {@link CropSnapshot}. Donner l'entité
  * {@code Crop} à {@code AuditDiffUtil} produirait trois défauts d'un coup :
  * l'initialisation du proxy {@code plot} (requêtes parasites et valeur illisible), du
  * bruit structurel à chaque écriture (le verrou optimiste bouge par définition), et des
- * identifiants Snowflake sortis en nombres à dix-neuf chiffres — incohérents avec le
+ * identifiants Snowflake sortis en nombres à dix-neuf chiffres, incohérents avec le
  * reste de l'API.
  *
  * <p>Le test le plus important est {@link Exclusions#noJpaProxyLeaksIntoTheJournal()} :
  * il échouerait si quelqu'un « simplifiait » l'écrivain en lui passant l'entité.
  */
-@DisplayName("CropSnapshot — le journal ne voit jamais l'entité")
+@DisplayName("CropSnapshot, le journal ne voit jamais l'entité")
 class CropSnapshotDiffTest {
 
     private static final LocalDate PLANTED = LocalDate.of(2026, 4, 21);
@@ -92,13 +92,13 @@ class CropSnapshotDiffTest {
         }
 
         /**
-         * Le diff sait représenter un effacement — et c'est toujours nécessaire, mais
+         * Le diff sait représenter un effacement, et c'est toujours nécessaire, mais
          * pour une raison qui a changé.
          *
          * <p>Ce cas décrivait initialement un <strong>défaut</strong> : la mise à jour
          * écrasait les champs omis d'un {@code PUT} partiel, et le journal produisait
          * ces rafales sans que personne ne l'ait voulu. {@code CropUpdateMerger} a
-         * corrigé cela — un champ absent n'est plus touché.
+         * corrigé cela, un champ absent n'est plus touché.
          *
          * <p>La forme reste exercée parce qu'elle décrit maintenant un effacement
          * <em>explicite</em>, demandé par {@code clearFields}. Le journal doit continuer
@@ -150,7 +150,7 @@ class CropSnapshotDiffTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Les exclusions — la raison d'être de CropSnapshot")
+    @DisplayName("Les exclusions, la raison d'être de CropSnapshot")
     class Exclusions {
 
         /**
@@ -158,7 +158,7 @@ class CropSnapshotDiffTest {
          * l'écrivain en lui passant l'entité {@code Crop}.
          *
          * <p>{@code AuditDiffUtil.display()} convertit tout non-scalaire par
-         * {@code String.valueOf} : sur {@code crop.plot} — proxy {@code LAZY} — cela
+         * {@code String.valueOf} : sur {@code crop.plot}, proxy {@code LAZY}, cela
          * initialiserait le proxy, puis appellerait le {@code toString()} Lombok de
          * {@code Plot}, qui déréférence à son tour {@code user} et {@code farm}. Deux
          * requêtes parasites par écriture de journal, et une valeur illisible en base.
@@ -188,7 +188,7 @@ class CropSnapshotDiffTest {
          * l'utilisateur a changé.
          */
         @Test
-        @DisplayName("ni version ni id ne figurent — ils bougent sans que personne n'agisse")
+        @DisplayName("ni version ni id ne figurent, ils bougent sans que personne n'agisse")
         void technicalFieldsAreExcluded() {
             Crop before = crop();
             before.setVersion(3L);
@@ -208,7 +208,7 @@ class CropSnapshotDiffTest {
          * Aucun {@code Long} dans l'instantané, et c'est délibéré :
          * {@code AuditDiffUtil.display()} laisse passer les {@code Number} tels quels, si
          * bien qu'un identifiant Snowflake sortirait en <strong>nombre JSON à dix-neuf
-         * chiffres</strong> — incohérent avec le reste de l'API, où {@code JacksonConfig}
+         * chiffres</strong>, incohérent avec le reste de l'API, où {@code JacksonConfig}
          * les sérialise en chaînes, et arrondi silencieusement par un client JavaScript.
          */
         @Test

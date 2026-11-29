@@ -15,7 +15,7 @@ import java.time.Instant;
  *
  * <p><strong>Pourquoi une table et non un cache en mémoire.</strong> Le
  * fournisseur borne le nombre d'appels, et une prévision obtenue il y a vingt
- * minutes reste juste. Une table survit en outre au redémarrage — sans quoi
+ * minutes reste juste. Une table survit en outre au redémarrage, sans quoi
  * chaque relance provoquerait une rafale d'appels pour reconstituer ce qu'on
  * venait de jeter.
  */
@@ -42,7 +42,7 @@ public class WeatherForecast {
     private Instant forecastAt;
 
     /**
-     * Instant d'obtention — l'âge du cache, à ne pas confondre avec l'échéance.
+     * Instant d'obtention, l'âge du cache, à ne pas confondre avec l'échéance.
      * Une prévision de demain obtenue il y a trois jours ne vaut pas la même
      * obtenue il y a une heure.
      */

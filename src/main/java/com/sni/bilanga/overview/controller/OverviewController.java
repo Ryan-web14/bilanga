@@ -50,7 +50,7 @@ public class OverviewController {
     /**
      * Synthèse de l'exploitation entière.
      *
-     * Une seule requête agrégée, quel que soit le nombre de parcelles — là où la
+     * Une seule requête agrégée, quel que soit le nombre de parcelles, là où la
      * vue par parcelle en coûte plusieurs par ligne. C'est l'écran d'accueil :
      * combien de parcelles, dans quel état, et lesquelles regarder d'abord.
      */

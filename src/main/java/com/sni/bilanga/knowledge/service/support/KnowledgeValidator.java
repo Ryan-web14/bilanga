@@ -15,7 +15,7 @@ import java.util.Set;
  * C'est la pièce maîtresse de l'administration. Une règle mal formée ne
  * provoque aucune erreur visible : elle ne se déclenche simplement jamais,
  * ou se déclenche à contretemps. Un opérateur inconnu, un champ de mesure mal
- * orthographié, une culture absente du référentiel — chacun de ces défauts
+ * orthographié, une culture absente du référentiel, chacun de ces défauts
  * fausse silencieusement les recommandations, parfois des mois durant.
  *
  * Mieux vaut refuser une saisie que laisser s'installer une règle morte.

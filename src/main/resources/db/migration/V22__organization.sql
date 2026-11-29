@@ -1,12 +1,12 @@
 -- ============================================================
--- V22 — Niveau d'organisation : exploitation et coopérative
+-- V22, Niveau d'organisation : exploitation et coopérative
 --
 -- Le modèle était « Plot → Users » : un exploitant, ses parcelles. Il ne
 -- représente pas ce que le terrain pratique :
 --
 --   · une EXPLOITATION regroupant des parcelles dispersées, parfois à plusieurs
 --     kilomètres les unes des autres ;
---   · une COOPÉRATIVE — forme dominante de l'agriculture congolaise ;
+--   · une COOPÉRATIVE, forme dominante de l'agriculture congolaise ;
 --   · un AGRONOME-CONSEIL suivant l'ensemble sans en être propriétaire ;
 --   · un OUVRIER travaillant sur toutes les parcelles sans avoir à connaître les
 --     marges ;
@@ -35,8 +35,8 @@
 --
 -- POURQUOI MAINTENANT malgré tout. Introduire un niveau d'organisation plus tard
 -- imposerait de reprendre le cloisonnement de chaque route. C'est ce
--- qu'AccessGuard a été écrit pour éviter : tous les domaines — cultures,
--- boîtiers, relevés, diagnostics, observations, interventions, récoltes —
+-- qu'AccessGuard a été écrit pour éviter : tous les domaines, cultures,
+-- boîtiers, relevés, diagnostics, observations, interventions, récoltes -
 -- passent par PlotService.require, qui l'appelle. L'élargissement est UNE
 -- modification, pas trente.
 -- ============================================================
@@ -73,7 +73,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_cooperatives_code
 CREATE SEQUENCE IF NOT EXISTS cooperative_code_seq START WITH 1 INCREMENT BY 1;
 
 -- ------------------------------------------------------------
--- 2. farms — l'exploitation
+-- 2. farms, l'exploitation
 --
 -- Le niveau qui manquait entre l'utilisateur et la parcelle. Rattacher chaque
 -- parcelle à un utilisateur ne disait rien de leur appartenance commune : ni
@@ -116,11 +116,11 @@ CREATE INDEX IF NOT EXISTS idx_farms_owner
 CREATE SEQUENCE IF NOT EXISTS farm_code_seq START WITH 1 INCREMENT BY 1;
 
 -- ------------------------------------------------------------
--- 3. farm_membership — qui accède à quoi, et à quel titre
+-- 3. farm_membership, qui accède à quoi, et à quel titre
 --
 -- Le rôle n'est pas décoratif : il module l'accès. Un TECHNICIEN doit voir
 -- l'état des boîtiers sans voir les marges ; les confondre reviendrait à ouvrir
--- la comptabilité à quiconque vient changer une sonde — ce qui, dans une
+-- la comptabilité à quiconque vient changer une sonde, ce qui, dans une
 -- coopérative où tout le monde se connaît, est un problème social avant d'être
 -- technique.
 --
@@ -147,13 +147,13 @@ CREATE TABLE IF NOT EXISTS farm_membership (
     CONSTRAINT uq_membership_farm_user UNIQUE (farm_id, user_id)
 );
 
--- « À quelles exploitations cette personne a-t-elle accès ? » — la question que
+-- « À quelles exploitations cette personne a-t-elle accès ? », la question que
 -- pose AccessGuard à chaque requête.
 CREATE INDEX IF NOT EXISTS idx_membership_user
     ON farm_membership (user_id);
 
 -- ------------------------------------------------------------
--- 4. Rattachement des parcelles — facultatif
+-- 4. Rattachement des parcelles, facultatif
 --
 -- NULLABLE, et c'est le point le plus important de cette migration : aucune
 -- donnée existante n'est invalidée, et une parcelle sans exploitation continue

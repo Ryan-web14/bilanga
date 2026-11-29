@@ -15,7 +15,7 @@ import java.time.Instant;
  *
  * <p><strong>C'est la table qui porte le cloisonnement.</strong> Le rôle n'est
  * pas une étiquette : il décide de ce que la personne voit. Un technicien accède
- * à l'état des boîtiers sans accéder aux marges — les confondre reviendrait à
+ * à l'état des boîtiers sans accéder aux marges, les confondre reviendrait à
  * ouvrir la comptabilité à quiconque vient changer une sonde, ce qui dans une
  * coopérative où tout le monde se connaît est un problème social avant d'être
  * technique.

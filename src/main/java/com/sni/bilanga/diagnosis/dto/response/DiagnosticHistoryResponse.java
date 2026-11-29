@@ -21,7 +21,7 @@ public class DiagnosticHistoryResponse {
     private String source;
     private String result;
 
-    /** Nom français du résultat — voir {@code DiseaseLabeller}. */
+    /** Nom français du résultat, voir {@code DiseaseLabeller}. */
     private String resultLabel;
     private Double confidenceScore;
     private String confidenceLevel;

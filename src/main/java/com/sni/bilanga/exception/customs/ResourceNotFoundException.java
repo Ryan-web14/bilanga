@@ -18,7 +18,7 @@ public class ResourceNotFoundException extends BaseException {
     }
 
     /**
-     * Ressource absente avec un code métier précis — par exemple
+     * Ressource absente avec un code métier précis, par exemple
      * {@code DEVICE_NOT_REGISTERED} ou {@code NO_ACTIVE_CROP}.
      *
      * Le statut reste 404, mais l'appelant peut distinguer « ce boîtier

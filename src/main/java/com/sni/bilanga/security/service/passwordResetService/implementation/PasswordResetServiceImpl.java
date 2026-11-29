@@ -69,7 +69,7 @@ public class PasswordResetServiceImpl implements PasswordResetService {
         passwordResetTokenRepo.save(resetToken);
 
         // Le jeton BRUT ne voyage que par ce courriel : seule son empreinte est
-        // persistée. Si l'envoi échoue, personne ne peut plus le retrouver — d'où le
+        // persistée. Si l'envoi échoue, personne ne peut plus le retrouver, d'où le
         // journal de remise, qui rend l'échec visible et l'envoi rejouable.
         //
         // Asynchrone : la réponse ne doit pas attendre Microsoft. Un utilisateur qui

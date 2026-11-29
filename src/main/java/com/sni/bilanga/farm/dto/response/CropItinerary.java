@@ -15,7 +15,7 @@ import java.util.List;
  *
  * <p><strong>Le troisième terme.</strong> Le système savait ce qui a été fait
  * ({@code interventions}) et ce qu'il conseille ({@code recommendations}). Il ne savait
- * rien de ce qui était <em>prévu</em> — et sans ce terme, une opération oubliée est
+ * rien de ce qui était <em>prévu</em>, et sans ce terme, une opération oubliée est
  * indiscernable d'une opération jamais planifiée.
  *
  * <p><strong>Les rapprochements sont recalculés à chaque appel.</strong> Seules les
@@ -74,7 +74,7 @@ public class CropItinerary {
     /**
      * {@link #totalActualCost} − {@link #totalEstimatedCost}. Positif = dépassement.
      *
-     * <p>{@code null} si l'un des deux côtés est vide — un écart calculé contre zéro
+     * <p>{@code null} si l'un des deux côtés est vide, un écart calculé contre zéro
      * ferait passer une absence de saisie pour une économie.
      */
     private BigDecimal costVariance;

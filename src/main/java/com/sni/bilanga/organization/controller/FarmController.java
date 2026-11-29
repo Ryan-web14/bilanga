@@ -77,7 +77,7 @@ public class FarmController {
 
     /**
      * Archivage, jamais suppression : les parcelles rattachées survivent et
-     * redeviennent indépendantes. Leur propriétaire garde son accès — il ne l'a
+     * redeviennent indépendantes. Leur propriétaire garde son accès, il ne l'a
      * jamais tenu de l'exploitation.
      */
     @DeleteMapping("/{id}")
@@ -103,7 +103,7 @@ public class FarmController {
      * la personne est membre, pour choisir entre créer et modifier, est une
      * distinction sans intérêt de son point de vue.
      *
-     * <p>La réponse énumère les domaines ouverts par le rôle — un administrateur
+     * <p>La réponse énumère les domaines ouverts par le rôle, un administrateur
      * qui attribue « conseiller » doit savoir si cela donne accès aux marges.
      */
     @PostMapping("/{id}/members")

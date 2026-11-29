@@ -10,7 +10,7 @@ package com.sni.bilanga.enums;
 public enum TimelineEventType {
 
     /**
-     * Relevé <em>marquant</em> seulement — anomalie matérielle constatée.
+     * Relevé <em>marquant</em> seulement, anomalie matérielle constatée.
      *
      * Une parcelle instrumentée produit des milliers de relevés nominaux : les
      * verser tous dans la chronologie la rendrait illisible, et masquerait

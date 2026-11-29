@@ -27,7 +27,7 @@ public interface FarmMembershipRepository extends JpaRepository<FarmMembership, 
      * la requête la plus chaude du cloisonnement, d'où le passage direct par le
      * {@code farm_id} de la parcelle plutôt que par un chargement de l'entité.
      *
-     * <p>Rend vide si la parcelle n'a pas d'exploitation — cas majoritaire, et
+     * <p>Rend vide si la parcelle n'a pas d'exploitation, cas majoritaire, et
      * parfaitement normal : l'accès retombe alors sur la propriété directe.
      */
     @Query("""

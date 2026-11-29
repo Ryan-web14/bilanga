@@ -21,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * chacune rend le fichier inutilisable si elle est inversée : le
  * point-virgule, la virgule décimale, et la marque d'ordre des octets.
  */
-@DisplayName("CsvSeriesWriter — un CSV qu'un tableur francophone ouvre correctement")
+@DisplayName("CsvSeriesWriter, un CSV qu'un tableur francophone ouvre correctement")
 class CsvSeriesWriterTest {
 
     /** Marque d'ordre des octets UTF-8, en tête de fichier. */
@@ -38,7 +38,7 @@ class CsvSeriesWriterTest {
         /**
          * <strong>Sans la marque d'ordre des octets</strong>, un tableur sous
          * Windows lit le fichier dans l'encodage local et affiche « humiditÃ© » à
-         * la place de « humidité » — sur toutes les lignes, y compris les entêtes.
+         * la place de « humidité », sur toutes les lignes, y compris les entêtes.
          */
         @Test
         @DisplayName("le fichier commence par la marque d'ordre des octets UTF-8")

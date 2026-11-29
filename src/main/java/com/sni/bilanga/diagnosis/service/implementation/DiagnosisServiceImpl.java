@@ -114,7 +114,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
         items.addAll(knowledgeService.recommendForTrends(trends));
         // Sixième moteur : le seul qui regarde devant à partir d'une source
         // externe. Silencieux si la parcelle n'est pas géolocalisée ou si le
-        // fournisseur ne répond pas — le système reste utilisable sans météo.
+        // fournisseur ne répond pas, le système reste utilisable sans météo.
         items.addAll(knowledgeService.assessWeather(ctx.getPlot()));
 
         // Huitième moteur (V27) : le seul dont l'information ne peut venir
@@ -137,39 +137,39 @@ public class DiagnosisServiceImpl implements DiagnosisService {
     // ============================================================
     @Override
     /**
-     * Transaction <strong>séparée</strong> — et c'est ce qui protège le relevé.
+     * Transaction <strong>séparée</strong>, et c'est ce qui protège le relevé.
      *
      * <h2>Le défaut corrigé, constaté en production le 2026-07-30</h2>
      *
      * <p>Cette méthode joignait la transaction de {@code IngestServiceImpl.ingest}. Toute
      * exception qui en sortait marquait donc la transaction commune
-     * {@code rollback-only} — <em>même rattrapée</em> par l'appelant. {@code ingest}
+     * {@code rollback-only}, <em>même rattrapée</em> par l'appelant. {@code ingest}
      * rendait alors son résultat normalement, avec un {@code skipReason} soigneusement
      * choisi… puis le commit levait :
      *
      * <pre>UnexpectedRollbackException: Transaction silently rolled back
      * because it has been marked as rollback-only</pre>
      *
-     * <p><strong>Le relevé était perdu, et l'appelant recevait un 500</strong> — alors
+     * <p><strong>Le relevé était perdu, et l'appelant recevait un 500</strong>, alors
      * que le journal affichait « Relevé conservé, diagnostic en échec ». La trace disait
      * le contraire de ce qui se produisait.
      *
      * <p><strong>Cela ruinait l'invariant premier du système.</strong> « Le relevé n'est
      * jamais perdu » est ce qui justifie toute l'architecture de dégradation : une mesure
      * est irremplaçable, l'instant est passé. Or les trois chemins de dégradation
-     * — {@code ML_INDISPONIBLE}, {@code CONTEXTE_ABSENT}, l'échec générique — passaient
+     * {@code ML_INDISPONIBLE}, {@code CONTEXTE_ABSENT}, l'échec générique, passaient
      * tous par ici. Le filet existait, était soigneusement écrit, et ne retenait rien.
      *
      * <p>Le défaut était <strong>latent en développement</strong> : l'auto-admin faisait
      * passer {@code AccessGuard}, et un microservice d'inférence local ne tombait jamais.
-     * Il n'apparaît que là où ces deux conditions cessent — en production.
+     * Il n'apparaît que là où ces deux conditions cessent, en production.
      *
      * <h2>Pourquoi {@code REQUIRES_NEW} fonctionne ici</h2>
      *
      * <p>Le relevé est <strong>déjà commité</strong> quand cette méthode s'exécute
      * ({@code persistReading} est lui-même en {@code REQUIRES_NEW}), donc la nouvelle
-     * transaction le voit. Son propre échec ne roule en arrière que ses écritures — un
-     * diagnostic à demi écrit ne subsiste pas — et laisse la transaction appelante
+     * transaction le voit. Son propre échec ne roule en arrière que ses écritures, un
+     * diagnostic à demi écrit ne subsiste pas, et laisse la transaction appelante
      * intacte.
      */
     @Transactional(propagation = org.springframework.transaction.annotation.Propagation.REQUIRES_NEW)
@@ -193,7 +193,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
         items.addAll(knowledgeService.recommendForTrends(trends));
         // Sixième moteur : le seul qui regarde devant à partir d'une source
         // externe. Silencieux si la parcelle n'est pas géolocalisée ou si le
-        // fournisseur ne répond pas — le système reste utilisable sans météo.
+        // fournisseur ne répond pas, le système reste utilisable sans météo.
         items.addAll(knowledgeService.assessWeather(ctx.getPlot()));
 
         // Huitième moteur (V27) : le seul dont l'information ne peut venir
@@ -235,7 +235,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
         items.addAll(knowledgeService.recommendForTrends(trends));
         // Sixième moteur : le seul qui regarde devant à partir d'une source
         // externe. Silencieux si la parcelle n'est pas géolocalisée ou si le
-        // fournisseur ne répond pas — le système reste utilisable sans météo.
+        // fournisseur ne répond pas, le système reste utilisable sans météo.
         items.addAll(knowledgeService.assessWeather(ctx.getPlot()));
 
         // Huitième moteur (V27) : le seul dont l'information ne peut venir
@@ -274,7 +274,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
         items.addAll(knowledgeService.recommendForTrends(trends));
         // Sixième moteur : le seul qui regarde devant à partir d'une source
         // externe. Silencieux si la parcelle n'est pas géolocalisée ou si le
-        // fournisseur ne répond pas — le système reste utilisable sans météo.
+        // fournisseur ne répond pas, le système reste utilisable sans météo.
         items.addAll(knowledgeService.assessWeather(ctx.getPlot()));
 
         // Huitième moteur (V27) : le seul dont l'information ne peut venir
@@ -344,7 +344,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
      *
      * <p>La base de connaissance est pilotable par API, mais rien ne disait à
      * l'agronome <em>ce que change</em> un ajustement de seuil : il modifiait, puis
-     * attendait le prochain relevé — sur des conditions différentes de celles qui
+     * attendait le prochain relevé, sur des conditions différentes de celles qui
      * l'avaient interrogé, donc sans réponse à sa question. Le rejeu rend la
      * connaissance expérimentable sur des données déjà en base.
      *
@@ -352,7 +352,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
      * optimisation.</strong> C'est la garantie qu'un rejeu ne peut rien écrire :
      * ni diagnostic, ni recommandation, ni alerte. Une simulation qui laisserait des
      * traces polluerait l'historique de la parcelle avec des situations qui n'ont pas
-     * eu lieu, puis les compterait dans le taux de suivi des conseils — faussant
+     * eu lieu, puis les compterait dans le taux de suivi des conseils, faussant
      * précisément l'indicateur qui sert à réviser les règles.
      */
     @Override
@@ -366,7 +366,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
     }
 
     /**
-     * Ce que le système voyait, avait conclu, et conclurait aujourd'hui — à un
+     * Ce que le système voyait, avait conclu, et conclurait aujourd'hui, à un
      * instant choisi.
      *
      * <p>Comble le chaînon manquant de l'historique : {@code /plots/{id}/history} rend
@@ -376,7 +376,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
      * <p>La culture est résolue par la parcelle, sauf si l'appelant l'impose. C'est
      * une approximation assumée : la culture <em>en cours aujourd'hui</em> peut ne pas
      * être celle qui poussait à l'instant demandé, et l'assembleur le signale dans sa
-     * réserve. La corriger demanderait un historique de succession — c'est le lot
+     * réserve. La corriger demanderait un historique de succession, c'est le lot
      * suivant.
      *
      * <p>{@code readOnly = true} : rien n'est écrit, et la garantie est structurelle.
@@ -532,7 +532,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
                     .sourceRuleId(item.getSourceRuleId())
                     // V26 (A11) : le coût descend de la règle jusqu'au conseil.
                     // La colonne existait depuis la V16 et était exposée au
-                    // frontend, mais rien ne la remplissait — le champ sortait
+                    // frontend, mais rien ne la remplissait, le champ sortait
                     // toujours à null.
                     .estimatedCost(item.getEstimatedCost())
                     .measureField(item.getMeasureField())
@@ -574,7 +574,7 @@ public class DiagnosisServiceImpl implements DiagnosisService {
      * suspectes.
      *
      * <p>Un boîtier <em>défaillant</em> n'arrive jamais ici : l'ingestion inhibe
-     * le diagnostic en amont. Reste le cas intermédiaire — l'écart aux voisins
+     * le diagnostic en amont. Reste le cas intermédiaire, l'écart aux voisins
      * est net sans être disqualifiant. Renoncer alors priverait l'exploitant de
      * conseils probablement justes ; les livrer sans réserve lui laisserait
      * croire qu'ils reposent sur des mesures sûres. La réserve est la seule

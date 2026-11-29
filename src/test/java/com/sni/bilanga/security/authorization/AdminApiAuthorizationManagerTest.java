@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * invisible aujourd'hui : le {@code permitAll} fourre-tout de
  * {@code SecurityConfig} la court-circuite, si bien qu'aucune de ses décisions
  * n'est exercée. Une faute de préfixe y resterait indétectable jusqu'au jour du
- * durcissement — c'est-à-dire jusqu'au moment le plus mal choisi pour la
+ * durcissement, c'est-à-dire jusqu'au moment le plus mal choisi pour la
  * découvrir.
  *
  * <p>Deux propriétés en particulier ne se vérifient pas en relisant le code :
@@ -39,7 +39,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@code /plots}), et le fait qu'une route non cartographiée soit
  * <em>refusée</em> plutôt qu'ouverte.
  */
-@DisplayName("AdminApiAuthorizationManager — matrice route → permission")
+@DisplayName("AdminApiAuthorizationManager, matrice route → permission")
 class AdminApiAuthorizationManagerTest {
 
     private final AdminApiAuthorizationManager manager = new AdminApiAuthorizationManager();
@@ -71,7 +71,7 @@ class AdminApiAuthorizationManagerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Ingestion — authentifiée par clé, jamais par jeton")
+    @DisplayName("Ingestion, authentifiée par clé, jamais par jeton")
     class Ingestion {
 
         /**
@@ -81,7 +81,7 @@ class AdminApiAuthorizationManagerTest {
          */
         @ParameterizedTest
         @ValueSource(strings = {"/ingest/readings", "/ingest/readings/batch", "/ingest/health"})
-        @DisplayName("passe SANS authentification — le contrôleur vérifie X-Device-Key")
+        @DisplayName("passe SANS authentification, le contrôleur vérifie X-Device-Key")
         void ingestPassesUnauthenticated(String path) {
             MockHttpServletRequest request =
                     new MockHttpServletRequest("POST", ApiPath.V1 + path);
@@ -148,7 +148,7 @@ class AdminApiAuthorizationManagerTest {
 
         /**
          * Il passe <em>sans porter</em> la permission. C'est le seul recours si
-         * une route venait à manquer dans la table — et la raison pour laquelle
+         * une route venait à manquer dans la table, et la raison pour laquelle
          * le frontend doit tester le rôle en plus du jeu de permissions.
          */
         @ParameterizedTest
@@ -168,7 +168,7 @@ class AdminApiAuthorizationManagerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Self-service — accessible à tout compte authentifié")
+    @DisplayName("Self-service, accessible à tout compte authentifié")
     class SelfService {
 
         /**
@@ -363,7 +363,7 @@ class AdminApiAuthorizationManagerTest {
          * URL était donc plus stricte que le contrat documenté : un compte porteur
          * de {@code SYSTEM:PERMISSIONS} mais non de {@code SYSTEM:ROLES} se voyait
          * refuser l'écran d'attribution des permissions, avant même que
-         * {@code @PreAuthorize} — qui l'aurait accepté — ne soit consulté.
+         * {@code @PreAuthorize}, qui l'aurait accepté, ne soit consulté.
          */
         @Test
         @DisplayName("attribuer des permissions à un rôle relève de SYSTEM:PERMISSIONS")
@@ -490,8 +490,8 @@ class AdminApiAuthorizationManagerTest {
 
         /**
          * Le préfixe d'API est retiré avant la cartographie. Un chemin qui n'en
-         * porterait pas — cas d'un reverse-proxy mal configuré qui l'aurait
-         * absorbé — doit rester cartographié, sinon toutes les routes basculeraient
+         * porterait pas, cas d'un reverse-proxy mal configuré qui l'aurait
+         * absorbé, doit rester cartographié, sinon toutes les routes basculeraient
          * d'un coup sur le refus par défaut.
          */
         @Test

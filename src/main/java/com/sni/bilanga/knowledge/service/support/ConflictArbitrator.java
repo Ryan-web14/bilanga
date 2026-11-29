@@ -36,7 +36,7 @@ import java.util.Optional;
  *   <li><strong>Un écart marginal pesait autant qu'un écart grave.</strong> Une humidité
  *       du sol à 58 % quand la culture en demande 60 produit un conseil de stress
  *       hydrique ; combiné à n'importe quel risque sanitaire, il déclenchait une synthèse
- *       rédigée comme si les deux problèmes étaient sérieux — alors que les mesures
+ *       rédigée comme si les deux problèmes étaient sérieux, alors que les mesures
  *       disaient le contraire de l'un des deux.</li>
  *   <li><strong>La synthèse ne portait aucune traçabilité</strong>, et c'était le seul
  *       type de conseil que {@code DiagnosisExplainer} ne savait pas justifier : il
@@ -96,7 +96,7 @@ public class ConflictArbitrator {
      * <p>Concilier un problème sérieux avec un écart d'un pour cent n'est pas un
      * arbitrage : c'est du bruit qui s'affiche en tête de liste.
      *
-     * <p>Un item dont on ne peut pas mesurer l'écart — pas de seuil, pas de valeur — passe
+     * <p>Un item dont on ne peut pas mesurer l'écart, pas de seuil, pas de valeur, passe
      * le filtre. Il vaut mieux une synthèse de trop qu'une synthèse perdue faute de savoir
      * juger : les moteurs de risque et de tendance ne renseignent pas tous ces colonnes.
      */
@@ -124,7 +124,7 @@ public class ConflictArbitrator {
      * est négligeable. C'est le raisonnement déjà retenu par {@code SensorHealthAnalyzer},
      * qui rapporte l'écart à l'étendue observée plutôt qu'à la valeur brute.
      *
-     * <p>{@code null} quand l'écart n'est pas calculable — valeur ou seuil absent, ou
+     * <p>{@code null} quand l'écart n'est pas calculable, valeur ou seuil absent, ou
      * seuil nul, qui ferait diverger le rapport.
      */
     private Double relativeDeviation(RecommendationItem item) {
@@ -162,7 +162,7 @@ public class ConflictArbitrator {
      * La priorité du <strong>moins urgent</strong> des deux, jamais celle de la règle.
      *
      * <p>Concilier deux problèmes n'en rend aucun plus urgent. L'arbitrage s'auto-promouvait
-     * en {@code HAUTE} — les quatre règles semées le sont toutes — et passait donc devant
+     * en {@code HAUTE}, les quatre règles semées le sont toutes, et passait donc devant
      * un vrai problème isolé, puisque le tri le place en tête à priorité égale.
      *
      * <p>La priorité de la règle sert de repli quand aucun des deux côtés n'en porte.
@@ -207,7 +207,7 @@ public class ConflictArbitrator {
     }
 
     /**
-     * La valeur du côté le plus marqué — celui dont l'écart relatif est le plus grand.
+     * La valeur du côté le plus marqué, celui dont l'écart relatif est le plus grand.
      *
      * <p>Rendre les deux exigerait des colonnes que le schéma n'a pas. Retenir le plus
      * marqué est le choix qui explique le mieux pourquoi la synthèse a été produite.
@@ -236,7 +236,7 @@ public class ConflictArbitrator {
     /**
      * L'item le plus marqué d'une catégorie donnée.
      *
-     * <p>Plusieurs conseils peuvent partager une catégorie — deux carences, deux risques.
+     * <p>Plusieurs conseils peuvent partager une catégorie, deux carences, deux risques.
      * Retenir le plus marqué évite qu'un conseil mineur empêche l'arbitrage d'un conflit
      * réel signalé par un autre conseil de la même famille.
      */

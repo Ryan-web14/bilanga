@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * autre dépôt, dans un autre langage, sans que rien ne relie les deux à la compilation.
  *
  * <p><strong>Le risque précis qu'il couvre.</strong> {@code MlHttpExchange} construit son
- * propre {@code ObjectMapper} — pas celui de Spring, donc pas celui que
+ * propre {@code ObjectMapper}, pas celui de Spring, donc pas celui que
  * {@code JacksonConfig} règle. Si la désérialisation échouait sur un champ inconnu, tout
  * ajout côté Python casserait le diagnostic <em>sans qu'aucun test ne s'en aperçoive</em> :
  * l'échec surviendrait au cœur du pipeline, converti en {@code ML_INDISPONIBLE}, et se
@@ -39,7 +39,7 @@ class MlContractTest {
     void unknownFieldsAreTolerated() {
         // Relevé tel quel sur le service déployé le 2026-07-30, APRÈS correction :
         // trois champs que SoilPrediction ne déclare pas, dont deux ajoutés depuis
-        // le premier relevé. C'est précisément ce que ce test protège — le service
+        // le premier relevé. C'est précisément ce que ce test protège, le service
         // évolue dans un autre dépôt, et rien ne relie les deux à la compilation.
         String body = """
                 {"category":"STRESS_HYDRIQUE","confidence":0.5824236084577877,
@@ -60,7 +60,7 @@ class MlContractTest {
      *
      * <p>Le service rend une confiance <strong>déjà pénalisée</strong> par le nombre de
      * mesures imputées : {@code allProbabilities} porte la probabilité brute du modèle,
-     * {@code confidence} la valeur retenue. Le backend ne lit que la seconde — et c'est
+     * {@code confidence} la valeur retenue. Le backend ne lit que la seconde, et c'est
      * elle qui décide de {@code reliable}, donc de la levée d'une alerte.
      *
      * <p>Relevé réel : cinq mesures absentes sur huit ⇒ 0,4515 brut × 0,4 (le plancher)
@@ -108,7 +108,7 @@ class MlContractTest {
      * Le piège du <em>snake_case</em>.
      *
      * <p>Un service qui rendrait {@code disease_class} produirait un
-     * {@code diseaseClass} nul — donc un diagnostic <strong>sans maladie</strong>, sans
+     * {@code diseaseClass} nul, donc un diagnostic <strong>sans maladie</strong>, sans
      * erreur, sans trace. Ce test fige la conséquence pour que personne n'ait à la
      * découvrir en production.
      */
@@ -122,7 +122,7 @@ class MlContractTest {
         VisionPrediction prediction = mapper.readValue(body, VisionPrediction.class);
 
         assertThat(prediction.getDiseaseClass())
-                .as("le camelCase est le contrat — un alias Pydantic doit le rétablir")
+                .as("le camelCase est le contrat, un alias Pydantic doit le rétablir")
                 .isNull();
         assertThat(prediction.getConfidence()).isEqualTo(0.97);
     }

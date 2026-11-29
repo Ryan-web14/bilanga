@@ -8,7 +8,7 @@ package com.sni.bilanga.enums;
  *
  * <p><strong>Pourquoi ce vocabulaire et pas un simple booléen.</strong> Toutes les
  * écritures ne se lisent pas de la même façon. Un {@code STADE_RECALCULE} est un
- * effet du temps, pas une décision humaine — le confondre avec une
+ * effet du temps, pas une décision humaine, le confondre avec une
  * {@code MODIFICATION} ferait attribuer à quelqu'un un changement que personne n'a
  * demandé, et noierait les vraies modifications sous les recalculs automatiques.
  */
@@ -33,7 +33,7 @@ public enum CropJournalEvent {
      * <p>Volume borné, contrairement à ce qu'on pourrait craindre : {@code isStale}
      * compare le stade calculé au stade stocké, et le calcul est une fonction
      * déterministe du temps. La bascule a donc lieu <strong>au plus une fois par
-     * stade</strong> — quatre ou cinq entrées par campagne, pas une par diagnostic.
+     * stade</strong>, quatre ou cinq entrées par campagne, pas une par diagnostic.
      *
      * <p>Distinct de {@code MODIFICATION} parce que personne ne l'a décidé : c'est le
      * temps qui passe. Les mêler ferait porter à un utilisateur des changements qui ne

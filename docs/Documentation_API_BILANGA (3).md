@@ -1,4 +1,4 @@
- # BILANGA — Documentation de l'API
+ # BILANGA, Documentation de l'API
 
 Référence destinée au développement de l'interface. Version du 24 juillet 2026.
 
@@ -20,13 +20,13 @@ Seul `/ingest/readings` fait exception : il exige un en-tête `X-Device-Key`, r�
 
 Deux formats coexistent.
 
-Les instants — `createdAt`, `recordedAt`, `diagnosedAt` — sont sérialisés en ISO 8601 UTC avec nanosecondes :
+Les instants, `createdAt`, `recordedAt`, `diagnosedAt` : sont sérialisés en ISO 8601 UTC avec nanosecondes :
 
 ```
 "2026-07-23T16:53:03.437411600Z"
 ```
 
-Les dates calendaires — `plantingDate` uniquement — n'ont ni heure ni fuseau :
+Les dates calendaires, `plantingDate` uniquement, n'ont ni heure ni fuseau :
 
 ```
 "2026-05-15"
@@ -39,7 +39,7 @@ Les dates calendaires — `plantingDate` uniquement — n'ont ni heure ni fuseau
 | 200 | Succès |
 | 201 | Ressource créée |
 | 204 | Suppression effectuée, sans contenu |
-| 400 | Données invalides — le message indique quoi |
+| 400 | Données invalides, le message indique quoi |
 | 401 | Clé de boîtier absente ou erronée (ingestion) |
 | 404 | Ressource introuvable |
 | 500 | Erreur serveur |
@@ -56,7 +56,7 @@ Les identifiants sont produits par un générateur Snowflake. Ce sont des entier
 7277003285445382144
 ```
 
-JavaScript ne sait pas représenter ces valeurs. Son type `Number` est un flottant double précision, dont le plus grand entier exactement représentable vaut 9 007 199 254 740 991 — seize chiffres. Au-delà, `JSON.parse` arrondit sans lever d'erreur :
+JavaScript ne sait pas représenter ces valeurs. Son type `Number` est un flottant double précision, dont le plus grand entier exactement représentable vaut 9 007 199 254 740 991, seize chiffres. Au-delà, `JSON.parse` arrondit sans lever d'erreur :
 
 ```js
 JSON.parse('{"id":7277003285445382144}').id
@@ -80,9 +80,9 @@ Traitez les identifiants comme des **chaînes opaques**. Ne les convertissez jam
 
 En entrée, le serveur accepte indifféremment `"plotId": "7277003285445382144"` et `"plotId": "7277003285445382144"`. Renvoyez simplement la chaîne reçue.
 
-Cette règle vaut pour tous les entiers 64 bits, y compris ceux qui ne sont pas des identifiants — s'il s'en trouve, convertissez-les à l'affichage avec `Number(...)`. Les durées de la vue de synthèse, `daysSincePlanting` et `readingAgeMinutes`, échappent volontairement à cette règle : elles sont typées en entier court et arrivent en nombres.
+Cette règle vaut pour tous les entiers 64 bits, y compris ceux qui ne sont pas des identifiants, s'il s'en trouve, convertissez-les à l'affichage avec `Number(...)`. Les durées de la vue de synthèse, `daysSincePlanting` et `readingAgeMinutes`, échappent volontairement à cette règle : elles sont typées en entier court et arrivent en nombres.
 
-Les décimaux — mesures, scores de confiance, indicateurs — ne sont pas concernés et restent des nombres.
+Les décimaux, mesures, scores de confiance, indicateurs, ne sont pas concernés et restent des nombres.
 
 ---
 
@@ -418,7 +418,7 @@ Réponse :
 
 ## 8. Diagnostics
 
-Quatre points d'entrée. Deux emploient les modèles d'apprentissage, deux acceptent un diagnostic déjà connu — ces derniers servent aux tests et n'ont pas vocation à être appelés par l'interface.
+Quatre points d'entrée. Deux emploient les modèles d'apprentissage, deux acceptent un diagnostic déjà connu, ces derniers servent aux tests et n'ont pas vocation à être appelés par l'interface.
 
 ### Diagnostic par image
 
@@ -490,7 +490,7 @@ Identique pour les deux chaînes. C'est la structure la plus riche de l'API.
   "readingAutoResolved": false,
   "indicators": {
     "vpd": 3.936,
-    "vpdInterpretation": "Stress évaporatif — la plante perd plus d'eau qu'elle n'en absorbe",
+    "vpdInterpretation": "Stress évaporatif, la plante perd plus d'eau qu'elle n'en absorbe",
     "rangePosition": { "humidite_sol": 0.5, "ph": 0.5, "temperature": 1.5 },
     "nutrientRatio": { "azote": 1.143, "phosphore": 1.111, "potassium": 1.143 },
     "nutrientImbalance": 1.03
@@ -537,7 +537,7 @@ Identique pour les deux chaînes. C'est la structure la plus riche de l'API.
 
 `confidenceLevel` et `reliable` disent si la conclusion est exploitable. Quand `reliable` vaut `false`, `advisory` porte un message à afficher en évidence et `alternatives` liste les hypothèses concurrentes. Une interface honnête présente alors le diagnostic comme une hypothèse, non comme un fait.
 
-`corroboration` a trois états. Renseigné avec un texte de concordance, les conditions mesurées appuient le diagnostic. Renseigné avec un texte de divergence, elles ne soutiennent pas sa progression — le symptôme est réel mais l'environnement actuel ne l'aggrave pas. Nul, rien de concluant.
+`corroboration` a trois états. Renseigné avec un texte de concordance, les conditions mesurées appuient le diagnostic. Renseigné avec un texte de divergence, elles ne soutiennent pas sa progression, le symptôme est réel mais l'environnement actuel ne l'aggrave pas. Nul, rien de concluant.
 
 `cropAutoResolved` et `readingAutoResolved` indiquent ce que le serveur a déduit. Utile pour signaler discrètement à l'utilisateur sur quelle culture et quel relevé le diagnostic a porté.
 
@@ -547,7 +547,7 @@ Identique pour les deux chaînes. C'est la structure la plus riche de l'API.
 
 `trends` annonce les franchissements de seuil à venir. `hoursToThreshold` est le délai estimé.
 
-`recommendations` est **déjà triée** : priorités hautes en tête, synthèses d'arbitrage avant les conseils qu'elles concilient. Ne la retriez pas. Les quatre derniers champs portent la justification et sont nuls pour les recommandations qui n'en ont pas — arbitrages et risques notamment.
+`recommendations` est **déjà triée** : priorités hautes en tête, synthèses d'arbitrage avant les conseils qu'elles concilient. Ne la retriez pas. Les quatre derniers champs portent la justification et sont nuls pour les recommandations qui n'en ont pas, arbitrages et risques notamment.
 
 ### Historique
 
@@ -605,7 +605,7 @@ Les deux `PATCH` n'attendent aucun corps et renvoient l'alerte mise à jour.
 }
 ```
 
-Une alerte reste ouverte tant qu'elle n'est ni acquittée ni résolue. Tant qu'elle l'est, la même situation ne produit pas de nouvelle alerte — un stress hydrique persistant en donne une, pas deux cents.
+Une alerte reste ouverte tant qu'elle n'est ni acquittée ni résolue. Tant qu'elle l'est, la même situation ne produit pas de nouvelle alerte, un stress hydrique persistant en donne une, pas deux cents.
 
 ---
 
@@ -824,7 +824,7 @@ Cette section décrit le fonctionnement du matériel de terrain. **L'interface n
 
 ### Le trajet
 
-Un ESP32 simulé dans Wokwi émet une requête HTTPS réelle — Wokwi met à disposition une passerelle internet véritable. Cette requête traverse un tunnel ngrok, qui expose le poste de développement sur une adresse publique, et parvient au backend.
+Un ESP32 simulé dans Wokwi émet une requête HTTPS réelle, Wokwi met à disposition une passerelle internet véritable. Cette requête traverse un tunnel ngrok, qui expose le poste de développement sur une adresse publique, et parvient au backend.
 
 ```
 ESP32 (Wokwi, navigateur)
@@ -885,7 +885,7 @@ Réponse :
 
 ### La régulation des diagnostics
 
-Le boîtier émet toutes les trente secondes. **Chaque relevé est enregistré, mais un diagnostic n'est produit que si quelque chose a changé** : cinq minutes écoulées depuis le précédent, ou une mesure ayant franchi son seuil de variation — cinq points d'humidité, deux degrés, 0,3 de pH.
+Le boîtier émet toutes les trente secondes. **Chaque relevé est enregistré, mais un diagnostic n'est produit que si quelque chose a changé** : cinq minutes écoulées depuis le précédent, ou une mesure ayant franchi son seuil de variation, cinq points d'humidité, deux degrés, 0,3 de pH.
 
 Sans cette régulation, une parcelle produirait cent vingt diagnostics identiques par heure et l'historique deviendrait illisible.
 
@@ -925,7 +925,7 @@ Pour un diagnostic par image, il suffit du `plotId` et de la photographie : le r
 
 **Les identifiants sont des chaînes opaques.** Aucune conversion numérique, aucune arithmétique, comparaison entre chaînes. Voir la section 2.
 
-**Ne fixez jamais l'en-tête `Content-Type` sur l'envoi d'image.** Le multipart exige une chaîne de délimitation que le navigateur génère lui-même en la joignant à l'en-tête. La poser à la main la remplace par une valeur sans délimiteur, et le serveur reçoit un corps qu'il ne sait pas découper — il répond alors que tous les champs manquent, y compris ceux que vous avez bien envoyés. Passez l'objet `FormData` à `fetch` sans toucher aux en-têtes.
+**Ne fixez jamais l'en-tête `Content-Type` sur l'envoi d'image.** Le multipart exige une chaîne de délimitation que le navigateur génère lui-même en la joignant à l'en-tête. La poser à la main la remplace par une valeur sans délimiteur, et le serveur reçoit un corps qu'il ne sait pas découper, il répond alors que tous les champs manquent, y compris ceux que vous avez bien envoyés. Passez l'objet `FormData` à `fetch` sans toucher aux en-têtes.
 
 **Les relevés sont nombreux, les diagnostics rares.** Le boîtier émet toutes les trente secondes, mais un diagnostic n'est produit que si les conditions ont changé. Une même parcelle accumule donc des centaines de relevés pour quelques diagnostics. Ce n'est pas un défaut mais une régulation délibérée, décrite en section 12. Un graphique de mesures doit échantillonner ou agréger ; une liste de diagnostics peut afficher tout ce qu'elle reçoit.
 
@@ -937,4 +937,4 @@ Pour un diagnostic par image, il suffit du `plotId` et de la photographie : le r
 
 **Les tableaux peuvent être vides.** `risks`, `trends`, `alternatives` sont fréquemment vides. `indicators`, `latestDiagnostic`, `latestReading` peuvent être nuls sur une parcelle neuve.
 
-**Le format des nombres.** Les décimaux arrivent avec le point comme séparateur. À l'affichage en français, la virgule s'impose — les textes générés par le serveur l'emploient déjà, ce qui produirait une incohérence si les valeurs numériques restaient au format anglo-saxon.
+**Le format des nombres.** Les décimaux arrivent avec le point comme séparateur. À l'affichage en français, la virgule s'impose, les textes générés par le serveur l'emploient déjà, ce qui produirait une incohérence si les valeurs numériques restaient au format anglo-saxon.

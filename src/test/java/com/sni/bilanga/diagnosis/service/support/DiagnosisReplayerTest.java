@@ -23,15 +23,15 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 
 /**
- * Le rejeu — et la garantie que son extraction n'a rien changé.
+ * Le rejeu, et la garantie que son extraction n'a rien changé.
  *
  * <p>La classe n'avait <strong>aucun test</strong> jusqu'ici, alors qu'elle vient
  * d'être ouverte pour servir la vue « instant T » : {@code recomputeItems} est passée
  * de privée à publique, avec une signature découplée de {@code Diagnostic}. Ces tests
- * figent deux choses distinctes — que les moteurs exclus le restent, et que le chemin
+ * figent deux choses distinctes, que les moteurs exclus le restent, et que le chemin
  * historique traverse exactement le même code.
  */
-@DisplayName("DiagnosisReplayer — rejouer la connaissance, pas le modèle")
+@DisplayName("DiagnosisReplayer, rejouer la connaissance, pas le modèle")
 class DiagnosisReplayerTest {
 
     private KnowledgeService knowledgeService;
@@ -74,7 +74,7 @@ class DiagnosisReplayerTest {
         /**
          * Météo et voisinage sont exclus <strong>délibérément</strong> : tous deux
          * rendraient l'état d'<em>aujourd'hui</em> appliqué à un relevé d'hier. L'écart
-         * mesurerait alors le ciel ou les parcelles voisines, non la connaissance —
+         * mesurerait alors le ciel ou les parcelles voisines, non la connaissance -
          * ce qui ruinerait l'objet même de la comparaison.
          */
         @Test
@@ -111,7 +111,7 @@ class DiagnosisReplayerTest {
 
         /**
          * <strong>Le cas nominal de la vue « instant T ».</strong> Sans conclusion, il
-         * n'y a rien à donner à l'étape de classification — et on ne rappelle pas le
+         * n'y a rien à donner à l'étape de classification, et on ne rappelle pas le
          * microservice pour la reconstituer : appel réseau sur un chemin de lecture, et
          * modèle possiblement réentraîné.
          */
@@ -185,7 +185,7 @@ class DiagnosisReplayerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("replay(Diagnostic, …) — inchangé par l'extraction")
+    @DisplayName("replay(Diagnostic, …), inchangé par l'extraction")
     class ReplayUnchanged {
 
         @Test
@@ -223,7 +223,7 @@ class DiagnosisReplayerTest {
 
         /**
          * Un diagnostic sans relevé ne peut rien rejouer. Une liste d'écarts vide se
-         * lirait « rien n'a changé » — d'où un {@code kind} dédié.
+         * lirait « rien n'a changé », d'où un {@code kind} dédié.
          */
         @Test
         @DisplayName("un diagnostic sans relevé rend REJEU_IMPOSSIBLE, pas une liste vide")
@@ -273,7 +273,7 @@ class DiagnosisReplayerTest {
     }
 
     @Nested
-    @DisplayName("diff — quatre natures d'écart")
+    @DisplayName("diff, quatre natures d'écart")
     class Diff {
 
         @Test
@@ -343,7 +343,7 @@ class DiagnosisReplayerTest {
                             .measureField("humidite_sol").thresholdValue(35.0).build()));
             var after = replayer.snapshotOf("tomate", "X", 0.9, List.of(
                     DiagnosisReplay.Snapshot.Line.builder()
-                            .content("Humidité du sol mesurée à 24,00 — sous le seuil.")
+                            .content("Humidité du sol mesurée à 24,00, sous le seuil.")
                             .type("AGRONOMIQUE").priority("HAUTE")
                             .measureField("humidite_sol").thresholdValue(35.0).build()));
 
@@ -395,7 +395,7 @@ class DiagnosisReplayerTest {
         return diagnostic;
     }
 
-    /** Non exercé ici — garde la signature de linesOfPersisted compilée. */
+    /** Non exercé ici, garde la signature de linesOfPersisted compilée. */
     @SuppressWarnings("unused")
     private static Recommendation persisted() {
         return new Recommendation();

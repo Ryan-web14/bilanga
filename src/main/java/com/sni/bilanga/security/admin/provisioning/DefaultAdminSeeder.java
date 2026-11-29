@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
  * <h2>Le problème résolu</h2>
  *
  * <p>Après la migration V24, la base porte 36 permissions, 5 rôles et leurs 116
- * liaisons — mais <strong>aucun utilisateur</strong>. Personne ne peut donc se
+ * liaisons, mais <strong>aucun utilisateur</strong>. Personne ne peut donc se
  * connecter, et la seule porte d'entrée était un appel manuel à
  * {@code POST /admin/provisioning/bootstrap-admin}, à refaire après chaque base
  * neuve.
@@ -33,7 +33,7 @@ import org.springframework.stereotype.Component;
  * <h2>Pourquoi un composant et non une migration Flyway</h2>
  *
  * <p><strong>Une migration s'applique partout, y compris en production</strong>, et
- * le hachage du mot de passe resterait dans le dépôt pour toujours — lisible par
+ * le hachage du mot de passe resterait dans le dépôt pour toujours, lisible par
  * quiconque a accès au code, et impossible à retirer de l'historique Git. Un compte
  * administrateur au mot de passe public, dans un système qui gère des exploitations
  * agricoles et leurs données économiques, n'est pas une commodité : c'est une porte
@@ -41,20 +41,20 @@ import org.springframework.stereotype.Component;
  *
  * <p>D'où {@link Profile @Profile("dev")} : <strong>ce bean n'existe pas ailleurs
  * qu'en développement</strong>. Ce n'est pas un réglage qu'on peut activer par
- * mégarde en production — il n'y a pas de code pour le faire. Le contrôle
+ * mégarde en production, il n'y a pas de code pour le faire. Le contrôle
  * défensif de {@link #run} n'est qu'une ceinture par-dessus les bretelles, au cas où
  * quelqu'un élargirait l'annotation sans mesurer ce qu'il fait.
  *
  * <h2>Trois propriétés qui le rendent sûr</h2>
  *
  * <p><strong>1. Idempotent.</strong> Si un compte porte déjà le rôle {@code ADMIN},
- * il ne fait rien. Redémarrer dix fois ne crée pas dix comptes — et surtout, ne
+ * il ne fait rien. Redémarrer dix fois ne crée pas dix comptes, et surtout, ne
  * <em>réinitialise pas</em> un mot de passe que vous auriez changé. C'est la
  * différence entre un amorçage et un écrasement.
  *
  * <p><strong>2. Il ne peut pas empêcher le démarrage.</strong> Tout échec est
- * journalisé et avalé. Une base momentanément incohérente — migration à moitié
- * appliquée, table verrouillée — ne doit pas rendre l'application impossible à
+ * journalisé et avalé. Une base momentanément incohérente, migration à moitié
+ * appliquée, table verrouillée, ne doit pas rendre l'application impossible à
  * lancer, précisément au moment où l'on cherche à la réparer.
  *
  * <p><strong>3. Il dit ce qu'il a fait, en clair.</strong> Le mot de passe est
@@ -155,7 +155,7 @@ public class DefaultAdminSeeder implements ApplicationRunner {
      *
      * <p>Si l'adresse amorcée diffère de celle que cherche l'auto-admin, ce dernier
      * ne trouve pas le compte, échoue <strong>silencieusement</strong>, et
-     * {@code /admin/**} répond 403 — sans que rien n'en donne la raison. Le dire une
+     * {@code /admin/**} répond 403, sans que rien n'en donne la raison. Le dire une
      * fois au démarrage économise une heure de recherche.
      */
     private void warnIfAutoAdminMismatched(AppProperties.Security.BootstrapAdmin config) {

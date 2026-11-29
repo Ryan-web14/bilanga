@@ -14,7 +14,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  *
  * <p>Le convertisseur par défaut de Spring exige la constante exacte :
  * {@code ?status=ACTIVE} passait, {@code ?status=active} donnait un 400. Rien
- * ne justifie cette rigueur du point de vue de l'appelant — d'autant que la
+ * ne justifie cette rigueur du point de vue de l'appelant, d'autant que la
  * même valeur, écrite dans un corps JSON, est désormais acceptée dans
  * n'importe quelle casse. Deux chemins d'entrée pour une même valeur ne
  * doivent pas avoir deux comportements.

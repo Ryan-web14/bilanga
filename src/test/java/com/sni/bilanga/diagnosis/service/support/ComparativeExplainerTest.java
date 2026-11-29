@@ -18,7 +18,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 
 /**
- * Les quatre énoncés, et surtout le second — celui qu'il serait tentant de taire.
+ * Les quatre énoncés, et surtout le second, celui qu'il serait tentant de taire.
  *
  * <p>Chacun dit une chose différente. Les confondre sous une formule unique
  * donnerait une phrase toujours vraie et jamais informative. Le cas où les
@@ -26,7 +26,7 @@ import static org.mockito.ArgumentMatchers.eq;
  * serait malhonnête, puisque c'est précisément là qu'un œil humain doit
  * trancher avant de traiter.
  */
-@DisplayName("ComparativeExplainer — pourquoi cette maladie, et pas l'autre ?")
+@DisplayName("ComparativeExplainer, pourquoi cette maladie, et pas l'autre ?")
 class ComparativeExplainerTest {
 
     private KnowledgeService knowledgeService;
@@ -43,11 +43,11 @@ class ComparativeExplainerTest {
     }
 
     // ============================================================
-    // Cas 1 — les mesures départagent en faveur du retenu
+    // Cas 1, les mesures départagent en faveur du retenu
     // ============================================================
 
     @Nested
-    @DisplayName("Cas 1 — les mesures confirment le retenu")
+    @DisplayName("Cas 1, les mesures confirment le retenu")
     class MeasurementsConfirm {
 
         /**
@@ -101,11 +101,11 @@ class ComparativeExplainerTest {
     }
 
     // ============================================================
-    // Cas 2 — le cas qu'il serait tentant de taire
+    // Cas 2, le cas qu'il serait tentant de taire
     // ============================================================
 
     @Nested
-    @DisplayName("Cas 2 — les mesures pencheraient pour l'alternative")
+    @DisplayName("Cas 2, les mesures pencheraient pour l'alternative")
     class MeasurementsDisagree {
 
         /**
@@ -150,16 +150,16 @@ class ComparativeExplainerTest {
     }
 
     // ============================================================
-    // Cas 3 et 4 — les mesures ne départagent pas
+    // Cas 3 et 4, les mesures ne départagent pas
     // ============================================================
 
     @Nested
-    @DisplayName("Cas 3 et 4 — les mesures ne départagent pas")
+    @DisplayName("Cas 3 et 4, les mesures ne départagent pas")
     class MeasurementsAreInconclusive {
 
         /**
          * Reconnaître que la conclusion ne tient que sur l'image vaut mieux que de
-         * laisser croire au contraire — c'est ce qui permet à un agronome de savoir
+         * laisser croire au contraire, c'est ce qui permet à un agronome de savoir
          * quel poids donner au diagnostic.
          */
         @Test
@@ -223,7 +223,7 @@ class ComparativeExplainerTest {
         /**
          * <strong>Sans relevé, la seconde voie n'a rien à dire.</strong> Il ne
          * resterait que la probabilité du modèle, qu'on afficherait deux fois sous
-         * deux noms — une comparaison sans information.
+         * deux noms, une comparaison sans information.
          */
         @Test
         @DisplayName("sans relevé, aucune comparaison")
@@ -315,7 +315,7 @@ class ComparativeExplainerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("compareFromMeasurements — sans les probabilités du modèle")
+    @DisplayName("compareFromMeasurements, sans les probabilités du modèle")
     class FromMeasurements {
 
         /**

@@ -22,7 +22,7 @@ import java.time.Instant;
  * d'être reprogrammé.
  *
  * <p><strong>Les bornes ci-dessous sont volontairement très larges.</strong>
- * Elles n'écartent que l'absurde — ce qui ne peut venir que d'une trame corrompue.
+ * Elles n'écartent que l'absurde, ce qui ne peut venir que d'une trame corrompue.
  * Une valeur simplement impossible physiquement (pH 22, humidité 130 %) doit être
  * <em>enregistrée</em> et marquée {@code anomalyDetected}, jamais rejetée : c'est
  * ainsi qu'on détecte une sonde qui dérive. Confondre les deux ferait disparaître
@@ -35,7 +35,7 @@ public class IngestReadingRequest {
     @Size(max = 100, message = "L'identifiant du boîtier ne peut dépasser 100 caractères")
     private String technicalId;
 
-    /** Température de l'<strong>air</strong>, en °C — celle que les moteurs comparent aux seuils. */
+    /** Température de l'<strong>air</strong>, en °C, celle que les moteurs comparent aux seuils. */
     @DecimalMin(value = "-273.15", message = "Température en deçà du zéro absolu")
     @DecimalMax(value = "1000", message = "Température hors de toute plage exploitable")
     private Double temperature;
@@ -75,7 +75,7 @@ public class IngestReadingRequest {
     private Double conductiviteElectrique;
 
     /**
-     * Puissance du signal reçu, en dBm — donc négative.
+     * Puissance du signal reçu, en dBm, donc négative.
      *
      * Ce n'est pas une mesure agronomique : elle sert à distinguer une sonde en
      * panne d'une couverture réseau insuffisante, deux situations qui se

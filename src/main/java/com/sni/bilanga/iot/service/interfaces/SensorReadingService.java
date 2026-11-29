@@ -37,7 +37,7 @@ public interface SensorReadingService {
      * Série temporelle agrégée : min, moyenne et max par intervalle.
      *
      * Évite au client de rapatrier des milliers de relevés bruts pour tracer
-     * une courbe — l'agrégation est faite par la base.
+     * une courbe, l'agrégation est faite par la base.
      */
     PlotHistoryResponse history(Long plotId, Instant from, Instant to,
                                 HistoryGranularity granularity);

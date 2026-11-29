@@ -51,7 +51,7 @@ public class OneTimeTokenServiceImpl implements OneTimeTokenService {
 
         // Envoi asynchrone : la demande de code ne doit pas attendre Microsoft.
         // Un utilisateur qui patiente trois secondes recommence, et declenche un
-        // second envoi — donc un second code, qui invalide le premier.
+        // second envoi, donc un second code, qui invalide le premier.
         mailService.sendOneTimeTokenMail(user, token);
 
         return jwtService.generateVerificationToken(user, "VerificationSession");

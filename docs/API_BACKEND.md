@@ -1,6 +1,6 @@
-# API Bilanga — Documentation backend
+# API Bilanga, Documentation backend
 
-> **Public** : quiconque modifie ce code — vous dans six mois, un relecteur, un jury.
+> **Public** : quiconque modifie ce code, vous dans six mois, un relecteur, un jury.
 > **Établie le 2026-07-29** depuis le code, après les migrations **V16 → V22**.
 >
 > Ce document explique **pourquoi** le backend est construit ainsi. Le contrat exposé aux
@@ -58,7 +58,7 @@ com.sni.bilanga
 **Un seul module Maven.** Deux développeurs, un domaine : le découpage en microservices
 coûterait en complexité ce qu'il ne rapporterait ni en performance ni en clarté.
 
-**Le module `organization` est le seul dont rien ne dépend.** C'est intentionnel — il ajoute
+**Le module `organization` est le seul dont rien ne dépend.** C'est intentionnel, il ajoute
 une possibilité, jamais une contrainte.
 
 ---
@@ -73,18 +73,18 @@ controller → service (interface + impl) → repository → model
 ```
 
 - **DTO** en `dto/request` et `dto/response`. **Jamais d'entité nue en réponse.**
-- **Mappers** en `service/support` (composants Spring, pas MapStruct pour les nouveaux —
+- **Mappers** en `service/support` (composants Spring, pas MapStruct pour les nouveaux -
   la conversion explicite se lit mieux qu'une annotation).
 - **`service/support`** porte la logique métier isolée : `AgronomicEngine`, `EffectAnalyzer`,
   `MarginCalculator`, `TimelineComposer`, `GrowthStageResolver`. Ces classes sont sans état et
-  sans transaction — c'est ce qui les rend lisibles et testables.
+  sans transaction, c'est ce qui les rend lisibles et testables.
 
 ### 2.2 Le schéma appartient à Flyway
 
 `ddl-auto: validate`. Hibernate **valide**, ne crée rien.
 
 > **Toute évolution de schéma = une nouvelle migration `Vn__*.sql`**, alignée sur les entités
-> du même lot. Une divergence fait **échouer le démarrage** — c'est le filet, et il vaut mieux
+> du même lot. Une divergence fait **échouer le démarrage** : c'est le filet, et il vaut mieux
 > le déclencher en développement qu'en production.
 >
 > **Ne jamais éditer une migration appliquée.** Flyway compare les empreintes.
@@ -93,9 +93,9 @@ controller → service (interface + impl) → repository → model
 
 Les colonnes restent en `VARCHAR`. La frontière est tenue des deux côtés :
 
-- **Java** — le DTO de requête est typé par l'énumération. Une valeur hors vocabulaire est
+- **Java** : le DTO de requête est typé par l'énumération. Une valeur hors vocabulaire est
   refusée à la désérialisation, avec la liste des valeurs acceptées dans le message.
-- **Base** — une contrainte `CHECK` garantit l'invariant même pour une écriture directe.
+- **Base** : une contrainte `CHECK` garantit l'invariant même pour une écriture directe.
 
 Pourquoi les deux : l'énumération protège l'API, la contrainte protège les données. Une faute
 de frappe dans un service passerait sinon inaperçue jusqu'à ce qu'une comparaison de chaînes
@@ -132,7 +132,7 @@ Un objet unique, typé et **validé** (`@Validated`, contraintes Bean Validation
 
 > **Le défaut que cela corrige.** Une trentaine d'annotations `@Value` disséminées, chacune
 > avec sa valeur par défaut. Rien ne garantissait que la clé écrite dans le fichier soit celle
-> que le code lisait — et de fait elles avaient divergé : le fichier déclarait
+> que le code lisait, et de fait elles avaient divergé : le fichier déclarait
 > `bilanga.risk.ml.base-url`, le code demandait `bilanga.ml.base-url`. Le réglage était donc
 > ignoré en silence, et la valeur codée en dur s'appliquait.
 >
@@ -203,7 +203,7 @@ d'échouer, et chaque échec en aval est attrapé :
 
 > **Pourquoi le second existe.** Une sonde qui tombe en panne renvoie **rarement** une valeur
 > absurde. Elle se fige sur sa dernière lecture, elle dérive à mesure que l'électrode
-> s'encrasse, ou elle décroche de ses voisines — en restant tout du long dans des valeurs
+> s'encrasse, ou elle décroche de ses voisines, en restant tout du long dans des valeurs
 > parfaitement crédibles.
 >
 > **C'est le seul angle mort qui puisse produire un conseil nuisible.** Un diagnostic fondé sur
@@ -234,12 +234,12 @@ l'un à l'ombre et l'autre au soleil, relèvent légitimement des valeurs très 
 
 **Sans voisin, pas de comparaison.** Limite assumée : en l'absence de témoin, une dérive lente
 est rigoureusement indiscernable d'une évolution réelle du sol. Seule la règle de la valeur
-figée reste applicable — et c'est déjà la plus fréquente en pratique.
+figée reste applicable, et c'est déjà la plus fréquente en pratique.
 
 ### 3.3 Le lot n'est pas transactionnel
 
 `ingestBatch` traite chaque relevé **pour son propre compte**, via le proxy Spring
-(`ObjectProvider<IngestService> self`) et non `this` — un appel direct court-circuiterait
+(`ObjectProvider<IngestService> self`) et non `this` : un appel direct court-circuiterait
 l'intercepteur transactionnel.
 
 > Un boîtier qui rentre après trois jours hors ligne ne doit pas perdre cent
@@ -249,7 +249,7 @@ l'intercepteur transactionnel.
 
 ## 4. Le hub de diagnostic
 
-`DiagnosisServiceImpl` — quatre entrées, un pipeline commun.
+`DiagnosisServiceImpl` : quatre entrées, un pipeline commun.
 
 ```
 resolve(contexte)                     ContextResolver
@@ -279,10 +279,10 @@ alertService.raiseIfNeeded
 ### 4.1 Confiance et fiabilité
 
 `ConfidenceEvaluator` : seuils `high = 0,85`, `low = 0,60`.
-**En deçà de `low`, `reliable = false` — et un diagnostic non fiable ne lève aucune alerte.**
+**En deçà de `low`, `reliable = false` : et un diagnostic non fiable ne lève aucune alerte.**
 
 > Un diagnostic peu fiable ne conclut rien : il ne doit ni lever d'alerte, ni servir de motif
-> pour en refermer une. L'exploitant se déplacerait — ou cesserait de se déplacer — sur la foi
+> pour en refermer une. L'exploitant se déplacerait, ou cesserait de se déplacer, sur la foi
 > d'une conclusion que le système lui-même ne soutient pas.
 
 ### 4.2 Corroboration : deux voies indépendantes
@@ -294,13 +294,13 @@ alertService.raiseIfNeeded
 |---|---|
 | ≥ 0,60 | les conditions **corroborent** le diagnostic |
 | ≤ 0,20 | les conditions **ne soutiennent pas** la progression : symptôme d'un passé, extension peu probable |
-| entre | rien de concluant — `null` |
+| entre | rien de concluant, `null` |
 
 La force de l'argument tient à l'indépendance : la probabilité vient d'un réseau convolutif
 entraîné sur des images, le score de risque d'un moteur déterministe appliqué à des mesures de
 sol. **Elles n'ont aucune information en commun.**
 
-### 4.3 Explication comparative — `ComparativeExplainer`
+### 4.3 Explication comparative, `ComparativeExplainer`
 
 Répond à « pourquoi cette maladie, et pas l'autre ? ».
 
@@ -317,19 +317,19 @@ et produit quatre énoncés distincts :
 > Les confondre sous une formule unique donnerait une phrase toujours vraie et jamais
 > informative. Le second cas est celui qui compte le plus : **le taire serait malhonnête**.
 
-**Chaîne image uniquement** — la chaîne capteur n'a pas d'alternatives à départager.
+**Chaîne image uniquement** : la chaîne capteur n'a pas d'alternatives à départager.
 
 Sur `/explain`, les probabilités du modèle **ne sont pas conservées** : la comparaison est
 reconstruite depuis les seules conditions mesurées, exactement reproductibles depuis le relevé
 enregistré. C'est la même règle que celle posée en tête de `DiagnosisExplainer`.
 
-### 4.4 `DiagnosisExplainer` — rien n'est recalculé
+### 4.4 `DiagnosisExplainer` : rien n'est recalculé
 
 Tout provient des **colonnes de traçabilité** des recommandations (`source_rule_id`,
 `measure_field`, `observed_value`, `threshold_value`).
 
 > Recalculer donnerait la justification d'aujourd'hui, pas celle du conseil tel qu'il a été
-> émis — et les deux divergeraient dès qu'un seuil agronomique serait modifié. C'est aussi la
+> émis, et les deux divergeraient dès qu'un seuil agronomique serait modifié. C'est aussi la
 > raison pour laquelle `IrrigationAdapter` **préserve** ces colonnes en reformulant le texte.
 
 ---
@@ -345,15 +345,15 @@ Tout provient des **colonnes de traçabilité** des recommandations (`source_rul
 | 2 | **`AgronomicEngine`** | Compare aux plages de `CropRequirement`, affinées **par stade** (`CropRequirementResolver`). Sévérité = `(écart/amplitude)·(1−tolérance)`, clampée 0–1. Calcule aussi VPD et déséquilibre NPK |
 | 3 | **`TrendAnalyzer`** | Régression des **moindres carrés** sur une fenêtre récente, projette le franchissement de seuil (horizon 12 h) |
 | 4 | **`CorrelationEngine`** | Chaîne image : filtre les `CorrelationRule` par la valeur mesurée |
-| 5 | **`WeatherEngine`** | **V20** — prévisions Open-Meteo : différer l'irrigation, refuser un traitement avant la pluie, alerte préventive sur humidité annoncée |
+| 5 | **`WeatherEngine`** | **V20** : prévisions Open-Meteo : différer l'irrigation, refuser un traitement avant la pluie, alerte préventive sur humidité annoncée |
 | 6 | **`ConflictArbitrator`** | Réconcilie les conseils contradictoires : **ajoute** une synthèse, ne retire **jamais** |
-| 7 | **`IrrigationAdapter`** | **V16** — reformule les conseils inapplicables sur la parcelle |
+| 7 | **`IrrigationAdapter`** | **V16** : reformule les conseils inapplicables sur la parcelle |
 
 ### 5.1 Pourquoi `AgronomicEngine` normalise par l'amplitude
 
 L'écart est rapporté à l'**amplitude de la plage optimale**, pas au seuil lui-même : une
 culture à exigences étroites voit ses dépassements pesés plus lourdement qu'une culture
-tolérante — ce qui est agronomiquement juste. À défaut d'amplitude (seuils nutritifs, sans
+tolérante, ce qui est agronomiquement juste. À défaut d'amplitude (seuils nutritifs, sans
 maximum), on retombe sur le seuil.
 
 ### 5.2 Pourquoi `TrendAnalyzer` contrôle le R²
@@ -388,7 +388,7 @@ Deux garde-fous :
   valeur explicitement pluviale : en l'absence d'information, mieux vaut laisser le conseil
   d'origine que le réécrire sur une hypothèse.
 
-### 5.5 `WeatherEngine` — dégradation propre obligatoire
+### 5.5 `WeatherEngine` : dégradation propre obligatoire
 
 Rend une **liste vide** si : la météo est désactivée, la parcelle n'a pas de coordonnées, ou le
 fournisseur ne répond pas.
@@ -397,7 +397,7 @@ fournisseur ne répond pas.
 > indisponible retire une capacité, elle ne casse rien.**
 
 Le conseil « différer l'irrigation » emprunte la catégorie `PLUIE_ANNONCEE`, que
-`ConflictArbitrator` sait concilier avec `STRESS_HYDRIQUE` — sans traitement particulier.
+`ConflictArbitrator` sait concilier avec `STRESS_HYDRIQUE` : sans traitement particulier.
 Le risque projeté emprunte `RISQUE_MALADIE`, la même que `RiskEngine`, pour que la
 déduplication et l'arbitrage les traitent comme relevant du même domaine.
 
@@ -405,10 +405,10 @@ déduplication et l'arbitrage les traitent comme relevant du même domaine.
 
 Redis partagé, Caffeine local devant (`TwoLevelCache`).
 
-- TTL partagé **30 min**, local **5 min** — plus court, car rien ne peut vider le cache local
+- TTL partagé **30 min**, local **5 min** : plus court, car rien ne peut vider le cache local
   depuis l'extérieur : cette durée borne l'écart possible entre deux instances.
-- **Le TTL n'est pas un confort.** Sans lui, une modification faite directement en base — au
-  `psql` ou au pgAdmin, ce qui est le cas courant pour ajuster un seuil — ne serait **jamais
+- **Le TTL n'est pas un confort.** Sans lui, une modification faite directement en base, au
+  `psql` ou au pgAdmin, ce qui est le cas courant pour ajuster un seuil, ne serait **jamais
   vue** : l'éviction ne se déclenche que sur les écritures passant par l'API. L'administrateur
   verrait sa modification enregistrée sans effet sur les diagnostics.
 - Les clés contiennent le nom de la culture, qui vient de la requête : `knowledgeMaxEntries`
@@ -423,13 +423,13 @@ C'est la ligne directrice des lots V16 → V22 : **le système calcule et décid
 demande pas davantage de saisie.** Chaque champ ajouté est l'entrée d'un calcul, pas un
 formulaire de plus.
 
-### 6.1 `GrowthStageResolver` — le stade se déduit
+### 6.1 `GrowthStageResolver` : le stade se déduit
 
 **Le défaut corrigé.** `growth_stage` est une colonne saisie à la main. Personne ne revient la
 modifier : une tomate plantée en mars reste « LEVEE » jusqu'à la récolte. Or
 `CropRequirementResolver` infléchit les seuils agronomiques selon ce stade.
 
-> Le système raisonnait sur un stade faux — **avec exactement la même assurance** que sur un
+> Le système raisonnait sur un stade faux, **avec exactement la même assurance** que sur un
 > stade juste, ce qui est le pire des deux mondes.
 
 **Proportion du cycle, pas jours fixes.** Une variété précoce et une tardive traversent les
@@ -448,22 +448,22 @@ s'en écarter produirait un stade sans seuils associés, silencieusement ignoré
 consommé. Un stade recalculé que personne ne lit n'a aucune valeur ; ce qui compte est qu'il
 soit juste au moment où le moteur s'en sert.
 
-`stageFor` rend `null` pour « je ne sais pas » (culture inconnue, pas de date de plantation) —
+`stageFor` rend `null` pour « je ne sais pas » (culture inconnue, pas de date de plantation) -
 jamais « aucun stade ». L'appelant conserve alors la valeur enregistrée.
 
-### 6.2 `EffectAnalyzer` — le système évalue ses propres conseils
+### 6.2 `EffectAnalyzer` : le système évalue ses propres conseils
 
 Compare les **48 h avant** et les **48 h après** une intervention.
 
-**Pourquoi 48 h** : assez pour lisser le cycle jour/nuit — sans quoi une irrigation faite le
-matin serait comparée à un après-midi, et l'écart mesurerait la météo plutôt que l'action — et
+**Pourquoi 48 h** : assez pour lisser le cycle jour/nuit, sans quoi une irrigation faite le
+matin serait comparée à un après-midi, et l'écart mesurerait la météo plutôt que l'action, et
 assez court pour que l'effet de l'intervention domine encore.
 
 **Le sens de l'amélioration dépend du type** : une irrigation doit faire *monter* l'humidité.
 `InterventionType` porte `targetMeasure` et `expectsIncrease`.
 
 **`TRAITEMENT` n'a pas de mesure cible.** Produire un écart d'humidité pour un fongicide
-donnerait un chiffre sans rapport, **avec l'apparence de la rigueur** — pire que de ne rien
+donnerait un chiffre sans rapport, **avec l'apparence de la rigueur** : pire que de ne rien
 dire. Le verdict est alors `INDETERMINE`, et l'analyse porte sur le nombre de diagnostics
 anormaux.
 
@@ -474,7 +474,7 @@ décrédibiliserait tous les autres verdicts.
 **`limitation` est toujours renseigné.** Une comparaison avant/après n'établit pas une
 causalité : une pluie survenue dans la même fenêtre produirait le même chiffre.
 
-### 6.3 `MarginCalculator` — tout est recalculé, rien n'est stocké
+### 6.3 `MarginCalculator` : tout est recalculé, rien n'est stocké
 
 > Un total mis en cache diverge dès la première correction de saisie, et personne ne sait plus
 > lequel des deux chiffres croire.
@@ -485,7 +485,7 @@ causalité : une pluie survenue dans la même fenêtre produirait le même chiff
 - Charges agrégées **en base** par type (`aggregateCostByType`).
 - `costRatio` est `null` si le produit est nul : diviser par zéro afficherait « charges à
   l'infini » pour une parcelle simplement pas encore récoltée.
-- `marginPerHectare` et `yieldPerHectare` sont `null` sans `plantedArea` — et l'absence est
+- `marginPerHectare` et `yieldPerHectare` sont `null` sans `plantedArea` : et l'absence est
   expliquée dans `missingData`.
 
 **`limitation` est une constante, toujours renvoyée** : le rapprochement « conseils suivis /
@@ -493,9 +493,9 @@ rendement » est descriptif, jamais causal. Le sol, la variété, la météo et 
 à la parcelle varient ensemble, et une exploitation ne fournit pas l'échantillon qui
 permettrait de les démêler.
 
-> **Le dire est plus solide que de le taire** — un jury le demanderait de toute façon.
+> **Le dire est plus solide que de le taire** : un jury le demanderait de toute façon.
 
-### 6.4 `TimelineComposer` — fusion en mémoire, assumée
+### 6.4 `TimelineComposer` : fusion en mémoire, assumée
 
 Sept sources, tri en mémoire. Une union SQL sur sept tables aux colonnes différentes serait
 illisible et fragile ; sur une fenêtre bornée, avec chaque source plafonnée à 200 lignes, le
@@ -503,18 +503,18 @@ volume reste de l'ordre de la centaine.
 
 **Relevés marquants seulement** (anomalies). Une parcelle instrumentée produit un relevé toutes
 les quelques minutes : les verser tous rendrait la chronologie illisible et noierait ce qu'on y
-cherche. Un relevé nominal n'est pas un événement — c'est le fonctionnement normal, et il a
+cherche. Un relevé nominal n'est pas un événement, c'est le fonctionnement normal, et il a
 déjà sa vue (la série agrégée).
 
 **Pagination après la fusion**, pas par source : « les vingt derniers événements » ne veut rien
 dire si chaque source rend ses vingt derniers séparément.
 
-**Les changements de stade sont reconstitués** depuis la date de plantation — ils ne sont
+**Les changements de stade sont reconstitués** depuis la date de plantation, ils ne sont
 enregistrés nulle part, mais c'est une fonction déterministe du temps. Un stade est daté à
 minuit, ce qui le place **avant** les événements horodatés du même jour : c'est l'ordre juste,
 le stade étant le contexte dans lequel ils surviennent.
 
-### 6.5 `PlotCodeGenerator` — séquence, pas comptage
+### 6.5 `PlotCodeGenerator` : séquence, pas comptage
 
 `CodeComposer.refWithYear("PARC", …, nextval('plot_code_seq'))`.
 
@@ -529,7 +529,7 @@ disproportionné.
 
 ## 7. Alertes et notifications
 
-### 7.1 `AlertServiceImpl` — la signature porte la situation
+### 7.1 `AlertServiceImpl` : la signature porte la situation
 
 **Déduplication par signature**, pas par relevé : une alerte porte sur une *situation*
 (`<source>:<culture>:<résultat>`), et tant qu'une alerte ouverte porte la même empreinte sur la
@@ -537,7 +537,7 @@ même parcelle, aucune nouvelle n'est créée.
 
 **Réconciliation automatique** :
 
-- `closeStaleAlerts` — la situation observée sur cette voie a changé : ce qu'on y signalait n'a
+- `closeStaleAlerts` : la situation observée sur cette voie a changé : ce qu'on y signalait n'a
   plus lieu d'être → `AUTO_SITUATION_REMPLACEE`.
 - Plus rien d'urgent → `AUTO_SITUATION_NORMALISEE`.
 - Situation reconstatée sans acquittement → `escalationCount++`, et au-delà du seuil (3),
@@ -545,14 +545,14 @@ même parcelle, aucune nouvelle n'est créée.
   confondre avec le bruit de fond.
 
 **Alertes techniques** (V17) : signature `TECHNIQUE:<technicalId>`, niveau `ELEVEE` et non
-`CRITIQUE` — la parcelle n'est pas en danger, c'est la surveillance qui l'est ; réserver le
+`CRITIQUE` : la parcelle n'est pas en danger, c'est la surveillance qui l'est ; réserver le
 niveau critique aux situations qui menacent la culture préserve son sens.
 
 Elles **se referment** quand le verdict revient à `SAINE` : sans cela, une sonde remplacée
 laisserait un signalement que plus rien ne justifie, et le technicien apprendrait à ignorer une
 liste qui ne se vide jamais.
 
-### 7.2 L'outbox — le maximum que l'infrastructure permet
+### 7.2 L'outbox, le maximum que l'infrastructure permet
 
 Le projet n'a **ni ordonnanceur, ni file de messages, ni exécution asynchrone**. L'outbox
 (V15) réduit le motif à ce que cela autorise :
@@ -569,10 +569,10 @@ Le projet n'a **ni ordonnanceur, ni file de messages, ni exécution asynchrone**
 Reprise : `dispatchPending(batchSize)`, borné, déclenché après l'ingestion et exposé sur
 `POST /admin/notifications/dispatch`.
 
-### 7.3 `RecipientResolver` — le manque que cela comble
+### 7.3 `RecipientResolver` : le manque que cela comble
 
 `notification_outbox.recipient` existait depuis V15 et **n'avait jamais été renseigné**. Le seul
-canal implémenté écrivait dans les journaux et n'avait besoin de personne — ce qui a masqué le
+canal implémenté écrivait dans les journaux et n'avait besoin de personne, ce qui a masqué le
 fait que le système ne savait pas à qui il s'adressait.
 
 - **L'affecté prime sur le propriétaire** : si quelqu'un s'est vu confier le traitement, c'est
@@ -580,20 +580,20 @@ fait que le système ne savait pas à qui il s'adressait.
 - **Seuil personnel** > seuil global. Notifier tout le monde de la même façon revient à ne
   notifier personne : celui qu'on réveille à 3 h pour une situation qui pouvait attendre coupe
   ses notifications, et n'apprendra pas non plus la critique du lendemain.
-- **Heures de silence** — plage pouvant enjamber minuit, traitée explicitement.
+- **Heures de silence** : plage pouvant enjamber minuit, traitée explicitement.
   **Une alerte `CRITIQUE` passe outre** : la reporter la viderait de son sens.
-- **Regroupement** — `plotId:level:tranche-de-10-min`. Le niveau fait partie de l'empreinte
+- **Regroupement** : `plotId:level:tranche-de-10-min`. Le niveau fait partie de l'empreinte
   délibérément : réunir une alerte moyenne et une critique ferait passer la seconde pour une
   ligne parmi d'autres.
 - **Pas d'adresse ⇒ rien n'est enfilé.** Une ligne sans destinataire échouerait à chaque
   reprise sans jamais aboutir ; mieux vaut le dire une fois dans les journaux.
 
-### 7.4 `HttpSmsChannel` — pourquoi aucun SDK d'opérateur
+### 7.4 `HttpSmsChannel` : pourquoi aucun SDK d'opérateur
 
 Africa's Talking, Twilio et les passerelles locales exposent toutes la même chose : une URL, un
 corps portant un numéro et un texte, un en-tête d'autorisation.
 
-> Un client par opérateur reviendrait à réécrire trois fois le même appel HTTP — et à devoir
+> Un client par opérateur reviendrait à réécrire trois fois le même appel HTTP, et à devoir
 > **livrer du code pour changer de fournisseur**, au moment précis où l'ancien ne marche plus.
 
 Ici, changer d'opérateur est une modification du fichier de configuration.
@@ -613,7 +613,7 @@ transport. La répéter ne ferait que consommer du crédit.
 
 ## 8. Cloisonnement et organisation
 
-### 8.1 `AccessGuard` — le pari qui a tenu
+### 8.1 `AccessGuard` : le pari qui a tenu
 
 **Le défaut corrigé.** Rien ne rattachait une requête à un propriétaire :
 `GET /plots?userId=42` renvoyait les parcelles de l'utilisateur 42 à quiconque le demandait.
@@ -622,8 +622,8 @@ transport. La répéter ne ferait que consommer du crédit.
 serait alors à réécrire partout le jour où la notion de propriétaire s'élargit.
 
 > **Ce jour est arrivé avec V22, et le pari a tenu** : l'élargissement aux exploitations tient
-> dans cette seule classe. Parce que **tous** les domaines — cultures, boîtiers, relevés,
-> diagnostics, observations, interventions, récoltes — passent par `PlotService.require(id)`,
+> dans cette seule classe. Parce que **tous** les domaines, cultures, boîtiers, relevés,
+> diagnostics, observations, interventions, récoltes, passent par `PlotService.require(id)`,
 > qui l'appelle.
 
 ### 8.2 La règle appliquée
@@ -641,7 +641,7 @@ C'est la propriété la plus importante de V22, et elle est intentionnelle :
 
 | Garantie | Comment elle est tenue |
 |---|---|
-| Une parcelle **sans** exploitation se comporte comme avant | `roleOn()` court-circuite sur `farm == null` — **aucune requête supplémentaire n'est émise** |
+| Une parcelle **sans** exploitation se comporte comme avant | `roleOn()` court-circuite sur `farm == null` : **aucune requête supplémentaire n'est émise** |
 | Une appartenance **ajoute** un accès, n'en retire aucun | `hasAnyAccess()` = propriétaire direct **OU** membre |
 | Une exploitation mal configurée n'enferme personne dehors | corollaire du précédent |
 | Archiver une exploitation ne prive personne | les parcelles redeviennent indépendantes ; leur propriétaire ne l'a jamais tenu de l'exploitation |
@@ -650,7 +650,7 @@ C'est la propriété la plus importante de V22, et elle est intentionnelle :
 **Nullabilité en cascade** : `plots.farm_id` nullable, `farms.cooperative_id` nullable. Aucune
 donnée existante n'est invalidée.
 
-### 8.4 `AccessScope` — le rôle module le domaine
+### 8.4 `AccessScope` : le rôle module le domaine
 
 | Rôle | `AGRONOMIQUE` | `ECONOMIQUE` | `TECHNIQUE` |
 |---|:---:|:---:|:---:|
@@ -660,15 +660,15 @@ donnée existante n'est invalidée.
 | `TECHNICIEN` | ❌ | ❌ | ✅ |
 
 > Un technicien venu changer une sonde n'a aucune raison de voir les marges. Confondre les deux
-> reviendrait à ouvrir la comptabilité à quiconque intervient sur un boîtier — ce qui, **dans un
+> reviendrait à ouvrir la comptabilité à quiconque intervient sur un boîtier, ce qui, **dans un
 > milieu où tout le monde se connaît, est un problème social avant d'être technique**.
 
 Deux formes d'application :
 
-- **`requireScope(plot, scope)`** — lève un 403 explicite. Employée sur
+- **`requireScope(plot, scope)`** : lève un 403 explicite. Employée sur
   `/plots/{id}/economics` : l'appelant connaît déjà la parcelle, il n'y a plus rien à lui
   cacher de son existence, et lui dire pourquoi lui évite de croire à une panne.
-- **`canRead(plot, scope)`** — non levante. Employée sur `/overview/economics` : les parcelles
+- **`canRead(plot, scope)`** : non levante. Employée sur `/overview/economics` : les parcelles
   interdites sont **écartées** de la comparaison plutôt que de la faire échouer.
 
 **Un seul rôle par personne et par exploitation** : deux rôles simultanés rendraient
@@ -691,32 +691,32 @@ qu'un test de taille caché dans la requête.
 
 Deux mappings à connaître :
 
-- **`NoResourceFoundException → ENDPOINT_NOT_FOUND`** — « la route n'existe pas », à distinguer
+- **`NoResourceFoundException → ENDPOINT_NOT_FOUND`** : « la route n'existe pas », à distinguer
   de `RESOURCE_NOT_FOUND` (« la route existe, l'entité non »). Cette distinction fait gagner
   des heures de débogage.
-- **`IllegalArgumentException → 400 BAD_REQUEST`** avec le message métier — les services
+- **`IllegalArgumentException → 400 BAD_REQUEST`** avec le message métier, les services
   knowledge lèvent cette exception sur violation de règle (seuils incohérents, doublon,
   culture inconnue).
 
 **Exceptions maison** sous `exception/customs/`, toutes `extends BaseException` et porteuses
 d'un `errorCode`. Vocabulaire dans `utils/error/ErrorCode`.
 
-### 9.2 `TimeRange` — pourquoi des bornes ouvertes
+### 9.2 `TimeRange` : pourquoi des bornes ouvertes
 
 Écrire `(:from is null or col >= :from)` paraissait naturel mais posait deux problèmes :
 
 1. PostgreSQL ne peut pas inférer le type d'un paramètre qui n'apparaît que dans une
    comparaison à `NULL` → `could not determine data type of parameter`.
 2. Même typé, ce prédicat **interdit au planificateur d'utiliser l'index** sur la colonne de
-   date — précisément celui qui compte sur une série temporelle.
+   date, précisément celui qui compte sur une série temporelle.
 
 `TimeRange.from(null)` → `Instant.EPOCH`, `TimeRange.to(null)` → `9999-12-31`. La clause devient
 un simple encadrement, typé et indexable.
 
-### 9.3 `SemanticSort` — trier par urgence, pas par alphabet
+### 9.3 `SemanticSort` : trier par urgence, pas par alphabet
 
 Trier sur les colonnes en clair donnait un ordre alphabétique : `?sort=priority,asc` renvoyait
-`BASSE, BASSE, …, HAUTE` — **l'inverse de l'urgence**, et la première page n'était pas la plus
+`BASSE, BASSE, …, HAUTE` : **l'inverse de l'urgence**, et la première page n'était pas la plus
 urgente.
 
 `SemanticSort.rankExpression("a.level", "CRITIQUE", "ELEVEE", "MOYENNE")` produit une expression
@@ -748,7 +748,7 @@ Sérialise via **Jackson 3** (`tools.jackson`).
 ### 9.6 Cache à deux niveaux
 
 `TwoLevelCacheManager` : Redis partagé, Caffeine local devant.
-**Bascule sur Caffeine dès qu'un appel Redis échoue** — une lenteur de Redis ne doit pas se
+**Bascule sur Caffeine dès qu'un appel Redis échoue** : une lenteur de Redis ne doit pas se
 propager à l'ingestion. Timeouts courts (2 s).
 
 `CacheInvalidationBroadcaster` propage les évictions entre instances.
@@ -778,46 +778,46 @@ Migrations dans `src/main/resources/db/migration/`. Conventions d'identifiant :
 | **V7** | `recommendation_arbitration` + seed |
 | **V8** | cycle de vie des alertes (signature, acquittement, résolution) |
 | **V9** | traçabilité des recommandations |
-| **V10** | `crop_stage_requirement` — seuils **par stade** |
+| **V10** | `crop_stage_requirement` : seuils **par stade** |
 | **V11** | contraintes `CHECK` sur tout le vocabulaire fermé + bornes de plausibilité |
 | **V12** | verrous optimistes (`@Version`) |
 | **V13** | complétion du cycle de vie des alertes (escalade, motif de résolution) |
 | **V14** | retour d'usage sur recommandation |
 | **V15** | `notification_outbox` |
-| **V16** | **champs métier & géolocalisation** — voir ci-dessous |
-| **V17** | **santé des sondes** — `iot_devices.sensor_health`, `alerts.category` |
-| **V18** | **acheminement** — `users.phone`, `notification_preference`, `group_key`, `deferred_until` |
+| **V16** | **champs métier & géolocalisation** : voir ci-dessous |
+| **V17** | **santé des sondes** : `iot_devices.sensor_health`, `alerts.category` |
+| **V18** | **acheminement** : `users.phone`, `notification_preference`, `group_key`, `deferred_until` |
 | **V19** | **`interventions`** |
 | **V20** | **`weather_forecast`** + `chk_recommendations_type` étendue à `METEO` |
 | **V21** | **`harvests`** |
-| **V22** | **organisation** — `cooperatives`, `farms`, `farm_membership`, `plots.farm_id` |
+| **V22** | **organisation** : `cooperatives`, `farms`, `farm_membership`, `plots.farm_id` |
 
 ### 10.1 Décisions de schéma à connaître
 
-**V16 — `temperature` n'est pas renommée.** Elle désigne l'air ; le contrat d'API et la feature
+**V16, `temperature` n'est pas renommée.** Elle désigne l'air ; le contrat d'API et la feature
 map du microservice en dépendent. `temperature_sol` s'ajoute à côté, et deux `COMMENT ON COLUMN`
 lèvent l'ambiguïté en base.
 
-**V16 — index partiel sur `plot_code`.** `CREATE UNIQUE INDEX … WHERE plot_code IS NOT NULL` :
+**V16, index partiel sur `plot_code`.** `CREATE UNIQUE INDEX … WHERE plot_code IS NOT NULL` :
 les parcelles héritées n'ont pas de code, et `NULL` ne doit pas entrer en collision avec `NULL`.
 
-**V18 — l'unicité `(alert_id, channel)` de V15 est supprimée.** Elle datait d'un temps où une
+**V18, l'unicité `(alert_id, channel)` de V15 est supprimée.** Elle datait d'un temps où une
 alerte donnait au plus un envoi par canal. Le regroupement change cela, et `group_key`
-déduplique mieux — elle couvre plusieurs alertes, là où l'index ne couvrait qu'une.
+déduplique mieux, elle couvre plusieurs alertes, là où l'index ne couvrait qu'une.
 
-**V19 — `interventions.recommendation_id` est nullable, et c'est essentiel.** Les exploitants
+**V19, `interventions.recommendation_id` est nullable, et c'est essentiel.** Les exploitants
 agissent aussi de leur propre chef, et ce sont précisément ces actions-là qui expliquent des
 évolutions que le système ne comprendrait pas autrement : une irrigation non consignée fait
 remonter l'humidité, et le moteur conclurait à une pluie qui n'a pas eu lieu.
 
-**V21 — `harvests.crop_id` est obligatoire**, contrairement à `interventions.crop_id`. Une
+**V21, `harvests.crop_id` est obligatoire**, contrairement à `interventions.crop_id`. Une
 récolte qui ne se rattache à aucune campagne n'entre dans aucun calcul de marge : l'accepter
 reviendrait à enregistrer une donnée sans usage.
 
-**V21 — prix unitaire, pas montant total.** Le total se recalcule ; un prix unitaire perdu ne
+**V21, prix unitaire, pas montant total.** Le total se recalcule ; un prix unitaire perdu ne
 se retrouve pas, et c'est lui qui permet de comparer deux campagnes de volumes différents.
 
-**V22 — tout est nullable.** Voir §8.3.
+**V22, tout est nullable.** Voir §8.3.
 
 > ⚠️ **Les valeurs agronomiques semées (V3, V6, V7, V10) sont indicatives.** Le commentaire de
 > V10 le dit explicitement. Elles doivent être validées par des sources agronomiques
@@ -828,7 +828,7 @@ se retrouve pas, et c'est lui qui permet de comparer deux campagnes de volumes d
 ## 11. Configuration
 
 Structure du fichier = structure de `BilangaProperties`. Toute clé qui ne se lie pas est
-**ignorée en silence** — d'où la règle §2.5.
+**ignorée en silence** : d'où la règle §2.5.
 
 ```yaml
 bilanga:
@@ -863,7 +863,7 @@ app:
 
 | Clé | Défaut | Effet |
 |---|---|---|
-| `bilanga.notification.sms.url` | **vide** | canal SMS **indisponible** — rien n'est enfilé, aucun échec compté |
+| `bilanga.notification.sms.url` | **vide** | canal SMS **indisponible** : rien n'est enfilé, aucun échec compté |
 | `bilanga.weather.enabled` | `true` | à `false`, `WeatherEngine` rend une liste vide |
 | `bilanga.sensor-health.enabled` | `true` | à `false`, verdict `SAINE` systématique |
 
@@ -897,11 +897,11 @@ sont deux répliques récentes.
 
 1. Classe dans `knowledge/service/support`, sans état, sans transaction.
 2. Émet des `RecommendationItem` avec **la traçabilité renseignée** (`measureField`,
-   `observedValue`, `thresholdValue`) — sans quoi `DiagnosisExplainer` ne saura pas justifier.
+   `observedValue`, `thresholdValue`), sans quoi `DiagnosisExplainer` ne saura pas justifier.
 3. Réutilise une **catégorie existante** si le domaine est le même : c'est ce qui permet à
    `ConflictArbitrator` et à la déduplication de faire leur travail.
 4. Nouveau `type` ⇒ **étendre `chk_recommendations_type`** dans une migration. Sans cela, la
-   première recommandation ferait échouer son insertion — et, survenant au cœur du diagnostic,
+   première recommandation ferait échouer son insertion, et, survenant au cœur du diagnostic,
    ferait perdre le diagnostic entier.
 5. Exposer via `KnowledgeService`, appeler dans les **quatre** entrées de `DiagnosisServiceImpl`.
 6. **Prévoir le silence** : liste vide si la source est indisponible.
@@ -910,7 +910,7 @@ sont deux répliques récentes.
 
 Une seule chose à faire : implémenter `NotificationChannel` (`name`, `isAvailable`, `send`).
 
-`isAvailable()` doit répondre **faux tant que le canal n'est pas configuré** — c'est ce qui
+`isAvailable()` doit répondre **faux tant que le canal n'est pas configuré** : c'est ce qui
 évite d'accumuler des échecs pour un canal qui n'existe pas encore. Un échec lève simplement
 une exception : **la reprise est la charge de l'expéditeur, pas du canal.**
 
@@ -951,14 +951,14 @@ docker compose up -d postgres  # base de dev (port 55820)
 | Apparence | Réalité |
 |---|---|
 | `@Async` sur `AuditServiceImpl.save` | **`@EnableAsync` absent** → exécution synchrone |
-| Dépendances RabbitMQ, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker | **Aucun code Java** ne les utilise — scaffolding fintech « bokati » résiduel |
+| Dépendances RabbitMQ, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker | **Aucun code Java** ne les utilise, scaffolding fintech « bokati » résiduel |
 | Réglages MinIO, outbox/document workers, rate-limits mobile-money dans `.env` | idem |
 | `AdminApiAuthorizationManager` mappe `BILLING`, `PAYMENT`, `KYC`, `DOCUMENTS` | Modules **inexistants** côté métier |
-| `diagnosis/dto/response/SoilPrediction` et `VisionPrediction` | **Doublons morts** — utiliser ceux de `client/dto/response` |
+| `diagnosis/dto/response/SoilPrediction` et `VisionPrediction` | **Doublons morts** : utiliser ceux de `client/dto/response` |
 | Code GeoIP MaxMind dans `UserSessionServiceImpl` | Commenté |
-| Envoi d'e-mails | **Commenté** — les codes OTT et de réinitialisation reviennent dans la réponse API |
+| Envoi d'e-mails | **Commenté** : les codes OTT et de réinitialisation reviennent dans la réponse API |
 
-### 13.2 Sécurité — posture actuelle
+### 13.2 Sécurité, posture actuelle
 
 > ⚠️ **Permissive, et à durcir avant toute démonstration.**
 
@@ -983,7 +983,7 @@ PostgreSQL joignable. Ni H2, ni Testcontainers.
 > Les sections « H2 / tests unitaires / MockMvc / `@MockBean AiClient` » des anciens documents
 > sont **fictives**. Écrire de vrais tests est un chantier ouvert, pas un acquis.
 
-**Ce qui se teste sans base** — les classes de `service/support` sont sans état et sans
+**Ce qui se teste sans base** : les classes de `service/support` sont sans état et sans
 transaction, donc directement instanciables : `GrowthStageResolver`, `PlausibilityChecker`,
 `IrrigationAdapter`, `ConfidenceEvaluator`, `DerivedIndicators`, `CsvSeriesWriter`,
 `ComparativeExplainer`. **C'est par là qu'il faut commencer.**
@@ -992,16 +992,16 @@ transaction, donc directement instanciables : `GrowthStageResolver`, `Plausibili
 
 | Point | Détail |
 |---|---|
-| `GeneratorOfId` fait des `System.out.println` | bruit à chaque identifiant généré — à nettoyer |
+| `GeneratorOfId` fait des `System.out.println` | bruit à chaque identifiant généré, à nettoyer |
 | `.env` incohérent | `SPRING_DATASOURCE_URL` (5434) ≠ `application.yaml` (55820) ≠ `compose.yaml` ; deux mots de passe (`bilanga25` / `bokati25`) |
 | Swagger inaccessible | `/v3/api-docs` et `/swagger-ui/**` répondent 401 |
 | Migrations V16→V22 **non exécutées** | validées à la compilation seulement ; le premier démarrage sur un Postgres réel est la vérification qui manque |
-| `AlertService.findOpen()` / `findByPlot()` | plus utilisés depuis l'ajout de `search()` — candidats au retrait |
+| `AlertService.findOpen()` / `findByPlot()` | plus utilisés depuis l'ajout de `search()` : candidats au retrait |
 | Purge de `weather_forecast` | déclenchée au rafraîchissement seulement : une parcelle qui cesse d'être interrogée conserve ses prévisions périmées |
 
 ### 13.5 Documents à ne pas croire sur parole
 
-`PROJECT_CONTEXT.md` et les anciennes versions de `CLAUDE.md` décrivaient une **cible**, pas le
+Les premiers documents de conception décrivaient une **cible**, pas le
 code. Écarts constatés : « Java 17 » (c'est Java 25), « 18 tables » (~40), « base H2 »
 (inexistante), « tests unitaires et d'intégration » (aucun), « `schema_complet.sql` »
 (inexistant), « notifications SMS/Email/WhatsApp fonctionnelles » (envois commentés).

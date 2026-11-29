@@ -17,13 +17,13 @@ import java.util.UUID;
  * <p><strong>Le problème.</strong> Le cache local (Caffeine) n'est joignable que
  * depuis l'instance qui le détient. Lorsqu'un administrateur corrige un seuil
  * agronomique, l'éviction vide le cache local de l'instance qui a traité la
- * requête, ainsi que le cache partagé — mais les <em>autres</em> instances
+ * requête, ainsi que le cache partagé, mais les <em>autres</em> instances
  * gardent leur copie et continuent d'appliquer l'ancienne valeur jusqu'à
  * expiration.
  *
  * <p>Sur un seul serveur, cela ne se voit pas. Dès qu'on met en service un
- * deuxième processus — et c'est la façon normale de monter en charge sur une
- * plateforme comme Heroku — deux requêtes identiques peuvent donner deux
+ * deuxième processus, et c'est la façon normale de monter en charge sur une
+ * plateforme comme Heroku, deux requêtes identiques peuvent donner deux
  * diagnostics différents selon l'instance qui répond. Un écart d'autant plus
  * déroutant qu'il est intermittent.
  *
@@ -34,7 +34,7 @@ import java.util.UUID;
  *
  * <p>Chaque message porte l'identifiant de son émetteur : sans cela, l'instance
  * qui publie recevrait son propre message et viderait une seconde fois un cache
- * qu'elle vient de vider — inoffensif mais inutile, et trompeur à la lecture des
+ * qu'elle vient de vider, inoffensif mais inutile, et trompeur à la lecture des
  * journaux.
  *
  * <p><strong>Une diffusion perdue n'est pas une erreur fatale.</strong> Si Redis

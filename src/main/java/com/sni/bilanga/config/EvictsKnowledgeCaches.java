@@ -12,12 +12,12 @@ import java.lang.annotation.Target;
  *
  * <p>À poser sur toute méthode qui modifie une table de connaissance. Sans elle,
  * un seuil corrigé depuis la console d'administration resterait sans effet sur
- * les diagnostics jusqu'au redémarrage — le pire des défauts de cache, puisque
+ * les diagnostics jusqu'au redémarrage, le pire des défauts de cache, puisque
  * l'administrateur voit sa modification enregistrée et constate qu'elle ne
  * change rien.
  *
  * <p>L'éviction est volontairement grossière : tous les caches pour toute
- * écriture. Ces écritures sont rares — quelques-unes par mois — et cibler
+ * écriture. Ces écritures sont rares, quelques-unes par mois, et cibler
  * finement introduirait un risque d'incohérence pour un gain nul.
  *
  * <p>Le regroupement en une annotation n'est pas cosmétique : la liste des

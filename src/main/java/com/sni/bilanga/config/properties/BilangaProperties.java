@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
  * <p><strong>Pourquoi cette classe existe.</strong> Les réglages étaient lus par
  * une trentaine d'annotations {@code @Value} disséminées dans autant de classes,
  * chacune portant sa propre valeur par défaut. Rien ne garantissait que la clé
- * écrite dans le fichier de configuration soit celle que le code lisait — et de
+ * écrite dans le fichier de configuration soit celle que le code lisait, et de
  * fait, elles avaient divergé : le fichier déclarait
  * {@code bilanga.risk.ml.base-url} quand le code demandait {@code bilanga.ml.base-url}.
  * Le réglage était donc ignoré, silencieusement, et c'est la valeur codée en dur
@@ -55,8 +55,8 @@ public class BilangaProperties {
         /**
          * Durée de vie dans le cache <strong>partagé</strong> (Redis).
          *
-         * Sans elle, une modification faite directement en base — au psql ou au
-         * pgAdmin, ce qui est le cas courant pour ajuster un seuil — ne serait
+         * Sans elle, une modification faite directement en base, au psql ou au
+         * pgAdmin, ce qui est le cas courant pour ajuster un seuil, ne serait
          * jamais vue : l'éviction ne se déclenche que sur les écritures passant
          * par l'API. Les moteurs appliqueraient l'ancienne valeur jusqu'au
          * redémarrage, et l'administrateur verrait sa modification enregistrée
@@ -70,7 +70,7 @@ public class BilangaProperties {
          *
          * Volontairement plus courte que celle du cache partagé : rien ne peut
          * vider ce cache depuis l'extérieur. Si une autre instance modifie un
-         * seuil, la copie locale de celle-ci ne l'apprendra qu'à l'expiration —
+         * seuil, la copie locale de celle-ci ne l'apprendra qu'à l'expiration -
          * cette durée borne donc l'écart possible entre deux instances.
          */
         @Min(1)
@@ -121,18 +121,18 @@ public class BilangaProperties {
          * <h2>Le problème</h2>
          *
          * <p>Un dyno hébergé s'endort après une période d'inactivité. Le premier appel qui
-         * suit paie le démarrage complet — chargement du runtime, des poids des modèles —
+         * suit paie le démarrage complet, chargement du runtime, des poids des modèles -
          * soit vingt à trente secondes. Or le client d'inférence coupe à
          * {@link #visionTimeoutSeconds} (30 s) et la plateforme coupe elle-même à 30 s :
          * <strong>le premier diagnostic après une mise en veille échoue presque à coup
          * sûr</strong>, et il se lit comme {@code ML_INDISPONIBLE}, c'est-à-dire comme une
-         * panne. C'est le pire moment pour ça — une démonstration commence toujours par le
+         * panne. C'est le pire moment pour ça, une démonstration commence toujours par le
          * premier appel.
          *
          * <h2>Ce que le réveil fait, et ne fait pas</h2>
          *
          * <p>Il n'empêche pas le service de s'endormir : il le réveille <strong>tant que le
-         * backend est lui-même actif</strong>. C'est exactement la garantie utile — quelqu'un
+         * backend est lui-même actif</strong>. C'est exactement la garantie utile, quelqu'un
          * qui interroge le backend va interroger l'inférence dans la minute. Le tenir éveillé
          * la nuit consommerait des heures de dyno sans que personne n'en profite.
          *
@@ -155,7 +155,7 @@ public class BilangaProperties {
             /**
              * Généreux, et volontairement : un service endormi met vingt à trente secondes à
              * répondre. Couper avant reviendrait à ne jamais réussir le seul appel qui
-             * compte — celui qui réveille.
+             * compte, celui qui réveille.
              */
             @Min(1)
             private long timeoutSeconds = 60;
@@ -203,8 +203,8 @@ public class BilangaProperties {
          * <h2>Le manque comblé</h2>
          *
          * <p>Un relevé portant un {@code technicalId} inconnu était refusé en 404
-         * {@code DEVICE_NOT_REGISTERED}. C'est juste en exploitation — un boîtier
-         * fantôme fausserait le parc — mais c'est un mur en simulation : chaque
+         * {@code DEVICE_NOT_REGISTERED}. C'est juste en exploitation, un boîtier
+         * fantôme fausserait le parc, mais c'est un mur en simulation : chaque
          * nouveau montage Wokwi, chaque changement d'identifiant, imposait un
          * passage par {@code POST /devices} avec un jeton d'administration. Le
          * simulateur ne peut pas s'authentifier ; l'exploitant devait donc
@@ -217,7 +217,7 @@ public class BilangaProperties {
          * <p><strong>Ce que cela ouvre, exactement.</strong> Quiconque détient la
          * clé d'ingestion peut créer des boîtiers. Sans cette option il pouvait
          * déjà déposer des relevés sur tout boîtier existant, donc déclencher des
-         * diagnostics et des alertes — l'ajout élargit le bruit possible, il
+         * diagnostics et des alertes, l'ajout élargit le bruit possible, il
          * n'ouvre pas une porte qui était fermée.
          */
         @Data
@@ -332,7 +332,7 @@ public class BilangaProperties {
      * <p>Conséquence : une humidité du sol à 58 % quand la culture en demande 60 produit
      * un conseil de stress hydrique. Combiné à n'importe quel risque sanitaire, il
      * déclenchait une synthèse rédigée comme si <em>les deux</em> problèmes étaient
-     * sérieux — alors que les capteurs disaient le contraire de l'un des deux.
+     * sérieux, alors que les capteurs disaient le contraire de l'un des deux.
      *
      * <p><strong>Le défaut n'était pas d'ajouter, mais d'ajouter trop tôt.</strong>
      * L'invariant « on reformule, on n'efface pas » reste entier : rien n'est retiré, on
@@ -357,7 +357,7 @@ public class BilangaProperties {
         private double minDeviation = 0.15;
 
         /**
-         * À {@code false}, l'arbitrage retrouve son comportement d'avant — coprésence
+         * À {@code false}, l'arbitrage retrouve son comportement d'avant, coprésence
          * seule, sans regarder les mesures.
          *
          * <p>Prévu comme filet : si le filtrage appauvrit une démonstration, il se lève
@@ -417,7 +417,7 @@ public class BilangaProperties {
         @Min(2)
         private int minPoints = 4;
 
-        /** Nombre maximal de relevés rapatriés par boîtier — borne de coût. */
+        /** Nombre maximal de relevés rapatriés par boîtier, borne de coût. */
         @Min(2)
         private int maxReadings = 60;
 
@@ -446,18 +446,18 @@ public class BilangaProperties {
      * qu'il ne demande aucune clé : le système reste démontrable sans compte à
      * gérer, ni abonnement susceptible d'expirer.
      *
-     * <p>{@code enabled: false} rend le moteur météo silencieux — il produit une
+     * <p>{@code enabled: false} rend le moteur météo silencieux, il produit une
      * liste vide, exactement comme quand la parcelle n'a pas de coordonnées.
      * C'est la règle appliquée au microservice d'inférence : une capacité
      * indisponible retire une capacité, elle ne casse rien.
      */
     /**
-     * Risque de voisinage — le huitième moteur (V27).
+     * Risque de voisinage, le huitième moteur (V27).
      *
      * <p><strong>Ce qu'il apporte.</strong> Le système diagnostiquait une parcelle ;
      * il raisonne désormais sur un territoire. Une maladie détectée chez un voisin
      * proche élève le risque chez soi : la propagation est un fait agronomique que
-     * le système ignorait, alors qu'il disposait de tout pour le voir — les
+     * le système ignorait, alors qu'il disposait de tout pour le voir, les
      * coordonnées depuis la V16, l'index géographique depuis la V16, et tous les
      * diagnostics en base depuis l'origine. Il ne manquait que la requête.
      *
@@ -472,7 +472,7 @@ public class BilangaProperties {
     public static class Neighbourhood {
 
         /**
-         * À {@code false}, le moteur rend une liste vide — comme la météo
+         * À {@code false}, le moteur rend une liste vide, comme la météo
          * désactivée, comme l'absence de voisin. Une capacité indisponible retire
          * une capacité, elle ne casse rien.
          */
@@ -485,7 +485,7 @@ public class BilangaProperties {
          * foliaire se propage par le vent et par les allées et venues au sein d'un
          * même terroir. Plus large, on relierait des parcelles qui n'ont rien à voir
          * et chaque détection alerterait tout le village ; plus étroit, on ne
-         * retiendrait que les parcelles mitoyennes — cas où l'exploitant est déjà au
+         * retiendrait que les parcelles mitoyennes, cas où l'exploitant est déjà au
          * courant par son voisin.
          */
         @DecimalMin("0.1")
@@ -555,7 +555,7 @@ public class BilangaProperties {
         private double rainThresholdMm = 5;
 
         /**
-         * Délai sous lequel une pluie annoncée rend un traitement inutile — le
+         * Délai sous lequel une pluie annoncée rend un traitement inutile, le
          * produit serait lessivé avant d'agir.
          */
         @Min(1)
@@ -609,7 +609,7 @@ public class BilangaProperties {
          *
          * Les alertes de la même parcelle et du même niveau tombant dans la même
          * tranche sont réunies en un envoi. Cinq alertes en dix minutes doivent
-         * faire un message, pas cinq — sans quoi l'exploitant coupe ses
+         * faire un message, pas cinq, sans quoi l'exploitant coupe ses
          * notifications et n'apprendra pas non plus la suivante.
          */
         @Min(1)
@@ -631,12 +631,12 @@ public class BilangaProperties {
      * <p>Ce que le courriel apporte, et que le SMS ne peut pas : la place. Un SMS
      * est tronqué à 320 caractères ; le constat agronomique complet, avec ses
      * valeurs mesurées et ses seuils, y entre rarement. C'est le canal du
-     * <em>conseiller</em> et du technicien plus que celui de l'exploitant — d'où sa
+     * <em>conseiller</em> et du technicien plus que celui de l'exploitant, d'où sa
      * pertinence pour les alertes {@code TECHNIQUE}.
      *
      * <p><strong>Même contrat d'indisponibilité que le SMS</strong> : hôte vide ⇒
      * canal indisponible, rien n'est enfilé, aucun échec compté. C'est l'invariant
-     * du projet — une capacité indisponible retire une capacité, elle ne casse rien.
+     * du projet, une capacité indisponible retire une capacité, elle ne casse rien.
      */
     @Data
     public static class Email {
@@ -675,7 +675,7 @@ public class BilangaProperties {
          *
          * <h2>Pourquoi ce transport existe</h2>
          *
-         * <p>Le canal courriel parlait SMTP avec {@code AUTH LOGIN} — identifiant et mot
+         * <p>Le canal courriel parlait SMTP avec {@code AUTH LOGIN}, identifiant et mot
          * de passe en base64. <strong>Microsoft 365 a désactivé l'authentification basique
          * SMTP sur la plupart des locataires</strong> : sur un locataire moderne, ce
          * transport échoue à l'authentification quelles que soient les valeurs fournies,
@@ -692,7 +692,7 @@ public class BilangaProperties {
          *       {@code tenantId} ;</li>
          *   <li>un secret client ;</li>
          *   <li>la permission <strong>d'application</strong> {@code Mail.Send}
-         *       — pas la permission déléguée — avec <strong>consentement
+         *       pas la permission déléguée, avec <strong>consentement
          *       administrateur</strong>. Sans ce consentement, le jeton est délivré mais
          *       l'envoi répond 403, ce qui se diagnostique très mal.</li>
          * </ol>
@@ -711,12 +711,12 @@ public class BilangaProperties {
             private String clientId = "";
 
             /**
-             * ⚠️ <strong>SECRET — jamais de valeur par défaut dans ce fichier.</strong>
+             * ⚠️ <strong>SECRET, jamais de valeur par défaut dans ce fichier.</strong>
              *
              * <p>Contrairement au secret JWT de démonstration, celui-ci n'est pas cantonné
              * à une instance d'essai : il autorise l'envoi de courrier au nom d'un domaine
              * réel, sur un locataire réel. Publié dans un dépôt, il vaut jusqu'à sa
-             * révocation — et rien n'en signale l'usage par un tiers.
+             * révocation, et rien n'en signale l'usage par un tiers.
              *
              * <p>Se pose par l'environnement : {@code MICROSOFT_GRAPH_CLIENT_SECRET}.
              */
@@ -747,7 +747,7 @@ public class BilangaProperties {
      * Twilio et les passerelles locales exposent toutes la même chose : une URL,
      * un corps JSON contenant un numéro et un texte, un en-tête d'autorisation.
      * Écrire un client par opérateur reviendrait à réécrire trois fois le même
-     * appel HTTP, et à devoir livrer du code pour changer de fournisseur — au
+     * appel HTTP, et à devoir livrer du code pour changer de fournisseur, au
      * plus mauvais moment, c'est-à-dire quand l'ancien ne marche plus.
      *
      * <p><strong>Inerte par défaut.</strong> {@code url} vide rend le canal
@@ -776,7 +776,7 @@ public class BilangaProperties {
 
         private String contentType = "application/json";
 
-        /** En-têtes supplémentaires — c'est ici que se met l'autorisation. */
+        /** En-têtes supplémentaires, c'est ici que se met l'autorisation. */
         private final java.util.Map<String, String> headers = new java.util.LinkedHashMap<>();
 
         /**

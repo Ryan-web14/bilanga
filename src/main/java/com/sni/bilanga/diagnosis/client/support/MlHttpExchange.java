@@ -17,8 +17,8 @@ import java.time.Duration;
  * Transport partagé par les clients du microservice d'inférence.
  *
  * Les deux clients répétaient le même échange HTTP avec les mêmes défauts :
- * aucun délai d'attente — une inférence lente immobilisait le fil d'ingestion
- * jusqu'au délai du système — et aucune reprise sur incident réseau passager.
+ * aucun délai d'attente, une inférence lente immobilisait le fil d'ingestion
+ * jusqu'au délai du système, et aucune reprise sur incident réseau passager.
  *
  * La reprise ne vaut que pour les pannes de transport. Un statut HTTP non-200
  * est une réponse : le service a compris la demande et l'a refusée ; la répéter

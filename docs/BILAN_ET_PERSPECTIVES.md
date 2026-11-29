@@ -59,7 +59,7 @@ qui distingue le système d'une intégration de classifieur.
 
 ---
 
-## 2. Audit — ce qui ne va pas
+## 2. Audit, ce qui ne va pas
 
 Classé par gravité réelle, pas par facilité de correction.
 
@@ -69,7 +69,7 @@ Classé par gravité réelle, pas par facilité de correction.
 |:--:|---|---|:---:|
 | **A1** | **Un seul test** (`contextLoads`) pour ~26 000 lignes | Aucune régression n'est détectable. Toute modification du moteur agronomique se vérifie à l'œil | moyen |
 | **A2** | **`permitAll("/**")`** court-circuite tout le contrôle par URL | Le RBAC de la V24 est écrit et **inerte**. Chaque route métier est ouverte | faible |
-| **A3** | **Auto-admin actif** — requête sans jeton authentifiée comme administrateur | Combiné à A2, il n'y a **aucune sécurité effective** en dev | faible |
+| **A3** | **Auto-admin actif** : requête sans jeton authentifiée comme administrateur | Combiné à A2, il n'y a **aucune sécurité effective** en dev | faible |
 | **A4** | **Secret JWT codé en dur** dans `JWTService` | Un jeton peut être forgé par quiconque lit le dépôt | faible |
 
 > **A2 + A3 + A4 forment un ensemble.** Corriger A2 seul sans compte administrateur
@@ -82,15 +82,15 @@ Classé par gravité réelle, pas par facilité de correction.
 | **A5** | **Aucun parcours fonctionnel joué** sur les rangs 1→9 | Le schéma est vérifié, le comportement non. Des bugs de câblage restent probables | moyen |
 | **A6** | **`@Async` sans `@EnableAsync`** sur `AuditServiceImpl.save` | L'audit s'exécute en synchrone et ralentit chaque écriture administrative | trivial |
 | **A7** | **`AuditContext` jamais appelé** | `metadata_json` et `diff_json` restent vides : l'audit dit *qui* et *quoi*, jamais *quel changement* | faible |
-| **A8** | **Scaffolding fintech toujours présent** — RabbitMQ, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker, MinIO | ~15 dépendances inutilisées ; temps de démarrage, surface d'attaque, confusion à la lecture | faible |
-| **A9** | **`.env` incohérent** — port 5434 vs 55820, deux mots de passe | Un démarrage sur la mauvaise base est possible | trivial |
+| **A8** | **Scaffolding fintech toujours présent** : RabbitMQ, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker, MinIO | ~15 dépendances inutilisées ; temps de démarrage, surface d'attaque, confusion à la lecture | faible |
+| **A9** | **`.env` incohérent** : port 5434 vs 55820, deux mots de passe | Un démarrage sur la mauvaise base est possible | trivial |
 | **A10** | **CORS `allowedOriginPatterns("*")`** | Acceptable en dev, à restreindre avant toute exposition | trivial |
 
 ### 🟡 À surveiller
 
 | # | Constat | Conséquence |
 |:--:|---|---|
-| **A11** | `estimatedCost` exposé mais **aucune règle ne le renseigne** | Champ toujours `null` — promesse non tenue côté frontend |
+| **A11** | `estimatedCost` exposé mais **aucune règle ne le renseigne** | Champ toujours `null` : promesse non tenue côté frontend |
 | **A12** | Seuils agronomiques **indicatifs**, jamais validés par un agronome | Le cœur métier repose sur des valeurs non sourcées. **C'est le point le plus fragile devant un jury** |
 | **A13** | `GeneratorOfId` fait des `System.out.println` | Bruit à chaque identifiant généré |
 | **A14** | Purge de `weather_forecast` déclenchée au rafraîchissement seulement | Une parcelle qui cesse d'être interrogée conserve ses prévisions périmées |
@@ -105,7 +105,7 @@ Classé par gravité réelle, pas par facilité de correction.
 
 ---
 
-## 3. Ce qu'il faut faire ensuite — par valeur
+## 3. Ce qu'il faut faire ensuite, par valeur
 
 ### 3.1 Avant toute démonstration
 
@@ -144,7 +144,7 @@ requise**. C'est le meilleur rapport valeur/effort du projet.
 | Ajouter `@EnableAsync` (A6) | 1 ligne |
 | Retirer les `System.out.println` de `GeneratorOfId` (A13) | 2 lignes |
 | Aligner `.env` sur `application.yaml` (A9) | 5 min |
-| Index `sensor_readings(device_id, recorded_at DESC)` (A17) — **V25** | 10 min |
+| Index `sensor_readings(device_id, recorded_at DESC)` (A17), **V25** | 10 min |
 | Exposer `truncated: true` dans `PlotTimeline` (A18) | 15 min |
 | Retirer les dépendances fintech du `pom.xml` (A8) | 1 h + vérification |
 | Ouvrir Swagger en dev (A16) | 15 min |
@@ -155,7 +155,7 @@ requise**. C'est le meilleur rapport valeur/effort du projet.
 
 ### 4.1 Le prochain candidat naturel
 
-**Risque de voisinage** (§9.4 de `EVOLUTIONS_PROPOSEES.md`) — *effort faible, valeur élevée*.
+**Risque de voisinage** (§9.4 de `EVOLUTIONS_PROPOSEES.md`), *effort faible, valeur élevée*.
 
 Les coordonnées **et** l'index géographique existent depuis la V16, et tous les diagnostics
 sont en base. Il ne manque que la requête :
@@ -181,22 +181,22 @@ Un huitième moteur, `NeighbourhoodEngine`, sur le patron des sept autres. Rayon
 | **Seuils adaptatifs par parcelle** (§9.3) | ●●● | ●● | apprendre une ligne de base : distinguer « ce sol est à 30 % » de « ce sol s'assèche » |
 | **Export PDF** (§8.4) | ●● | ●● | annexes du mémoire |
 | **Canal WhatsApp** | ●● | ●● | image possible, très répandu en périurbain |
-| **Versionnement de la connaissance** (§9.5) | ●●● | ●●● | rendrait tout diagnostic **rejouable** — argument fort, chantier réel |
+| **Versionnement de la connaissance** (§9.5) | ●●● | ●●● | rendrait tout diagnostic **rejouable** : argument fort, chantier réel |
 | **Jeu de données annoté exportable** | ●●● | ●● | permettrait de réentraîner les modèles **sans** coupler le backend à leur cycle |
 | **PWA hors ligne** | ●●● | ●●● | l'infrastructure d'idempotence existe déjà côté serveur |
 
 ### 4.3 Trois idées qui n'étaient pas au catalogue
 
-**Rejeu de diagnostic** — reprendre un relevé passé et relancer le raisonnement avec les
+**Rejeu de diagnostic** : reprendre un relevé passé et relancer le raisonnement avec les
 seuils actuels, pour comparer. Cela transforme la base de connaissance en objet
 expérimentable : « qu'aurait dit le système si ce seuil avait été à 32 % ? ». Peu coûteux
 (tout est déjà en base), et directement exploitable dans un mémoire.
 
-**Calendrier cultural prévisionnel** — `GrowthStageResolver` sait déjà projeter les stades à
+**Calendrier cultural prévisionnel** : `GrowthStageResolver` sait déjà projeter les stades à
 venir (`stageTimeline` les inclut). Les exposer donnerait « floraison attendue dans 9 jours,
 prévoyez le traitement préventif ». C'est du travail de restitution, pas de moteur.
 
-**Comparaison inter-parcelles pour une même culture** — `/overview/economics` compare déjà les
+**Comparaison inter-parcelles pour une même culture** : `/overview/economics` compare déjà les
 marges. Le même croisement sur les **mesures** dirait « votre parcelle Nord est 12 % plus
 humide que vos autres parcelles en tomate à stade égal ». Utile, et purement calculatoire.
 
@@ -213,20 +213,20 @@ humide que vos autres parcelles en tomate à stade égal ». Utile, et purement 
 
 ---
 
-## 5. Pour le mémoire — les cinq arguments défendables
+## 5. Pour le mémoire, les cinq arguments défendables
 
 Ce qui distingue ce travail d'une intégration de classifieur :
 
-1. **La boucle est fermée** — conseil → action → effet mesuré. `EffectAnalyzer` évalue les
+1. **La boucle est fermée** : conseil → action → effet mesuré. `EffectAnalyzer` évalue les
    conseils du système avec ses propres données.
-2. **Deux voies indépendantes qui se confrontent** — un réseau convolutif sur images, un moteur
+2. **Deux voies indépendantes qui se confrontent** : un réseau convolutif sur images, un moteur
    déterministe sur mesures de sol. Aucune information en commun : quand elles concordent, la
    conclusion tient sur deux pieds ; quand elles divergent, `ComparativeExplainer` le dit.
-3. **Le système reconnaît ses limites** — `limitation`, `missingData`, `dataQualityNote`,
+3. **Le système reconnaît ses limites** : `limitation`, `missingData`, `dataQualityNote`,
    `reliable: false`. Un chiffre y est toujours accompagné de ce qu'il ne prouve pas.
-4. **La fiabilité du capteur est distinguée de la confiance du modèle** — `SensorHealthAnalyzer`
+4. **La fiabilité du capteur est distinguée de la confiance du modèle** : `SensorHealthAnalyzer`
    traite le seul angle mort capable de produire un conseil *nuisible*.
-5. **Le système apprend de son usage sans réentraîner** — le retour sur conseil et le taux
+5. **Le système apprend de son usage sans réentraîner** : le retour sur conseil et le taux
    d'application ouvrent la révision des règles, à coût nul en calcul.
 
 **La faiblesse à assumer plutôt qu'à masquer** : les seuils agronomiques sont indicatifs
@@ -239,13 +239,12 @@ question.
 
 | Document | Contenu |
 |---|---|
-| `CLAUDE.md` | Mémoire de projet, chargée à chaque session |
 | `ARCHITECTURE.md` | Contexte technique complet : modules, flux, schéma |
-| **`IMPLEMENTATION_V16_V22.md`** | **Document de reprise** — à lire en premier |
+| **`IMPLEMENTATION_V16_V22.md`** | **Document de reprise** : à lire en premier |
 | `API_FRONTEND.md` | Contrat exposé aux clients |
 | `API_BACKEND.md` | Le *pourquoi* du backend : décisions, invariants, réflexes |
 | **`RBAC_FRONTEND.md`** | Rôles, permissions, écrans d'administration |
 | **`BILAN_ET_PERSPECTIVES.md`** | Ce document |
 | `EVOLUTIONS_PROPOSEES.md` | Raisonnement à l'origine des rangs 1→9 |
 | `AUDIT_ET_PLAN_AMELIORATION.md` | Audit antérieur, partiellement daté |
-| ~~`Documentation_API_BILANGA (3).md`~~ | **Obsolète** (24 juillet) — à archiver, il contredit les autres |
+| ~~`Documentation_API_BILANGA (3).md`~~ | **Obsolète** (24 juillet), à archiver, il contredit les autres |

@@ -85,7 +85,7 @@ public class PlotServiceImpl implements PlotService {
         // type de sol, son mode d'irrigation et sa superficie. En silence, avec un 200.
         //
         // Les conséquences n'étaient pas cosmétiques. Sans latitude ni longitude, la
-        // météo et le voisinage cessent de produire le moindre conseil — deux moteurs
+        // météo et le voisinage cessent de produire le moindre conseil, deux moteurs
         // sur huit s'éteignent sans que rien ne le signale. Sans irrigationType,
         // IrrigationAdapter ne reformule plus : « null n'est pas PLUVIAL », et une
         // parcelle sans eau à la demande se remet à recevoir des « irriguez ».
@@ -120,7 +120,7 @@ public class PlotServiceImpl implements PlotService {
         // Effacer se demande désormais EXPLICITEMENT.
         //
         // Sans ce mécanisme, la sémantique partielle ci-dessus aurait rendu certains
-        // champs indélébiles — on aurait troqué une perte silencieuse contre une donnée
+        // champs indélébiles, on aurait troqué une perte silencieuse contre une donnée
         // qu'on ne peut plus retirer. Le détachement d'une exploitation, en particulier,
         // doit rester possible : une parcelle sortie d'une exploitation redevient
         // simplement celle de son propriétaire, sans que rien d'autre ne change.
@@ -144,7 +144,7 @@ public class PlotServiceImpl implements PlotService {
 
         // Les parcelles des exploitations dont l'appelant est membre s'AJOUTENT
         // aux siennes : un conseiller suit une exploitation dont il n'est
-        // propriétaire d'aucune parcelle. Liste vide dans le cas courant — la
+        // propriétaire d'aucune parcelle. Liste vide dans le cas courant, la
         // recherche est alors exactement celle d'avant.
         List<Long> farmIds = accessGuard.visibleFarmIds();
         boolean hasFarmScope = !farmIds.isEmpty();
@@ -187,7 +187,7 @@ public class PlotServiceImpl implements PlotService {
     /**
      * Champs effaçables, et l'action qui les vide.
      *
-     * <p>{@code name} n'y figure pas : il est obligatoire. {@code status} non plus — il
+     * <p>{@code name} n'y figure pas : il est obligatoire. {@code status} non plus, il
      * se pilote par {@code DELETE}, et le vider laisserait une parcelle sans état.
      */
     private static final java.util.Map<String, java.util.function.Consumer<Plot>> CLEARABLE =
@@ -232,20 +232,20 @@ public class PlotServiceImpl implements PlotService {
      * <h2>Pourquoi le repli sur l'appelant</h2>
      *
      * <p>Exiger que le client transmette son propre identifiant était à la fois redondant
-     * et piégeux. {@code Users} porte <strong>deux</strong> identifiants — {@code id}, le
-     * Snowflake numérique, et {@code userId}, le code lisible {@code USR-300726-…} — et
+     * et piégeux. {@code Users} porte <strong>deux</strong> identifiants, {@code id}, le
+     * Snowflake numérique, et {@code userId}, le code lisible {@code USR-300726-…}, et
      * {@code GET /auth/me} rend le second sous le nom {@code userId}. Le champ
      * {@code PlotRequest.userId}, lui, attend le premier.
      *
      * <p>Même nom, contenus incompatibles : recopier ce que l'API vient de rendre
-     * produisait un 400. Le repli supprime la question — celui qui crée une parcelle en
+     * produisait un 400. Le repli supprime la question, celui qui crée une parcelle en
      * est le propriétaire, c'est le cas normal.
      *
      * <h2>Ce que le repli évite en plus</h2>
      *
      * <p>Une parcelle sans propriétaire n'est visible que d'un compte privilégié une fois
      * {@code ownership.enabled} actif. Un exploitant pouvait donc créer une parcelle et
-     * ne plus la voir — un piège silencieux, et le plus déroutant qui soit.
+     * ne plus la voir, un piège silencieux, et le plus déroutant qui soit.
      *
      * <p>Rendre {@code null} reste possible : il faut alors qu'aucun appelant ne soit
      * authentifié, ce qui n'arrive qu'à l'ingestion, où aucune parcelle n'est créée.
@@ -273,7 +273,7 @@ public class PlotServiceImpl implements PlotService {
      *
      * La normalisation se fait ici plutôt que dans la requête : appliquer
      * {@code lower()} au paramètre côté SQL empêchait PostgreSQL d'en inférer le
-     * type lorsqu'il était nul — {@code function lower(bytea) does not exist} —
+     * type lorsqu'il était nul, {@code function lower(bytea) does not exist} -
      * et faisait au passage travailler la base sur chaque ligne.
      */
     private String likePattern(String term) {

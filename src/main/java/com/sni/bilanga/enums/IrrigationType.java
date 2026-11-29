@@ -6,7 +6,7 @@ package com.sni.bilanga.enums;
  * <p><strong>Ce n'est pas un champ descriptif.</strong> Le moteur agronomique
  * conseille « irriguer » dès que l'humidité du sol passe sous le seuil de la
  * culture, sans savoir si l'exploitant en a les moyens. Sur une parcelle
- * {@link #PLUVIAL}, ce conseil est inapplicable — et un conseil inapplicable est
+ * {@link #PLUVIAL}, ce conseil est inapplicable, et un conseil inapplicable est
  * précisément ce qui fait qu'un exploitant cesse de lire les recommandations.
  *
  * <p>{@code IrrigationAdapter} s'appuie sur cette valeur pour reformuler le

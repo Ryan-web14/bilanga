@@ -81,13 +81,13 @@ public class AdminUserController {
      *
      * <p><strong>Le coût assumé : une lecture de plus.</strong> Obtenir l'état
      * antérieur demande un {@code getByCode} supplémentaire. C'est acceptable ici
-     * — une modification de compte n'est pas un chemin chaud, et l'alternative
+     * une modification de compte n'est pas un chemin chaud, et l'alternative
      * (instrumenter le service) mêlerait la journalisation à la logique métier.
      *
      * <p>Le diff porte sur le <strong>DTO de réponse</strong>, non sur l'entité :
      * il ne peut donc contenir ni hachage de mot de passe, ni association
      * paresseuse. {@code AuditDiffUtil} masque en plus tout champ dont le nom
-     * évoque un secret — double garde, parce qu'une table d'audit se conserve
+     * évoque un secret, double garde, parce qu'une table d'audit se conserve
      * longtemps et se lit largement.
      */
     @Audited(module = "USER", action = "ADMIN_UPDATE", ressource = "user")

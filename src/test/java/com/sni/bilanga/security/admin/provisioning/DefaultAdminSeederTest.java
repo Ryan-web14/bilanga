@@ -23,11 +23,11 @@ import static org.mockito.ArgumentMatchers.anyString;
  * Les trois garanties de l'amorçage, et le refus en production.
  *
  * <p>Aucune ne se vérifie en relisant le code : elles portent sur ce que le
- * composant <em>ne fait pas</em> — ne pas réécraser un mot de passe changé, ne pas
+ * composant <em>ne fait pas</em>, ne pas réécraser un mot de passe changé, ne pas
  * empêcher le démarrage, ne rien créer hors développement. Ce sont exactement les
  * propriétés qu'une « simplification » future casserait sans bruit.
  */
-@DisplayName("DefaultAdminSeeder — amorçage de développement")
+@DisplayName("DefaultAdminSeeder, amorçage de développement")
 class DefaultAdminSeederTest {
 
     private UserProvisioningService provisioningService;
@@ -122,7 +122,7 @@ class DefaultAdminSeederTest {
          * <strong>La garantie la plus importante.</strong> Le composant s'exécute à
          * <em>chaque</em> démarrage. S'il réappliquait le mot de passe de
          * configuration, un développeur qui aurait changé le sien le verrait
-         * silencieusement rétabli au redémarrage suivant — et chercherait longtemps
+         * silencieusement rétabli au redémarrage suivant, et chercherait longtemps
          * pourquoi sa nouvelle valeur ne fonctionne plus.
          *
          * <p>C'est la différence entre un amorçage et un écrasement.
@@ -161,8 +161,8 @@ class DefaultAdminSeederTest {
     class NeverBlocksStartup {
 
         /**
-         * Une base momentanément incohérente — migration à moitié appliquée, table
-         * verrouillée, rôle {@code ADMIN} absent — ne doit pas rendre l'application
+         * Une base momentanément incohérente, migration à moitié appliquée, table
+         * verrouillée, rôle {@code ADMIN} absent, ne doit pas rendre l'application
          * impossible à lancer, <em>précisément</em> au moment où l'on cherche à la
          * réparer. C'est un confort de développement, pas une dépendance.
          */
@@ -213,7 +213,7 @@ class DefaultAdminSeederTest {
          * {@code @Profile("dev")} empêche déjà ce bean d'exister en production. Ce
          * test fige la <strong>ceinture par-dessus les bretelles</strong> : le jour où
          * quelqu'un élargirait l'annotation sans mesurer ce qu'il ouvre, le composant
-         * refuse quand même — plutôt que de créer un administrateur au mot de passe
+         * refuse quand même, plutôt que de créer un administrateur au mot de passe
          * public dans un système qui gère des données économiques d'exploitation.
          */
         @Test

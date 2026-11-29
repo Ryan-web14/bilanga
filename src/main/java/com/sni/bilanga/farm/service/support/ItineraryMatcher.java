@@ -18,7 +18,7 @@ import java.util.Set;
  * <h2>Pourquoi c'est une inférence, et pourquoi cela se dit</h2>
  *
  * <p>Rien, dans les données, n'établit qu'une fertilisation du 14 mai est celle qui
- * était prévue le 12. On le suppose parce que c'est la lecture la plus économique — et
+ * était prévue le 12. On le suppose parce que c'est la lecture la plus économique, et
  * c'est pourquoi chaque rapprochement porte sa {@link MatchConfidence} au lieu d'un
  * booléen : l'exploitant doit pouvoir distinguer « c'est certainement celle-là » de
  * « c'est probablement celle-là ».
@@ -26,8 +26,8 @@ import java.util.Set;
  * <h2>Calculé à la lecture, jamais persisté</h2>
  *
  * <p>Le résultat de cette classe n'est <strong>jamais écrit en base</strong>. Un mauvais
- * appariement qui se persiste se propage — au bilan économique, au taux de réalisation,
- * au clonage — et devra être défait à la main. Un mauvais appariement qui se recalcule
+ * appariement qui se persiste se propage, au bilan économique, au taux de réalisation,
+ * au clonage, et devra être défait à la main. Un mauvais appariement qui se recalcule
  * disparaît de lui-même dès que la donnée s'améliore : une date corrigée, une
  * intervention saisie après coup. Seule une confirmation humaine s'écrit
  * ({@code POST …/match}).
@@ -35,14 +35,14 @@ import java.util.Set;
  * <h2>Un pour un, au plus proche d'abord</h2>
  *
  * <p>Deux fertilisations prévues et deux réalisées doivent donner une paire chacune.
- * Un appariement naïf — pour chaque opération, l'intervention la plus proche —
+ * Un appariement naïf, pour chaque opération, l'intervention la plus proche -
  * rattacherait les deux opérations à la même intervention et laisserait l'autre
  * orpheline. L'algorithme est donc glouton sur l'écart croissant : la paire la plus
  * serrée est arrêtée d'abord, et ses deux membres sortent du jeu.
  *
  * <p>Ce n'est pas l'optimum global (Hongrois le serait), mais sur des jeux de quelques
  * lignes par type l'écart est nul en pratique, et le résultat reste
- * <strong>explicable</strong> — ce qui compte davantage ici, puisqu'il sera affiché.
+ * <strong>explicable</strong>, ce qui compte davantage ici, puisqu'il sera affiché.
  *
  * <p>Sans état ni transaction.
  */
@@ -60,7 +60,7 @@ public class ItineraryMatcher {
      *
      * @param gapDays écart <strong>signé</strong> : négatif si l'intervention a eu lieu
      *                avant la date prévue, positif si après. Le signe est une
-     *                information — « systématiquement en retard » ne se lit pas comme
+     *                information, « systématiquement en retard » ne se lit pas comme
      *                « systématiquement en avance »
      */
     public record Match(Long operationId, Long interventionId,
@@ -69,7 +69,7 @@ public class ItineraryMatcher {
     /**
      * @param planned opérations prévues <strong>non encore confirmées</strong> ; celles
      *                qui portent déjà un rapprochement manuel doivent être écartées par
-     *                l'appelant — une confirmation humaine ne se recalcule pas
+     *                l'appelant, une confirmation humaine ne se recalcule pas
      * @param actual  interventions de la campagne, hors celles déjà confirmées ailleurs
      */
     public List<Match> match(List<PlannedRef> planned, List<ActualRef> actual) {
@@ -101,7 +101,7 @@ public class ItineraryMatcher {
         }
 
         // Écart croissant d'abord ; les identifiants ensuite, pour que deux exécutions
-        // sur les mêmes données donnent exactement le même résultat — un appariement
+        // sur les mêmes données donnent exactement le même résultat, un appariement
         // qui change d'un affichage à l'autre serait illisible.
         candidates.sort(Comparator
                 .comparingLong((Match match) -> Math.abs(match.gapDays()))

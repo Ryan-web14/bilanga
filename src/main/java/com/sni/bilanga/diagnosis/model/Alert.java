@@ -65,7 +65,7 @@ public class Alert {
      *
      * Une panne de sonde et un risque de mildiou n'appellent ni le même
      * interlocuteur ni le même délai. Les mêler conduit chacun à filtrer les
-     * alertes de l'autre — et, à force, à ne plus lire les siennes.
+     * alertes de l'autre, et, à force, à ne plus lire les siennes.
      */
     @Column(name = "category", nullable = false, length = 20)
     private String category;
@@ -119,7 +119,7 @@ public class Alert {
     private Instant lastSeenAt;
 
     /**
-     * Distingue une résolution humaine d'une fermeture automatique — sans quoi
+     * Distingue une résolution humaine d'une fermeture automatique, sans quoi
      * on ne peut plus dire si quelqu'un est intervenu ou si le problème a cessé
      * de lui-même.
      */

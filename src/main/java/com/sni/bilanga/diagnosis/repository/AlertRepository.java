@@ -34,7 +34,7 @@ public interface AlertRepository extends JpaRepository<Alert, Long> {
      * Alertes ouvertes de la parcelle issues de la même voie de diagnostic mais
      * portant une autre empreinte : leur situation n'est plus celle qu'on observe.
      *
-     * Le filtre par voie est essentiel — une parcelle peut légitimement porter
+     * Le filtre par voie est essentiel, une parcelle peut légitimement porter
      * une alerte issue de l'image et une autre issue des capteurs. Les fermer
      * toutes parce qu'un diagnostic capteur vient de tourner effacerait l'alerte
      * image, qui, elle, reste d'actualité.

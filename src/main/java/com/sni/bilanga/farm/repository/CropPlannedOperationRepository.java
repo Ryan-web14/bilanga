@@ -13,7 +13,7 @@ public interface CropPlannedOperationRepository extends JpaRepository<CropPlanne
     /**
      * L'itinéraire d'une campagne.
      *
-     * <p>Trié sur {@code plannedOn} — les opérations datées seulement en {@code J+n}
+     * <p>Trié sur {@code plannedOn}, les opérations datées seulement en {@code J+n}
      * n'ont pas de date en base et remontent donc en fin de liste. Le tri définitif se
      * fait après résolution, dans le mapper : c'est le seul endroit où
      * {@code plantingDate} est disponible.
@@ -23,7 +23,7 @@ public interface CropPlannedOperationRepository extends JpaRepository<CropPlanne
      */
     List<CropPlannedOperation> findByCrop_IdOrderByPlannedOnAsc(Long cropId);
 
-    /** Une intervention ne peut satisfaire qu'une opération — index unique partiel (V29). */
+    /** Une intervention ne peut satisfaire qu'une opération, index unique partiel (V29). */
     Optional<CropPlannedOperation> findByIntervention_Id(Long interventionId);
 
     long countByCrop_Id(Long cropId);

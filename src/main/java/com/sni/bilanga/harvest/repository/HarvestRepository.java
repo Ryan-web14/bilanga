@@ -33,7 +33,7 @@ public interface HarvestRepository extends JpaRepository<Harvest, Long> {
      * Les lignes sont rapatriées plutôt qu'agrégées en base : le produit brut est
      * {@code Σ quantité × prix unitaire}, une multiplication colonne à colonne
      * que SQL ferait aussi bien, mais on a besoin en parallèle du détail par
-     * qualité et par unité — qui obligerait à plusieurs agrégats séparés. Une
+     * qualité et par unité, qui obligerait à plusieurs agrégats séparés. Une
      * campagne compte quelques dizaines de récoltes au plus.
      */
     @Query("""

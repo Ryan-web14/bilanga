@@ -25,8 +25,8 @@ import java.util.function.Function;
  *
  * <p><strong>Pourquoi c'est la pièce qui compte.</strong> Jusqu'ici la chaîne
  * s'arrêtait au conseil : le système disait quoi faire, sans jamais savoir si
- * cela avait été fait, ni si cela avait marché. Fermer la boucle — conseil,
- * action, effet — est ce qui permet de <em>démontrer</em> l'apport de la
+ * cela avait été fait, ni si cela avait marché. Fermer la boucle, conseil,
+ * action, effet, est ce qui permet de <em>démontrer</em> l'apport de la
  * plateforme au lieu de le postuler.
  *
  * <p><strong>Et pourquoi le verdict reste prudent.</strong> Une comparaison
@@ -44,9 +44,9 @@ public class EffectAnalyzer {
     /**
      * Fenêtre comparée de part et d'autre, en heures.
      *
-     * <p>Quarante-huit heures : assez pour lisser le cycle jour/nuit — sans quoi
+     * <p>Quarante-huit heures : assez pour lisser le cycle jour/nuit, sans quoi
      * une irrigation faite le matin serait comparée à un après-midi et l'écart
-     * mesurerait la météo plutôt que l'action — et assez court pour que l'effet
+     * mesurerait la météo plutôt que l'action, et assez court pour que l'effet
      * de l'intervention domine encore.
      */
     private static final int WINDOW_HOURS = 48;
@@ -112,7 +112,7 @@ public class EffectAnalyzer {
         // Un traitement phytosanitaire ne déplace aucune mesure de sonde : son
         // effet se lit sur les diagnostics qui suivent. Produire ici un écart
         // d'humidité donnerait un chiffre sans rapport, avec l'apparence de la
-        // rigueur — ce qui est pire que de ne rien dire.
+        // rigueur, ce qui est pire que de ne rien dire.
         if (type == null || !type.hasMeasurableEffect()) {
             return effect
                     .verdict(VERDICT_UNKNOWN)

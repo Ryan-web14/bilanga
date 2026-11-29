@@ -47,7 +47,7 @@ public class NotificationPreferenceResponse {
      *
      * <p><strong>À afficher</strong> : sans elle, un exploitant qui choisit le
      * lingala et reçoit un détail technique en français conclut à un bogue. Le dire
-     * transforme une limite en choix assumé — et c'est un choix, non une paresse :
+     * transforme une limite en choix assumé, et c'est un choix, non une paresse :
      * traduire la prose des moteurs à trois exemplaires reviendrait à risquer un
      * conseil faux dans la langue la mieux comprise.
      */
@@ -58,7 +58,7 @@ public class NotificationPreferenceResponse {
 
     /**
      * Formulation en clair des heures de silence, ou {@code null} si aucune
-     * n'est définie — pour éviter que chaque client reconstruise la phrase, et
+     * n'est définie, pour éviter que chaque client reconstruise la phrase, et
      * se trompe sur le cas qui enjambe minuit.
      */
     private String quietHoursLabel;

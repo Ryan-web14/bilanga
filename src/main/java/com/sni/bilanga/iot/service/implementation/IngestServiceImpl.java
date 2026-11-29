@@ -72,12 +72,12 @@ public class IngestServiceImpl implements IngestService {
      * Crée le boîtier au premier relevé d'un identifiant inconnu.
      *
      * <p><strong>Le mur que cela lève.</strong> Un {@code technicalId} inconnu était
-     * refusé en 404. C'est juste en exploitation — un boîtier fantôme fausserait le
-     * parc — mais insurmontable en simulation : le firmware s'authentifie par clé
+     * refusé en 404. C'est juste en exploitation, un boîtier fantôme fausserait le
+     * parc, mais insurmontable en simulation : le firmware s'authentifie par clé
      * partagée, pas par jeton, et ne peut donc pas appeler {@code POST /devices}.
      * Chaque nouveau montage imposait un enregistrement manuel préalable.
      *
-     * <p>Le boîtier créé rejoint ensuite le chemin ordinaire — plausibilité, santé de
+     * <p>Le boîtier créé rejoint ensuite le chemin ordinaire, plausibilité, santé de
      * sonde, diagnostic. Rien d'autre ne change.
      *
      * <p><strong>Le 404 subsiste quand il n'y a AUCUNE parcelle</strong>, et c'est
@@ -144,10 +144,10 @@ public class IngestServiceImpl implements IngestService {
      *
      * <p>C'est la traduction technique de l'invariant premier du système : perdre un
      * diagnostic parce qu'un service tiers est muet est acceptable ; perdre une mesure ne
-     * l'est pas — elle est irremplaçable, l'instant est passé.
+     * l'est pas, elle est irremplaçable, l'instant est passé.
      *
      * <p>{@code REQUIRES_NEW} suspend la transaction d'ingestion le temps d'écrire. Ce
-     * qui suit — mise à jour du boîtier, verdict de sonde, diagnostic — ne peut donc plus
+     * qui suit, mise à jour du boîtier, verdict de sonde, diagnostic, ne peut donc plus
      * emporter le relevé en tombant.
      */
     @Override
@@ -168,25 +168,25 @@ public class IngestServiceImpl implements IngestService {
         PlausibilityChecker.Verdict verdict = plausibilityChecker.check(reading);
         reading.setAnomalyDetected(verdict.implausible());
 
-        // Le relevé est commité IMMÉDIATEMENT, dans sa propre transaction — c'est le
+        // Le relevé est commité IMMÉDIATEMENT, dans sa propre transaction, c'est le
         // seul moyen de tenir l'invariant « le relevé n'est jamais perdu ».
         //
         // Auparavant il attendait le commit de la transaction d'ingestion. Toute
-        // exception levée plus bas — jusque dans le diagnostic, pourtant rattrapée —
+        // exception levée plus bas, jusque dans le diagnostic, pourtant rattrapée -
         // marquait cette transaction rollback-only, et la mesure disparaissait avec
         // elle. Le journal disait « Relevé conservé » pendant que la base n'en gardait
         // rien.
         //
         // Passer par le proxy (self) et non par un appel direct : une invocation
         // interne court-circuite l'intercepteur transactionnel, et REQUIRES_NEW n'aurait
-        // aucun effet — c'est le piège classique de l'AOP par proxy.
+        // aucun effet, c'est le piège classique de l'AOP par proxy.
         reading = self.getObject().persistReading(reading);
 
         touch(device, request);
 
         // Analyse de cohérence : elle juge la SONDE, quand le contrôle de
         // plausibilité juge la MESURE. Une sonde figée ou qui dérive produit des
-        // valeurs parfaitement crédibles — c'est précisément ce qui rend le
+        // valeurs parfaitement crédibles, c'est précisément ce qui rend le
         // diagnostic qui en découle dangereux.
         SensorHealthAnalyzer.Verdict health = assessHealth(device);
 
@@ -232,7 +232,7 @@ public class IngestServiceImpl implements IngestService {
             try {
                 // Passage par le proxy Spring, et non par `this` : un appel
                 // direct court-circuiterait l'intercepteur et priverait chaque
-                // relevé de sa transaction — un échec en cours de lot laisserait
+                // relevé de sa transaction, un échec en cours de lot laisserait
                 // alors des écritures partielles derrière lui.
                 IngestResult result = self.getObject().ingest(reading);
                 results.add(result);
@@ -301,7 +301,7 @@ public class IngestServiceImpl implements IngestService {
      *
      * <p>{@code lastSeenAt} est mis à jour <strong>à chaque contact</strong>,
      * qu'il apporte ou non une mesure exploitable. La vue d'ensemble déduisait
-     * jusqu'ici le silence d'un boîtier de l'absence de relevé sur la parcelle —
+     * jusqu'ici le silence d'un boîtier de l'absence de relevé sur la parcelle -
      * ce qui confond « le boîtier ne répond plus » et « cette parcelle n'a
      * jamais été instrumentée ». Deux situations qui n'appellent pas la même
      * intervention.
@@ -329,8 +329,8 @@ public class IngestServiceImpl implements IngestService {
      * <p><strong>Hors du chemin critique.</strong> L'analyse porte sur une
      * fenêtre de relevés et peut échouer pour mille raisons ; aucune ne justifie
      * de perdre la mesure qu'on vient de recevoir. En cas de défaut, le verdict
-     * retombe sur {@code SAINE} — on ne déclare pas une panne sur une absence
-     * d'information — et l'ingestion se poursuit.
+     * retombe sur {@code SAINE}, on ne déclare pas une panne sur une absence
+     * d'information, et l'ingestion se poursuit.
      */
     private SensorHealthAnalyzer.Verdict assessHealth(IotDevice device) {
         try {
@@ -395,7 +395,7 @@ public class IngestServiceImpl implements IngestService {
             // La culture est déduite de la culture en cours sur la parcelle.
             //
             // asDevice : le diagnostic traverse AccessGuard, qui exigeait un utilisateur
-            // authentifié. L'ingestion n'en a pas — elle s'authentifie par clé partagée —
+            // authentifié. L'ingestion n'en a pas, elle s'authentifie par clé partagée -
             // et TOUS les diagnostics capteur échouaient donc en production dès que le
             // cloisonnement était actif.
             DiagnosisResult diagnosis = MachineContext.asDevice(() ->
@@ -444,7 +444,7 @@ public class IngestServiceImpl implements IngestService {
      *
      * Deux échappatoires priment sur le régulateur : une anomalie matérielle,
      * qui doit être signalée sans attendre, et la désactivation explicite. Le
-     * reste est délégué à {@link DiagnosisThrottle} — jusqu'ici jamais appelé,
+     * reste est délégué à {@link DiagnosisThrottle}, jusqu'ici jamais appelé,
      * si bien qu'un boîtier émettant toutes les dix secondes déclenchait autant
      * d'appels au modèle et de séries de recommandations identiques.
      */

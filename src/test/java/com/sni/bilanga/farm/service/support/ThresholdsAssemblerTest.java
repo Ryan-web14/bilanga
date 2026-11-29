@@ -24,11 +24,11 @@ import static org.mockito.Mockito.when;
  * Dire <strong>sur quoi</strong> le moteur juge, et d'où vient chaque seuil.
  *
  * <p>La propriété qui compte est l'origine : sans elle, un exploitant voit le système
- * changer d'avis — le même taux d'humidité déclenche un conseil en fructification et pas
+ * changer d'avis, le même taux d'humidité déclenche un conseil en fructification et pas
  * en levée. Dire que le seuil lui-même a changé transforme une incohérence apparente en
  * information agronomique.
  */
-@DisplayName("ThresholdsAssembler — les seuils effectifs, stade par stade")
+@DisplayName("ThresholdsAssembler, les seuils effectifs, stade par stade")
 class ThresholdsAssemblerTest {
 
     private CropRequirementResolver requirementResolver;
@@ -150,7 +150,7 @@ class ThresholdsAssemblerTest {
         }
 
         /**
-         * La rendre à zéro laisserait croire à un seuil, alors qu'il n'y en a pas — et un
+         * La rendre à zéro laisserait croire à un seuil, alors qu'il n'y en a pas, et un
          * pH minimum de 0 déclencherait un conseil sur toute mesure.
          */
         @Test
@@ -244,7 +244,7 @@ class ThresholdsAssemblerTest {
         }
 
         /**
-         * Les valeurs semées par V3, V6, V7 et V10 sont indicatives — le commentaire de
+         * Les valeurs semées par V3, V6, V7 et V10 sont indicatives, le commentaire de
          * V10 le dit. Les afficher sans le rappeler les ferait passer pour des références.
          */
         @Test

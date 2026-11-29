@@ -21,7 +21,7 @@ import java.util.Map;
  *
  * <h2>Pourquoi Graph, et pas SMTP</h2>
  *
- * <p>Le canal courriel des notifications parle SMTP avec {@code AUTH LOGIN} — identifiant
+ * <p>Le canal courriel des notifications parle SMTP avec {@code AUTH LOGIN}, identifiant
  * et mot de passe en base64. <strong>Microsoft 365 a désactivé l'authentification basique
  * SMTP sur la plupart des locataires</strong> : sur un locataire moderne, ce transport
  * échoue à l'authentification quelles que soient les valeurs fournies, et aucune
@@ -36,8 +36,8 @@ import java.util.Map;
  *   <li><strong>Le poids.</strong> Les deux SDK et leurs transitives pèsent plusieurs
  *       dizaines de mégaoctets, sur une plateforme dont le paquet déployé est plafonné à
  *       500 Mo.</li>
- *   <li><strong>La cohérence.</strong> Le projet parle déjà à trois services tiers — le
- *       microservice d'inférence, Open-Meteo, la passerelle SMS — et les trois emploient le
+ *   <li><strong>La cohérence.</strong> Le projet parle déjà à trois services tiers, le
+ *       microservice d'inférence, Open-Meteo, la passerelle SMS, et les trois emploient le
  *       {@code HttpClient} du JDK. Le besoin est ici le même : deux appels HTTP, un jeton,
  *       un corps JSON.</li>
  * </ul>
@@ -50,13 +50,13 @@ import java.util.Map;
  * </pre>
  *
  * <p><strong>Le jeton est mis en cache</strong> et renouvelé deux minutes avant son terme.
- * Sans cela, chaque courriel paierait un aller-retour d'authentification — et le
+ * Sans cela, chaque courriel paierait un aller-retour d'authentification, et le
  * fournisseur limite ces appels bien plus sévèrement que les envois.
  *
  * <h2>Ce qu'il faut côté Azure</h2>
  *
- * <p>La permission <strong>d'application</strong> {@code Mail.Send} — pas la permission
- * déléguée — avec <strong>consentement administrateur</strong>. Sans ce consentement, le
+ * <p>La permission <strong>d'application</strong> {@code Mail.Send}, pas la permission
+ * déléguée, avec <strong>consentement administrateur</strong>. Sans ce consentement, le
  * jeton est délivré normalement et l'envoi répond 403 : le symptôme désigne l'envoi alors
  * que la cause est dans le portail.
  */
@@ -117,7 +117,7 @@ public class DefaultEmailSender {
      * Envoie un message. {@code html} décide du type de contenu annoncé.
      *
      * @throws IllegalStateException si le transport n'est pas configuré, ou si Microsoft
-     *                               refuse — la reprise est la charge de l'appelant, jamais
+     *                               refuse, la reprise est la charge de l'appelant, jamais
      *                               celle du transport
      */
     public void send(String to, String subject, String body, boolean html) {
@@ -154,7 +154,7 @@ public class DefaultEmailSender {
         HttpResponse<String> response = exchange(request, "envoi");
 
         // Graph répond 202 : le message est ACCEPTÉ, pas encore remis. Aucune API ne permet
-        // de savoir depuis ici s'il a atteint la boîte du destinataire — c'est une limite
+        // de savoir depuis ici s'il a atteint la boîte du destinataire, c'est une limite
         // du transport, et le suivi de remise ne dit rien de plus.
         if (response.statusCode() != 202 && response.statusCode() != 200) {
             throw new IllegalStateException(describeFailure(response));
@@ -167,7 +167,7 @@ public class DefaultEmailSender {
     // ============================================================
 
     /**
-     * Enfile, envoie, et consigne — <strong>de façon asynchrone</strong>.
+     * Enfile, envoie, et consigne, <strong>de façon asynchrone</strong>.
      *
      * <p>L'appelant reçoit la main immédiatement. C'est nécessaire : la demande d'un code
      * de connexion ne doit pas attendre qu'un service tiers ait répondu. Un utilisateur qui
@@ -177,7 +177,7 @@ public class DefaultEmailSender {
      * transaction. Un échec d'envoi laisse donc une trace {@code FAILED} consultable et
      * rejouable, là où une exception seule ne laisserait qu'une ligne de journal.
      *
-     * <p>{@code priority} n'influence pas le transport — Graph ne l'expose pas. Elle est
+     * <p>{@code priority} n'influence pas le transport, Graph ne l'expose pas. Elle est
      * consignée pour que l'exploitation sache ce qui méritait de passer devant.
      */
     @org.springframework.scheduling.annotation.Async

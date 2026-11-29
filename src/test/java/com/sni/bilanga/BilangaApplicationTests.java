@@ -9,8 +9,8 @@ import org.springframework.boot.test.context.SpringBootTest;
  *
  * <p><strong>Marqué {@code integration}, et donc écarté par défaut.</strong> Ce
  * test démarre Spring en entier : Flyway s'exécute, Hibernate valide le schéma,
- * et il exige un PostgreSQL joignable. C'est sa valeur — c'est le seul test qui
- * vérifie que les migrations et les entités s'accordent — mais c'était aussi son
+ * et il exige un PostgreSQL joignable. C'est sa valeur, c'est le seul test qui
+ * vérifie que les migrations et les entités s'accordent, mais c'était aussi son
  * coût : sur un poste sans base, « mvn test » échouait, ce qui dissuadait de
  * lancer la commande, et donc d'écrire d'autres tests.
  *

@@ -1,9 +1,9 @@
 """
-BILANGA — service d'inférence.
+BILANGA, service d'inférence.
 
 ⚠️ CE FICHIER PRÉCÈDE LE PASSAGE À TFLITE. Il charge les modèles avec
 `tf.keras.models.load_model`, ce qui n'est plus la manière dont le service
-déployé fonctionne — et TFLite est le meilleur choix : la vision répond en
+déployé fonctionne, et TFLite est le meilleur choix : la vision répond en
 1,3 s à chaud, là où TensorFlow complet aurait flirté avec la coupure à 30 s
 d'Heroku.
 
@@ -18,7 +18,7 @@ seul cassait le cas nominal.
 
   A. /predict/soil échouait sur toute mesure absente.  🔴 bloquant
   B. la casse de `type_sol` pouvait ne pas correspondre aux encodeurs.
-  C. les deux modèles vision étaient chargés au démarrage — intenable sur un
+  C. les deux modèles vision étaient chargés au démarrage, intenable sur un
      petit dyno, en mémoire comme en temps de boot.
 
 Le CONTRAT avec le backend Java est inchangé : mêmes routes, mêmes noms de
@@ -51,7 +51,7 @@ IMG_SIZE = (224, 224)          # taille d'entrée EfficientNet-B0
 # cassava = manioc, tomato = tomate
 _SUBDIR = {"manioc": "cassava", "tomate": "tomato"}
 
-_vision_models = {}            # {"tomate": (model, classes)} — UN SEUL À LA FOIS
+_vision_models = {}            # {"tomate": (model, classes)}, UN SEUL À LA FOIS
 _soil = {}                     # {"model", "feature_encoders", "target_encoder"}
 
 
@@ -100,7 +100,7 @@ def _load_soil():
     # Le backend Java envoie `type_sol` EN MAJUSCULES (« ARGILEUX ») et
     # `culture` en minuscules (« tomate »). Si l'entraînement a employé une
     # autre casse, chaque appel lèverait « y contains previously unseen
-    # labels » — un 500, donc un diagnostic perdu, sur TOUS les relevés.
+    # labels », un 500, donc un diagnostic perdu, sur TOUS les relevés.
     # _encode() ci-dessous s'en accommode ; ce journal permet de le vérifier
     # au démarrage plutôt que de le découvrir en production.
     for column, encoder in _soil["feature_encoders"].items():
@@ -142,7 +142,7 @@ def _predict_vision(crop: str, raw: bytes) -> dict:
 
     # Noms de champs en camelCase : ce sont ceux des DTO Java (VisionPrediction).
     # Un `disease_class` en snake_case donnerait un diseaseClass NUL côté Java,
-    # donc un diagnostic sans maladie — sans erreur visible nulle part.
+    # donc un diagnostic sans maladie, sans erreur visible nulle part.
     #
     # Les noms de classes sont rendus BRUTS (« Tomato___Late_blight ») :
     # normalizeDiseaseCode retire le préfixe côté Java.
@@ -170,7 +170,7 @@ async def predict_vision_b64(payload: dict):
 
 @app.post("/predict/vision")
 async def predict_vision(crop: str = Form(...), file: UploadFile = File(...)):
-    """Variante multipart. Non employée par le backend — pratique pour tester."""
+    """Variante multipart. Non employée par le backend, pratique pour tester."""
     return _predict_vision(crop, await file.read())
 
 
@@ -184,7 +184,7 @@ FEATURES = ["temperature", "humidite_sol", "humidite_air", "ph",
 CATEGORICAL = {"culture", "type_sol"}
 
 # ⚠️ A. Valeurs de repli, à REMPLACER par les médianes de votre jeu
-# d'entraînement — ce sont les seules qui ne déplacent pas la distribution.
+# d'entraînement, ce sont les seules qui ne déplacent pas la distribution.
 #
 # Imputer 0 serait pire que ne rien faire : un pH de 0 est une acidité extrême,
 # une humidité de 0 un sol mort. Le modèle produirait un diagnostic FAUX avec
@@ -207,7 +207,7 @@ def _coerce(payload: dict) -> tuple[dict, list[str]]:
 
     ⚠️ A. LE DÉFAUT CORRIGÉ. La version précédente refusait la requête si une
     clé manquait. Le contrôle ne protégeait de rien : le backend Java envoie
-    TOUJOURS les treize clés, y compris avec la valeur `null` — Jackson
+    TOUJOURS les treize clés, y compris avec la valeur `null` : Jackson
     sérialise les valeurs nulles d'une Map. La clé était donc présente, le
     contrôle passait, et l'échec survenait à l'encodage :
 
@@ -215,7 +215,7 @@ def _coerce(payload: dict) -> tuple[dict, list[str]]:
       · catégoriel → "None" → « previously unseen labels »        → 500
 
     Or un 500 fait perdre le DIAGNOSTIC ENTIER côté Java, pas seulement la
-    prédiction — et les mesures absentes sont le cas NORMAL : le backend
+    prédiction, et les mesures absentes sont le cas NORMAL : le backend
     déclare toutes les métriques facultatives, seul `technicalId` est requis.
     Un boîtier dépourvu de sonde de luminosité faisait tomber le service à
     chaque relevé.
@@ -243,7 +243,7 @@ def _encode(column: str, value, encoder):
     minuscules. Si l'entraînement a employé l'autre casse, un
     `encoder.transform` direct lèverait sur chaque appel. On cherche donc la
     correspondance parmi les valeurs connues, puis on se rabat sur la première
-    d'entre elles — un repli discutable vaut mieux qu'un diagnostic perdu, et
+    d'entre elles, un repli discutable vaut mieux qu'un diagnostic perdu, et
     le journal de démarrage montre les valeurs attendues.
     """
     known = list(encoder.classes_)
@@ -253,7 +253,7 @@ def _encode(column: str, value, encoder):
         if candidate in known:
             return int(encoder.transform([candidate])[0]), candidate != raw
 
-    log.warning("valeur inconnue pour « %s » : %r (connues : %s) — repli sur %r",
+    log.warning("valeur inconnue pour « %s » : %r (connues : %s), repli sur %r",
                 column, raw, known, known[0])
     return int(encoder.transform([known[0]])[0]), True
 
@@ -285,7 +285,7 @@ async def predict_soil(payload: dict):
     confidence = float(np.max(proba))
 
     # ⚠️ LE POINT QUI COMPTE. Une prédiction fondée sur des valeurs inventées ne
-    # mérite pas la confiance d'une prédiction complète — et côté Java c'est
+    # mérite pas la confiance d'une prédiction complète, et côté Java c'est
     # `confidence` qui décide de `reliable`, donc de la levée d'une alerte.
     #
     # Sous 0,60, ConfidenceEvaluator marque le diagnostic NON FIABLE et aucune
@@ -303,7 +303,7 @@ async def predict_soil(payload: dict):
                  substituted)
 
     # Le backend ne lit QUE ces deux champs (SoilPrediction). Les autres sont
-    # ignorés en silence par Jackson — utiles au diagnostic humain, sans risque.
+    # ignorés en silence par Jackson, utiles au diagnostic humain, sans risque.
     return {
         "category": str(label),
         "confidence": confidence,

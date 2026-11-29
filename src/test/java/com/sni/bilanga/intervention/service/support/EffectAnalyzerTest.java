@@ -37,7 +37,7 @@ import static org.mockito.ArgumentMatchers.isNull;
  * <em>évalue le système par lui-même</em>. Un verdict inversé ou un bruit de
  * mesure présenté comme un succès décrédibilise tous les autres.
  */
-@DisplayName("EffectAnalyzer — mesurer ce qu'une intervention a changé")
+@DisplayName("EffectAnalyzer, mesurer ce qu'une intervention a changé")
 class EffectAnalyzerTest {
 
     private SensorReadingRepository readingRepository;
@@ -68,7 +68,7 @@ class EffectAnalyzerTest {
         /**
          * Une irrigation doit faire <em>monter</em> l'humidité du sol. Le même
          * écart positif serait un succès ici et n'aurait aucun sens pour une
-         * intervention censée faire baisser une mesure — d'où {@code expectsIncrease}
+         * intervention censée faire baisser une mesure, d'où {@code expectsIncrease}
          * porté par l'énumération plutôt qu'une règle générale.
          */
         @Test
@@ -124,13 +124,13 @@ class EffectAnalyzerTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Seuil de bruit — 5 % d'écart relatif")
+    @DisplayName("Seuil de bruit, 5 % d'écart relatif")
     class NoiseFloor {
 
         /**
          * Une sonde d'humidité varie de quelques pour cent sans que rien ne se soit
          * passé. Qualifier cela d'amélioration décrédibiliserait tous les autres
-         * verdicts — c'est le seuil qui protège la crédibilité de l'ensemble.
+         * verdicts, c'est le seuil qui protège la crédibilité de l'ensemble.
          */
         @Test
         @DisplayName("un écart de 4 % est du bruit, pas un effet")
@@ -163,7 +163,7 @@ class EffectAnalyzerTest {
 
         /**
          * Une valeur de départ quasi nulle rendrait le ratio infini. Le code borne
-         * alors le ratio à zéro, ce qui classe l'écart en « aucun changement » —
+         * alors le ratio à zéro, ce qui classe l'écart en « aucun changement » -
          * prudent, plutôt que d'annoncer une amélioration de plusieurs milliers de
          * pour cent.
          */
@@ -190,7 +190,7 @@ class EffectAnalyzerTest {
         /**
          * <strong>Le refus de chiffrer.</strong> Un traitement phytosanitaire ne
          * déplace aucune mesure de sonde. Produire ici un écart d'humidité donnerait
-         * un chiffre sans rapport, <em>avec l'apparence de la rigueur</em> — ce qui
+         * un chiffre sans rapport, <em>avec l'apparence de la rigueur</em>, ce qui
          * est pire que de ne rien dire.
          */
         @ParameterizedTest
@@ -251,7 +251,7 @@ class EffectAnalyzerTest {
         /**
          * Une comparaison demande des mesures avant <strong>et</strong> après.
          * L'absence d'un côté doit produire un verdict indéterminé assorti d'une
-         * piste de résolution — non un zéro qui se lirait comme un effondrement.
+         * piste de résolution, non un zéro qui se lirait comme un effondrement.
          */
         @Test
         @DisplayName("aucun relevé du tout → INDETERMINE, avec la piste à vérifier")
@@ -304,9 +304,9 @@ class EffectAnalyzerTest {
     class WindowAndCaveat {
 
         /**
-         * Quarante-huit heures : assez pour lisser le cycle jour/nuit — sans quoi
+         * Quarante-huit heures : assez pour lisser le cycle jour/nuit, sans quoi
          * une irrigation faite le matin serait comparée à un après-midi et l'écart
-         * mesurerait la météo plutôt que l'action — et assez court pour que l'effet
+         * mesurerait la météo plutôt que l'action, et assez court pour que l'effet
          * de l'intervention domine encore.
          */
         @Test

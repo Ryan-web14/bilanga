@@ -15,7 +15,7 @@ import java.util.List;
  *
  * <p>La base de connaissance est pilotable par API : un agronome peut ajuster un
  * seuil d'humidité de 35 à 32 %. Mais rien ne lui disait <em>ce que cela
- * change</em>. Il modifiait, puis attendait le prochain relevé pour voir — sur des
+ * change</em>. Il modifiait, puis attendait le prochain relevé pour voir, sur des
  * conditions différentes de celles qui l'avaient interrogé.
  *
  * <p>Le rejeu transforme la base de connaissance en objet <strong>expérimentable</strong> :
@@ -32,7 +32,7 @@ import java.util.List;
  * <p><strong>Il n'écrit rien.</strong> Aucun diagnostic, aucune recommandation,
  * aucune alerte. C'est une simulation, et une simulation qui laisserait des traces
  * polluerait l'historique de la parcelle avec des situations qui n'ont pas eu lieu
- * — puis les compterait dans les statistiques de suivi des conseils.
+ * puis les compterait dans les statistiques de suivi des conseils.
  *
  * <p><strong>Il ne rappelle pas le modèle d'image.</strong> Sur un diagnostic
  * IMAGE, la photo n'est pas conservée. Le rejeu part donc du résultat retenu à
@@ -72,7 +72,7 @@ public class DiagnosisReplay {
     /**
      * Ce qui a changé, formulé en français.
      *
-     * <p>Vide lorsque la connaissance n'a pas bougé pour ce cas — c'est
+     * <p>Vide lorsque la connaissance n'a pas bougé pour ce cas, c'est
      * l'information la plus fréquente et la plus rassurante : un ajustement de
      * seuil ailleurs n'a pas d'effet ici.
      */

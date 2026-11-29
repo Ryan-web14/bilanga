@@ -50,7 +50,7 @@ public class InterventionResponse {
     /**
      * Vrai lorsque l'effet de cette intervention peut se lire sur une mesure de
      * sonde. Faux pour un traitement phytosanitaire, dont l'effet se juge sur
-     * les diagnostics suivants — le dire évite de proposer une analyse d'effet
+     * les diagnostics suivants, le dire évite de proposer une analyse d'effet
      * qui ne pourrait rien conclure.
      */
     private Boolean effectMeasurable;

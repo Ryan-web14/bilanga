@@ -34,7 +34,7 @@ public class IotDeviceServiceImpl implements IotDeviceService {
 
     /**
      * Sert uniquement à refermer une alerte technique restée sur l'ancienne
-     * parcelle quand un boîtier est déplacé — voir {@link #update}.
+     * parcelle quand un boîtier est déplacé, voir {@link #update}.
      */
     private final AlertService alertService;
 
@@ -69,7 +69,7 @@ public class IotDeviceServiceImpl implements IotDeviceService {
         // Déplacement d'un boîtier d'une parcelle à une autre.
         //
         // Les relevés déjà enregistrés gardent LEUR parcelle : SensorReading la
-        // capture à l'ingestion. C'est le bon comportement — une mesure a été
+        // capture à l'ingestion. C'est le bon comportement, une mesure a été
         // prise quelque part, et la réécrire falsifierait l'historique des deux
         // parcelles à la fois.
         // ------------------------------------------------------------
@@ -84,7 +84,7 @@ public class IotDeviceServiceImpl implements IotDeviceService {
             // alerte ouverte sur l'ancienne parcelle n'aurait plus jamais été
             // refermée : la réconciliation cherche sur la parcelle COURANTE du
             // boîtier, qui vient de changer. Elle serait restée ouverte pour
-            // toujours, à signaler une sonde qui n'est plus là — et le technicien
+            // toujours, à signaler une sonde qui n'est plus là, et le technicien
             // apprendrait à ignorer une liste qui ne se vide jamais.
             if (previous != null && device.getTechnicalId() != null) {
                 alertService.raiseTechnical(previous, device.getTechnicalId(),
@@ -95,8 +95,8 @@ public class IotDeviceServiceImpl implements IotDeviceService {
         // Mise à jour PARTIELLE : un champ absent n'est plus écrasé.
         //
         // Ces cinq champs étaient posés INCONDITIONNELLEMENT. Un client qui
-        // n'envoyait que « plotId » — précisément le geste qu'on fait pour
-        // déplacer un boîtier — effaçait donc son nom, son niveau de batterie, sa
+        // n'envoyait que « plotId », précisément le geste qu'on fait pour
+        // déplacer un boîtier, effaçait donc son nom, son niveau de batterie, sa
         // tension, sa version de firmware et sa date d'installation. En silence,
         // avec un 200.
         //
@@ -107,8 +107,8 @@ public class IotDeviceServiceImpl implements IotDeviceService {
         if (request.getBatteryVoltage() != null) device.setBatteryVoltage(request.getBatteryVoltage());
         if (request.getFirmwareVersion() != null) device.setFirmwareVersion(request.getFirmwareVersion());
         if (request.getInstalledAt() != null)    device.setInstalledAt(request.getInstalledAt());
-        // lastSeenAt n'est jamais renseigné par l'API : il constate un fait —
-        // le boîtier a parlé — et non une intention d'administration.
+        // lastSeenAt n'est jamais renseigné par l'API : il constate un fait -
+        // le boîtier a parlé, et non une intention d'administration.
         if (request.getStatus() != null) {
             device.setStatus(request.getStatus().name());
         }

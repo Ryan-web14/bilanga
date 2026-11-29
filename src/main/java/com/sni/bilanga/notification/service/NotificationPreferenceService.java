@@ -51,7 +51,7 @@ public class NotificationPreferenceService {
      *
      * <p>Remplacement complet, et non fusion : une préférence à moitié modifiée
      * laisserait l'utilisateur incapable de savoir ce qui s'applique
-     * réellement — ce qui est exactement le défaut qu'on cherche à corriger.
+     * réellement, ce qui est exactement le défaut qu'on cherche à corriger.
      */
     @Transactional
     public NotificationPreferenceResponse save(Long userId, NotificationPreferenceRequest request) {
@@ -158,7 +158,7 @@ public class NotificationPreferenceService {
     }
 
     /**
-     * Formule la plage en clair, y compris quand elle enjambe minuit — le cas
+     * Formule la plage en clair, y compris quand elle enjambe minuit, le cas
      * courant, et celui que les clients formulent de travers.
      */
     private String quietHoursLabel(NotificationPreference preference) {
@@ -197,7 +197,7 @@ public class NotificationPreferenceService {
      *
      * <p>Sans cette phrase, un exploitant qui choisit le lingala et reçoit un
      * détail technique en français conclut à un bogue. Le dire transforme une
-     * limite en choix assumé — et c'est un choix : traduire la prose composée à
+     * limite en choix assumé, et c'est un choix : traduire la prose composée à
      * la volée par les moteurs, à trois exemplaires, ferait risquer un conseil
      * FAUX dans la langue que la personne comprend le mieux.
      */

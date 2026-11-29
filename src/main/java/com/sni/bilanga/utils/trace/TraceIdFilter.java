@@ -19,8 +19,8 @@ import java.util.UUID;
  * {@code ApiError} portait déjà un {@code traceId}, mais il était tiré au hasard
  * au moment de construire l'erreur : l'identifiant remonté par un utilisateur ne
  * correspondait à aucune ligne de journal, et ne servait donc à rien. Il est
- * désormais posé en amont, écrit dans le MDC — donc dans toutes les lignes de
- * journal de la requête — et renvoyé en en-tête pour que le frontend puisse
+ * désormais posé en amont, écrit dans le MDC, donc dans toutes les lignes de
+ * journal de la requête, et renvoyé en en-tête pour que le frontend puisse
  * l'afficher.
  */
 @Component

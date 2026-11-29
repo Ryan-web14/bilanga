@@ -1,5 +1,5 @@
 ### ============================================================
-### Bilanga — parcours de PRODUCTION, de l'amorçage à l'analyse
+### Bilanga, parcours de PRODUCTION, de l'amorçage à l'analyse
 ###
 ### DISTINCT de parcours-fonctionnel.http, et il faut savoir pourquoi :
 ### celui-là vise localhost en profil « dev », où l'auto-admin authentifie toute
@@ -7,14 +7,14 @@
 ### RIEN DE CELA N'EXISTE EN PRODUCTION. Ici :
 ###
 ###   · le premier compte se crée à la main (bloc 1) ;
-###   · CHAQUE appel porte un jeton — open-business-routes.enabled=false ;
+###   · CHAQUE appel porte un jeton, open-business-routes.enabled=false ;
 ###   · le cloisonnement par propriétaire est ACTIF (ownership.enabled=true) ;
 ###   · le microservice d'inférence est le service déployé, pas localhost:8000.
 ###
 ### COMMENT S'EN SERVIR
 ###   IntelliJ IDEA ou VS Code (extension REST Client) : « Send Request » sur
 ###   chaque bloc, dans l'ordre. Les variables @nom se remplissent au fil du
-###   parcours — recopiez les identifiants rendus par les réponses.
+###   parcours, recopiez les identifiants rendus par les réponses.
 ###
 ###   ⚠️ Les identifiants sortent en CHAÎNES (Snowflake, 19 chiffres). Recopiez-les
 ###      tels quels, sans les convertir.
@@ -26,7 +26,7 @@
 @host = https://bilanga-c65c6649bf37.herokuapp.com
 @api = {{host}}/sni/api/v1
 
-### Clé d'ingestion — valeur par défaut de démonstration.
+### Clé d'ingestion, valeur par défaut de démonstration.
 ### Si vous avez posé BILANGA_INGEST_DEVICE_KEY, mettez la vôtre.
 @deviceKey = bilanga-demo-device-key-soutenance-2026
 
@@ -47,12 +47,12 @@
 ### 0. LE SERVICE EST-IL DEBOUT ?
 ### ============================================================
 
-### 0.1 — Santé de l'application
+### 0.1, Santé de l'application
 ### ATTENDU : 200, {"status":"UP"}, avec le détail par composant.
 ###
 ### ⚠️ SI 503 AVEC status:DOWN, NE CONCLUEZ PAS À UNE PANNE avant d'avoir lu le
 ###    détail. L'application peut être parfaitement fonctionnelle et un seul
-###    indicateur tomber — c'était le cas au premier déploiement : Redis,
+###    indicateur tomber, c'était le cas au premier déploiement : Redis,
 ###    facultatif par conception, faisait basculer l'agrégat.
 ###
 ###    Le vrai test de vie est le bloc 0.3 : s'il répond BAD_CREDENTIALS, la
@@ -62,17 +62,17 @@
 ###    démarrage complet du contexte Spring, pas une lenteur de l'API.
 GET {{host}}/actuator/health
 
-### 0.3 — La base est-elle réellement jointe ?
+### 0.3, La base est-elle réellement jointe ?
 ### ATTENDU : 401 avec errorCode BAD_CREDENTIALS.
 ### ⭐ C'est un SUCCÈS. Une erreur métier prouve que la requête est allée
-###    jusqu'à la table des utilisateurs — donc que Flyway a tourné et que le
+###    jusqu'à la table des utilisateurs, donc que Flyway a tourné et que le
 ###    schéma valide. Une 500 ou un délai dépassé signaleraient l'inverse.
 POST {{api}}/auth/login
 Content-Type: application/json
 
 { "email": "inexistant@bilanga.cg", "password": "x" }
 
-### 0.2 — Le microservice d'inférence répond-il ?
+### 0.2, Le microservice d'inférence répond-il ?
 ### ATTENDU : 200, soilLoaded:true, visionModels:[manioc,tomate].
 ### S'il dort (dyno en veille), le premier appel peut prendre 30 s. Réveillez-le
 ### AVANT le bloc 4 : sinon le premier diagnostic partira en ML_INDISPONIBLE et
@@ -81,18 +81,18 @@ GET https://bilanga-ml-587151bad5cb.herokuapp.com/health
 
 
 ### ============================================================
-### 1. AMORÇAGE — le premier compte
+### 1. AMORÇAGE, le premier compte
 ###
 ### En production, DefaultAdminSeeder n'existe pas (@Profile("dev")) et
 ### bootstrap-admin.enabled vaut false. Cette route est le SEUL chemin d'entrée,
-### et elle est ouverte SANS AUTHENTIFICATION — exiger une permission pour créer
+### et elle est ouverte SANS AUTHENTIFICATION, exiger une permission pour créer
 ### le compte qui délivre les permissions serait un cercle sans issue.
 ###
 ### ⚠️ À JOUER IMMÉDIATEMENT APRÈS LE DÉPLOIEMENT. Tant qu'aucun ADMIN n'existe,
 ###    le premier arrivé obtient le compte qui détient tous les droits.
 ### ============================================================
 
-### 1.1 — Créer l'administrateur
+### 1.1, Créer l'administrateur
 ### ATTENDU : 201, un UserResponse portant le rôle ADMIN.
 POST {{api}}/admin/provisioning/bootstrap-admin
 Content-Type: application/json
@@ -105,11 +105,11 @@ Content-Type: application/json
   "generatePassword": false
 }
 
-### 1.2 — Rejouer le même appel
+### 1.2, Rejouer le même appel
 ### ATTENDU : 409 CONFLICT.
 ### ⭐ CE BLOC EST UN TEST, PAS UNE ERREUR. C'est lui qui rend l'ouverture du
 ###    bloc 1.1 acceptable : la porte se referme d'elle-même. Si vous obtenez
-###    201 une seconde fois, c'est un défaut grave — signalez-le.
+###    201 une seconde fois, c'est un défaut grave, signalez-le.
 POST {{api}}/admin/provisioning/bootstrap-admin
 Content-Type: application/json
 
@@ -126,7 +126,7 @@ Content-Type: application/json
 ### 2. AUTHENTIFICATION
 ### ============================================================
 
-### 2.1 — Se connecter
+### 2.1, Se connecter
 ### ATTENDU : 200, {accessToken, refreshToken}.
 ### ⭐ Recopiez accessToken dans @token, tout en haut du fichier.
 POST {{api}}/auth/login
@@ -137,7 +137,7 @@ Content-Type: application/json
   "password": "Bilanga@Prod2026"
 }
 
-### 2.2 — Vérifier le jeton et les droits
+### 2.2, Vérifier le jeton et les droits
 ### ATTENDU : 200. authorities contient ROLE_ADMIN et les 36 permissions
 ### (SYSTEM:USERS, FARM:*, IOT:*, DIAGNOSIS:*, KNOWLEDGE:*, HARVEST:*…).
 ###
@@ -150,23 +150,23 @@ Content-Type: application/json
 ###                                        CHEMINS : /admin/users/{userCode}
 ###
 ### Comme tous les identifiants sortent en chaînes, rien ne les distingue à l'œil.
-### Recopier « userId » dans un corps donne un 400 — le message nomme désormais le
+### Recopier « userId » dans un corps donne un 400, le message nomme désormais le
 ### champ fautif au lieu de dire « missing or malformed ».
 ###
 ### ⭐ Recopiez "id" (le numérique) dans @adminUserId.
 GET {{api}}/auth/me
 Authorization: Bearer {{token}}
 
-### 2.3 — 🚫 LE MÊME APPEL, VOLONTAIREMENT SANS JETON — 401 ATTENDU 🚫
+### 2.3, 🚫 LE MÊME APPEL, VOLONTAIREMENT SANS JETON, 401 ATTENDU 🚫
 ###
 ### ⚠️⚠️ CE BLOC DOIT ÉCHOUER. Il porte la MÊME URL que le 2.2 et n'a pas
 ###      d'en-tête Authorization : c'est délibéré. Deux blocs voisins et une
-###      seule ligne de différence — si vous obtenez un 401 « BAD_CREDENTIALS »
+###      seule ligne de différence, si vous obtenez un 401 « BAD_CREDENTIALS »
 ###      alors que vous pensiez lancer le 2.2, vous avez cliqué sur celui-ci.
 ###      Vérifiez d'abord cela avant de soupçonner votre jeton.
 ###
 ### ATTENDU : 401, avec un CORPS JSON portant errorCode et message.
-### ⭐ DEUX CHOSES SE VÉRIFIENT ICI. D'abord que l'auto-admin est bien COUPÉ —
+### ⭐ DEUX CHOSES SE VÉRIFIENT ICI. D'abord que l'auto-admin est bien COUPÉ -
 ###    en dev, cet appel RÉUSSIRAIT, la requête étant authentifiée comme
 ###    administrateur sans jeton. Ensuite que le refus porte un corps : les
 ###    gestionnaires 401/403 en construisaient un sans jamais l'écrire, et le
@@ -178,9 +178,9 @@ GET {{api}}/auth/me
 ### 3. LA PARCELLE ET LA CAMPAGNE
 ### ============================================================
 
-### 3.1 — Créer une parcelle GÉOLOCALISÉE et PLUVIALE
+### 3.1, Créer une parcelle GÉOLOCALISÉE et PLUVIALE
 ### ATTENDU : 201. Trois champs calculés à vérifier :
-###   · plotCode        « PARC-2026-000001 » — c'est lui qu'on dicte au téléphone
+###   · plotCode        « PARC-2026-000001 », c'est lui qu'on dicte au téléphone
 ###   · geolocated      true → la météo et le voisinage pourront s'appliquer
 ###   · waterOnDemand   false → IrrigationAdapter reformulera les conseils
 ###                     d'arrosage au lieu de dire « irriguez » sur une parcelle
@@ -203,13 +203,13 @@ Content-Type: application/json
 }
 
 ### ⭐ « userId » est VOLONTAIREMENT ABSENT. La parcelle revient à l'appelant
-###   authentifié — celui qui crée une parcelle en est le propriétaire, c'est le
+###   authentifié, celui qui crée une parcelle en est le propriétaire, c'est le
 ###   cas normal, et l'exiger était à la fois redondant et piégeux.
 ###
 ###   Pour attribuer la parcelle à QUELQU'UN D'AUTRE, ajoutez « "userId": "…" »
-###   avec le champ « id » de /auth/me — le NUMÉRIQUE, jamais le code USR-….
+###   avec le champ « id » de /auth/me, le NUMÉRIQUE, jamais le code USR-….
 
-### 3.2 — Déclarer une campagne DÉJÀ AVANCÉE
+### 3.2, Déclarer une campagne DÉJÀ AVANCÉE
 ### ATTENDU : 201.
 ###   · growthStage             ≈ FRUCTIFICATION, PAS « LEVEE »
 ###   · growthStageAutoResolved true
@@ -234,7 +234,7 @@ Content-Type: application/json
   "status": "EN_COURS"
 }
 
-### 3.3 — Une seconde campagne sur la même parcelle
+### 3.3, Une seconde campagne sur la même parcelle
 ### ATTENDU : 400, « Une culture est déjà en cours sur cette parcelle. »
 ### ⭐ Test de règle métier, pas une erreur. Deux campagnes actives rendraient le
 ###    choix du contexte de diagnostic silencieusement arbitraire.
@@ -249,13 +249,13 @@ Content-Type: application/json
   "status": "EN_COURS"
 }
 
-### 3.4 — Enregistrer le boîtier
+### 3.4, Enregistrer le boîtier
 ### ATTENDU : 201, sensorHealth SAINE.
-### ⭐ Recopiez id dans @deviceId — le bloc 3.5 en a besoin.
+### ⭐ Recopiez id dans @deviceId, le bloc 3.5 en a besoin.
 ###
 ### ⭐ Ce bloc est FACULTATIF depuis l'auto-enregistrement : un technicalId
 ###    inconnu crée le boîtier à son premier relevé. Le garder ici sert à deux
-###    choses — nommer le boîtier autrement que « Boîtier auto … », et disposer
+###    choses, nommer le boîtier autrement que « Boîtier auto … », et disposer
 ###    de son identifiant pour déclarer ses sondes.
 POST {{api}}/devices
 Authorization: Bearer {{token}}
@@ -272,14 +272,14 @@ Content-Type: application/json
 }
 
 
-### 3.5 — Déclarer les sondes du boîtier
+### 3.5, Déclarer les sondes du boîtier
 ### ATTENDU : 201 pour chacune.
 ###
 ### ⚠️ CE BLOC N'EST PAS UN PRÉREQUIS À L'INGESTION, et il faut le savoir avant
 ###    de chercher un lien qui n'existe pas. Vérifié dans le code :
 ###
 ###      · SensorReading ne porte AUCUNE référence vers Sensor ;
-###      · SensorRepository n'est lu que par son propre CRUD — ni l'ingestion,
+###      · SensorRepository n'est lu que par son propre CRUD, ni l'ingestion,
 ###        ni le diagnostic, ni SensorHealthAnalyzer ne le consultent.
 ###
 ###    Un relevé est rattaché au BOÎTIER, jamais à une sonde. « Quelle sonde a
@@ -287,7 +287,7 @@ Content-Type: application/json
 ###    (humiditeSol, ph…) qui porte l'information.
 ###
 ### ⭐ À quoi sert alors cette ressource : à décrire le parc. Elle répond à
-###    « de quoi ce boîtier est-il équipé ? », ce qu'aucune autre vue ne dit —
+###    « de quoi ce boîtier est-il équipé ? », ce qu'aucune autre vue ne dit -
 ###    un boîtier dont la sonde de pH n'a jamais été posée est indiscernable
 ###    d'un boîtier dont la sonde de pH est en panne, si l'on ne regarde que
 ###    les relevés.
@@ -314,7 +314,7 @@ Content-Type: application/json
 
 { "deviceId": "{{deviceId}}", "sensorType": "PH", "status": "ACTIVE" }
 
-### 3.6 — Le parc du boîtier
+### 3.6, Le parc du boîtier
 ### ATTENDU : 200, les trois sondes déclarées.
 ### ⭐ C'est la seule vue qui répond à « de quoi ce boîtier est-il équipé ? ».
 GET {{api}}/sensors?deviceId={{deviceId}}
@@ -322,29 +322,29 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 4. INGESTION ET DIAGNOSTIC — le cœur du système
+### 4. INGESTION ET DIAGNOSTIC, le cœur du système
 ###
 ### L'ingestion n'utilise PAS de jeton : un microcontrôleur n'a ni la mémoire ni
 ### l'horloge pour gérer un cycle de vie de token. Elle s'authentifie par clé
 ### partagée, comparée en temps constant.
 ### ============================================================
 
-### 4.1 — Le boîtier annonce sa présence
+### 4.1, Le boîtier annonce sa présence
 ### ATTENDU : 200. ingestReady:true, deviceKnown:true.
 ### Si ingestReady vaut false, la clé n'est pas configurée côté serveur et TOUT
-### le bloc 4 répondra 503 — inutile d'aller plus loin.
+### le bloc 4 répondra 503, inutile d'aller plus loin.
 GET {{api}}/ingest/health?technicalId=ESP32-PROD-01
 
-### 4.2 — Un relevé en STRESS HYDRIQUE
+### 4.2, Un relevé en STRESS HYDRIQUE
 ### ATTENDU : 201, SANS enveloppe ApiResponse (le firmware n'a pas à la déballer).
 ###   · diagnosed            true
-###   · diagnosis            renseigné — probablement STRESS_HYDRIQUE
+###   · diagnosis            renseigné, probablement STRESS_HYDRIQUE
 ###   · recommendationCount  ≥ 1
 ###   · skipReason           null
 ###
 ### ⚠️ SI skipReason = ML_INDISPONIBLE : le microservice dort ou l'URL est
 ###    fausse. Vérifiez le bloc 0.2, puis que BILANGA_ML_BASE_URL n'a PAS de
-###    barre finale — une barre produit //predict/soil, et Starlette ne
+###    barre finale, une barre produit //predict/soil, et Starlette ne
 ###    normalise pas les doubles barres (404 sur chaque appel).
 ###
 ### ⭐ Notez recordedAt dans @readingRecordedAt : le bloc 8.1 s'en sert.
@@ -369,15 +369,15 @@ Content-Type: application/json
   "signalStrength": -68
 }
 
-### 4.3 — Un relevé aux sondes INCOMPLÈTES
+### 4.3, Un relevé aux sondes INCOMPLÈTES
 ### ATTENDU : 201, diagnosed:true.
-### ⭐ LE TEST QUI COMPTE LE PLUS DANS CE FICHIER. Quatre mesures absentes —
+### ⭐ LE TEST QUI COMPTE LE PLUS DANS CE FICHIER. Quatre mesures absentes -
 ###    le cas ORDINAIRE, pas l'exception : toutes les métriques sont facultatives.
 ###    Le microservice les impute et DÉGRADE sa confiance en proportion.
 ###
 ###    Vérifiez ensuite au bloc 5.1 que ce diagnostic porte reliable:false et
 ###    n'a levé AUCUNE alerte. C'est le système qui refuse de conseiller sur des
-###    chiffres qu'il a fabriqués — et c'est le comportement voulu.
+###    chiffres qu'il a fabriqués, et c'est le comportement voulu.
 ###
 ###    Si ce bloc rend skipReason:ML_INDISPONIBLE, le service d'inférence
 ###    refuse encore les valeurs nulles : voir docs/ml-service/README.md.
@@ -398,10 +398,10 @@ Content-Type: application/json
   "batteryLevel": 90
 }
 
-### 4.4 — Le même relevé, immédiatement
+### 4.4, Le même relevé, immédiatement
 ### ATTENDU : 201, diagnosed:false, skipReason: CONDITIONS_STABLES.
 ### ⭐ Le régulateur : intervalle minimal de 5 min ET aucune variation notable.
-###    Le relevé est TOUJOURS enregistré — c'est le diagnostic qui est écarté.
+###    Le relevé est TOUJOURS enregistré, c'est le diagnostic qui est écarté.
 POST {{api}}/ingest/readings
 X-Device-Key: {{deviceKey}}
 Content-Type: application/json
@@ -415,7 +415,7 @@ Content-Type: application/json
   "batteryLevel": 90
 }
 
-### 4.5 — Mauvaise clé d'ingestion
+### 4.5, Mauvaise clé d'ingestion
 ### ATTENDU : 401. La comparaison est en temps constant (anti-timing).
 POST {{api}}/ingest/readings
 X-Device-Key: mauvaise-cle
@@ -428,7 +428,7 @@ Content-Type: application/json
 ### 5. CE QUE LE SYSTÈME A CONCLU
 ### ============================================================
 
-### 5.1 — Les diagnostics de la parcelle
+### 5.1, Les diagnostics de la parcelle
 ### ATTENDU : 200, au moins deux entrées.
 ### ⭐ Comparez les deux : celui du 4.2 (mesures complètes) doit porter une
 ###    confiance nettement supérieure à celui du 4.3 (quatre imputations).
@@ -436,7 +436,7 @@ Content-Type: application/json
 GET {{api}}/diagnosis?plotId={{plotId}}&limit=10
 Authorization: Bearer {{token}}
 
-### 5.2 — Pourquoi ce conseil ? La justification
+### 5.2, Pourquoi ce conseil ? La justification
 ### ATTENDU : 200. Chaque recommandation porte un `rationale` rédigé, avec
 ### measureField, observedValue, thresholdValue et l'écart.
 ### ⭐ Rien n'est recalculé : tout vient des colonnes de traçabilité. Le conseil
@@ -444,17 +444,17 @@ Authorization: Bearer {{token}}
 GET {{api}}/diagnosis/{{diagnosticId}}/explain
 Authorization: Bearer {{token}}
 
-### 5.3 — Les recommandations
+### 5.3, Les recommandations
 ### ATTENDU : 200, déjà TRIÉES par priorité (ARBITRAGE en tête à priorité égale).
 ### ⭐ SUR UNE PARCELLE PLUVIALE : aucun conseil ne doit dire « irriguez » tout
-###    court. IrrigationAdapter les reformule en paillage, ombrage, binage — le
+###    court. IrrigationAdapter les reformule en paillage, ombrage, binage, le
 ###    constat reste vrai, seule la réponse change. Un « irriguez » nu ici est un
 ###    défaut à signaler.
 ### ⭐ Recopiez l'id d'un conseil ACTIVE de priorité HAUTE dans @recommendationId.
 GET {{api}}/recommendations?plotId={{plotId}}&status=ACTIVE&sort=priority,asc
 Authorization: Bearer {{token}}
 
-### 5.4 — Les alertes
+### 5.4, Les alertes
 ### ATTENDU : 200. Une alerte n'est levée que si le diagnostic est FIABLE
 ### (confiance ≥ 0,60) ET qu'au moins un conseil est HAUTE.
 ### ⭐ Le diagnostic du 4.3, dégradé par l'imputation, ne doit avoir levé
@@ -465,7 +465,7 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 6. SANTÉ DES SONDES — le seul angle mort qui produit un conseil NUISIBLE
+### 6. SANTÉ DES SONDES, le seul angle mort qui produit un conseil NUISIBLE
 ###
 ### Une sonde en panne renvoie rarement une valeur absurde. Elle se fige, ou
 ### elle dérive, en restant dans des valeurs parfaitement crédibles. La
@@ -475,10 +475,10 @@ Authorization: Bearer {{token}}
 ### ⚠️ Envoyez le bloc 6.1 SIX FOIS, avec la même valeur exacte à chaque fois.
 ### ============================================================
 
-### 6.1 — Valeur FIGÉE (à rejouer six fois)
+### 6.1, Valeur FIGÉE (à rejouer six fois)
 ### ATTENDU : aux premiers envois, sensorHealth SAINE ou SUSPECTE.
 ###           au sixième, sensorHealth DEFAILLANTE et
-###           skipReason SONDE_DEFAILLANTE — le diagnostic est INHIBÉ.
+###           skipReason SONDE_DEFAILLANTE, le diagnostic est INHIBÉ.
 ### ⭐ Mieux vaut ne rien conseiller que conseiller faux. Une mesure physique
 ###    réelle varie toujours au moins sur sa dernière décimale ; six valeurs
 ###    rigoureusement identiques ne sont plus un phénomène naturel.
@@ -498,7 +498,7 @@ Content-Type: application/json
   "luminosite": 18000.0
 }
 
-### 6.2 — L'alerte TECHNIQUE
+### 6.2, L'alerte TECHNIQUE
 ### ATTENDU : 200, une alerte category:TECHNIQUE, level:ELEVEE.
 ### ⭐ ELEVEE et non CRITIQUE : la parcelle n'est pas en danger, c'est la
 ###    surveillance qui l'est. Réserver le critique à ce qui menace la culture
@@ -508,11 +508,11 @@ Content-Type: application/json
 GET {{api}}/alerts?plotId={{plotId}}&category=TECHNIQUE&openOnly=true
 Authorization: Bearer {{token}}
 
-### 6.3 — Un relevé NORMAL après la panne
+### 6.3, Un relevé NORMAL après la panne
 ### ATTENDU : sensorHealth revient à SAINE, et l'alerte TECHNIQUE SE REFERME
 ### toute seule (rejouez 6.2 : elle ne doit plus être ouverte).
 ### ⭐ Sans cela, une sonde remplacée laisserait un signalement que plus rien ne
-###    justifie — et le technicien apprendrait à ignorer une liste qui ne se
+###    justifie, et le technicien apprendrait à ignorer une liste qui ne se
 ###    vide jamais.
 POST {{api}}/ingest/readings
 X-Device-Key: {{deviceKey}}
@@ -538,7 +538,7 @@ Content-Type: application/json
 ### a été suivi, et ce qu'il a produit.
 ### ============================================================
 
-### 7.1 — Déclarer l'intervention qui suit le conseil
+### 7.1, Déclarer l'intervention qui suit le conseil
 ### ATTENDU : 201. Et surtout : LE CONSEIL BASCULE EN « APPLIQUEE » TOUT SEUL.
 ### ⭐ Ne demandez pas les deux à l'utilisateur. Le bon parcours est un bouton
 ###    « j'ai appliqué ce conseil » qui pré-remplit ce formulaire.
@@ -559,15 +559,15 @@ Content-Type: application/json
   "note": "Suite au conseil de stress hydrique"
 }
 
-### 7.2 — Le conseil a-t-il bien basculé ?
+### 7.2, Le conseil a-t-il bien basculé ?
 ### ATTENDU : status APPLIQUEE sur le conseil du 5.3.
 GET {{api}}/recommendations?plotId={{plotId}}
 Authorization: Bearer {{token}}
 
-### 7.3 — Mesurer l'effet
+### 7.3, Mesurer l'effet
 ### ATTENDU : 200, comparaison des 48 h avant / 48 h après.
 ### ⭐ SUR UNE INSTANCE NEUVE, les fenêtres seront quasi vides et le verdict
-###    INDETERMINE — c'est normal, pas un défaut. Ce qui se vérifie ici, c'est
+###    INDETERMINE, c'est normal, pas un défaut. Ce qui se vérifie ici, c'est
 ###    que `limitation` est TOUJOURS renseigné : « cet écart constate une
 ###    évolution, il n'établit pas une cause ». Une pluie survenue dans la même
 ###    fenêtre produirait le même chiffre.
@@ -576,35 +576,35 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 8. LE TEMPS — relire, rejouer, projeter
+### 8. LE TEMPS, relire, rejouer, projeter
 ### ============================================================
 
-### 8.1 — Que voyait le système à cet instant ?
+### 8.1, Que voyait le système à cet instant ?
 ### ATTENDU : 200. Remplacez `at` par @readingRecordedAt (bloc 4.2).
 ###   · readingSelection  EXACT
 ###   · alignment         SUR_CE_RELEVE si ce relevé a produit le diagnostic,
-###                       EN_VIGUEUR sinon — et EN_VIGUEUR est le cas ORDINAIRE
+###                       EN_VIGUEUR sinon, et EN_VIGUEUR est le cas ORDINAIRE
 ### ⭐ Ne les confondez pas : EN_VIGUEUR signifie que le diagnostic affiché n'a
 ###    PAS été produit par les mesures affichées. L'attribuer au relevé serait
 ###    faux.
 GET {{api}}/diagnosis/at?plotId={{plotId}}&at=2026-07-30T10:00:00Z&toleranceMinutes=1440
 Authorization: Bearer {{token}}
 
-### 8.2 — Un instant ANTÉRIEUR à tout relevé
+### 8.2, Un instant ANTÉRIEUR à tout relevé
 ### ATTENDU : 200 (PAS une 500), readingSelection AUCUN, limitation renseignée
 ### qui invite à élargir toleranceMinutes.
 GET {{api}}/diagnosis/at?plotId={{plotId}}&at=2020-01-01T00:00:00Z
 Authorization: Bearer {{token}}
 
-### 8.3 — Rejouer un diagnostic avec la connaissance d'AUJOURD'HUI
+### 8.3, Rejouer un diagnostic avec la connaissance d'AUJOURD'HUI
 ### ATTENDU : 200. identical:true tant que rien n'a été modifié dans
-### /knowledge — et c'est l'information la plus fréquente ET la plus rassurante.
+### /knowledge, et c'est l'information la plus fréquente ET la plus rassurante.
 ### ⭐ Rien n'est écrit : ni diagnostic, ni recommandation, ni alerte. Le rejeu
 ###    ne pollue ni la chronologie ni le taux de suivi des conseils.
 GET {{api}}/diagnosis/{{diagnosticId}}/replay
 Authorization: Bearer {{token}}
 
-### 8.4 — Le calendrier prévisionnel
+### 8.4, Le calendrier prévisionnel
 ### ATTENDU : 200. La SEULE vue du système qui annonce au lieu de constater.
 ###   · nextStage   porte le « dans N jours » d'un bandeau
 ###   · daysUntil   NÉGATIF sur une phase déjà commencée
@@ -613,7 +613,7 @@ Authorization: Bearer {{token}}
 GET {{api}}/crops/{{cropId}}/calendar
 Authorization: Bearer {{token}}
 
-### 8.5 — Sur quoi le système me juge-t-il ?
+### 8.5, Sur quoi le système me juge-t-il ?
 ### ATTENDU : 200, tous les stades du cycle, futurs compris.
 ### ⭐ `origin` est le champ qui fait la valeur de cette vue : GENERALE = seuil
 ###    de la culture, STADE = propre à cette phase. Sans lui, l'exploitant voit
@@ -625,14 +625,14 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 9. CONDUIRE LA CAMPAGNE — l'itinéraire technique
+### 9. CONDUIRE LA CAMPAGNE, l'itinéraire technique
 ###
 ### Le système savait ce qui a été FAIT et ce qu'il CONSEILLE. Il ne savait rien
-### de ce qui était PRÉVU — et sans ce terme, une opération oubliée est
+### de ce qui était PRÉVU, et sans ce terme, une opération oubliée est
 ### indiscernable d'une opération jamais planifiée.
 ### ============================================================
 
-### 9.1 — Planifier une opération
+### 9.1, Planifier une opération
 ### ATTENDU : 201.
 ###   · resolvedDate  CALCULÉE (plantingDate + 45 j), absente de la base
 ###   · late          false si la date est à venir
@@ -654,7 +654,7 @@ Content-Type: application/json
   "estimatedCost": 18000
 }
 
-### 9.2 — Une opération SANS datation
+### 9.2, Une opération SANS datation
 ### ATTENDU : 400, « une opération qu'on ne sait pas placer dans le calendrier
 ### ne peut pas être suivie ». Test de règle métier.
 POST {{api}}/crops/{{cropId}}/itinerary
@@ -663,26 +663,26 @@ Content-Type: application/json
 
 { "type": "TRAITEMENT", "label": "Sans date" }
 
-### 9.3 — L'itinéraire complet
+### 9.3, L'itinéraire complet
 ### ATTENDU : 200.
 ###   · matchConfirmed:false  → HYPOTHÈSE du système, recalculée à chaque appel
-###   · matchGapDays          SIGNÉ — négatif = fait en avance
+###   · matchGapDays          SIGNÉ, négatif = fait en avance
 ###   · totalEstimatedCost    le budget prévisionnel
 ### ⭐ L'irrigation du bloc 7.1 peut être rapprochée automatiquement si son type
 ###    correspond. Un rapprochement inféré PEUT CHANGER d'un appel à l'autre :
 ###    ne le présentez pas comme acquis.
-### ⭐ completionRate:null sur un itinéraire vide ≠ 0 % — rien n'a été planifié,
+### ⭐ completionRate:null sur un itinéraire vide ≠ 0 %, rien n'a été planifié,
 ###    ce n'est pas « rien n'a été fait ».
 GET {{api}}/crops/{{cropId}}/itinerary
 Authorization: Bearer {{token}}
 
-### 9.4 — Confirmer un rapprochement à la main
+### 9.4, Confirmer un rapprochement à la main
 ### ATTENDU : 200, matchConfirmed:true, matchConfidence MANUELLE.
 ### ⭐ Le SEUL chemin par lequel un rapprochement s'écrit en base. Les
 ###    rapprochements automatiques restent recalculés : un mauvais appariement
 ###    persisté se propage au coût constaté et au clonage, là où un mauvais
 ###    appariement recalculé disparaît dès que la donnée s'améliore.
-### ⭐ Omettre interventionId DÉFAIT la confirmation — prévoyez ce geste.
+### ⭐ Omettre interventionId DÉFAIT la confirmation, prévoyez ce geste.
 POST {{api}}/crops/{{cropId}}/itinerary/{{operationId}}/match?interventionId={{interventionId}}
 Authorization: Bearer {{token}}
 
@@ -691,10 +691,10 @@ Authorization: Bearer {{token}}
 ### 10. RÉCOLTE, ÉCONOMIE, CLÔTURE
 ### ============================================================
 
-### 10.1 — Saisir une récolte
+### 10.1, Saisir une récolte
 ### ATTENDU : 201, grossRevenue et yieldPerHectare calculés.
 ### ⭐ On saisit un PRIX UNITAIRE, jamais un montant total : le total se
-###    recalcule, un prix unitaire perdu ne se retrouve pas — et c'est lui qui
+###    recalcule, un prix unitaire perdu ne se retrouve pas, et c'est lui qui
 ###    permet de comparer deux campagnes de volumes différents.
 POST {{api}}/harvests
 Authorization: Bearer {{token}}
@@ -711,16 +711,16 @@ Content-Type: application/json
   "currency": "XAF"
 }
 
-### 10.2 — Le bilan économique
+### 10.2, Le bilan économique
 ### ATTENDU : 200. margin, marginPerHectare, yieldPerHectare, uptakeRate.
 ### ⭐ limitation ET missingData sont TOUJOURS renseignés et doivent être
 ###    affichés À CÔTÉ des chiffres. « Conseils suivis / rendement » est un
-###    constat, pas une démonstration — le sol, la variété, la météo et
+###    constat, pas une démonstration, le sol, la variété, la météo et
 ###    l'attention portée à la parcelle varient ensemble.
 GET {{api}}/plots/{{plotId}}/economics
 Authorization: Bearer {{token}}
 
-### 10.3 — Clôturer la campagne
+### 10.3, Clôturer la campagne
 ### ATTENDU : 200, un bilan FIGÉ à cet instant.
 ### ⭐ Le motif est OBLIGATOIRE : c'est lui qui rend l'historique interprétable.
 ###    Un rendement nul après RECOLTE_NORMALE signale un problème agronomique ;
@@ -735,7 +735,7 @@ Content-Type: application/json
   "note": "Rendement conforme."
 }
 
-### 10.4 — Rejouer la clôture
+### 10.4, Rejouer la clôture
 ### ATTENDU : 400, « une clôture ne se rejoue pas ». Test de règle métier.
 POST {{api}}/crops/{{cropId}}/close
 Authorization: Bearer {{token}}
@@ -743,20 +743,20 @@ Content-Type: application/json
 
 { "reason": "ABANDON" }
 
-### 10.5 — Le bilan arrêté ET le bilan vivant, côte à côte
+### 10.5, Le bilan arrêté ET le bilan vivant, côte à côte
 ### ATTENDU : 200, frozenEconomics + currentEconomics + divergenceStatement.
 ### ⭐ divergenceStatement n'est JAMAIS nul, y compris quand rien n'a bougé :
 ###    « identique à celui arrêté à la clôture » est une information rassurante,
 ###    et un blanc obligerait l'utilisateur à l'interpréter.
 ### ⭐ Pour voir la divergence apparaître : saisissez une seconde récolte (10.1)
 ###    puis rappelez ce bloc. La suppression d'une récolte est RÉELLE dans ce
-###    projet — c'est exactement ce que cette ligne rend visible.
+###    projet, c'est exactement ce que cette ligne rend visible.
 GET {{api}}/crops/{{cropId}}/closure
 Authorization: Bearer {{token}}
 
-### 10.6 — Le journal des révisions
+### 10.6, Le journal des révisions
 ### ATTENDU : 200. CREATION, MODIFICATION, STADE_RECALCULE, CLOTURE.
-### ⭐ humanAction:false distingue les STADE_RECALCULE — c'est le temps qui
+### ⭐ humanAction:false distingue les STADE_RECALCULE, c'est le temps qui
 ###    passe, pas une décision. Repliez-les par défaut : les afficher au même
 ###    rang ferait porter à un utilisateur des changements qui ne sont pas les
 ###    siens.
@@ -765,12 +765,12 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 11. RELANCER — succession, comparaison, clonage
+### 11. RELANCER, succession, comparaison, clonage
 ### ============================================================
 
-### 11.1 — Cloner la campagne pour l'an prochain
+### 11.1, Cloner la campagne pour l'an prochain
 ### ATTENDU : 201, une nouvelle campagne.
-### ⭐ seedLot n'est JAMAIS repris — un lot est consommé, et le reporter serait
+### ⭐ seedLot n'est JAMAIS repris, un lot est consommé, et le reporter serait
 ###    un mensonge de traçabilité sur le champ dont on a précisément besoin le
 ###    jour où l'on cherche l'origine d'un problème de levée.
 ### ⭐ L'itinéraire est décalé : les opérations en J+n telles quelles, les dates
@@ -785,7 +785,7 @@ Content-Type: application/json
   "copyItinerary": true
 }
 
-### 11.2 — L'histoire de la parcelle
+### 11.2, L'histoire de la parcelle
 ### ATTENDU : 200.
 ###   · campaigns             de la plus récente à la plus ancienne
 ###   · endDateIsEstimated    à marquer visuellement quand true
@@ -796,9 +796,9 @@ Content-Type: application/json
 GET {{api}}/plots/{{plotId}}/succession
 Authorization: Bearer {{token}}
 
-### 11.3 — Cette campagne contre la précédente
+### 11.3, Cette campagne contre la précédente
 ### ATTENDU : 200. Sur la campagne clonée : comparable:true.
-### ⭐ better est un TRI-ÉTAT. Les charges portent TOUJOURS better:null — des
+### ⭐ better est un TRI-ÉTAT. Les charges portent TOUJOURS better:null, des
 ###    charges qui montent peuvent monter pour de bonnes raisons, un traitement
 ###    de plus qui sauve la récolte. Ne repliez pas null sur false.
 ### ⭐ metrics vide avec comparable:true ⇒ un côté n'a pas de bilan figé ;
@@ -808,22 +808,22 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 12. LES VUES COMPOSÉES — ce que voit l'exploitant
+### 12. LES VUES COMPOSÉES, ce que voit l'exploitant
 ### ============================================================
 
-### 12.1 — Le tableau de bord
+### 12.1, Le tableau de bord
 ### ATTENDU : 200, une seule requête pour tout l'écran d'accueil.
 ### ⭐ Ne bouclez JAMAIS sur /plots puis /alerts par parcelle.
 GET {{api}}/overview/farm?userId={{adminUserId}}
 Authorization: Bearer {{token}}
 
-### 12.2 — L'état détaillé d'une parcelle
+### 12.2, L'état détaillé d'une parcelle
 ### ATTENDU : 200. overallStatus, indicateurs, risques, alertes ouvertes,
 ### dernier diagnostic, résumé en français. Suffit à l'écran complet.
 GET {{api}}/overview/plots/{{plotId}}
 Authorization: Bearer {{token}}
 
-### 12.3 — La chronologie unifiée
+### 12.3, La chronologie unifiée
 ### ATTENDU : 200, sept sources fusionnées et triées.
 ### ⭐ truncated:true ⇒ la chronologie est INCOMPLÈTE et totalEntries n'est pas
 ###    le total réel. Une chronologie plafonnée se lisait auparavant exactement
@@ -831,7 +831,7 @@ Authorization: Bearer {{token}}
 GET {{api}}/plots/{{plotId}}/timeline?size=30
 Authorization: Bearer {{token}}
 
-### 12.4 — La série agrégée
+### 12.4, La série agrégée
 ### ATTENDU : 200, min/moy/max par intervalle.
 ### ⭐ Une mesure jamais relevée est ABSENTE de `measures`, pas à zéro :
 ###    « pas de donnée » et « zéro » ne se confondent pas.
@@ -840,13 +840,13 @@ Authorization: Bearer {{token}}
 
 
 ### ============================================================
-### 13. LE CLOISONNEMENT — la vérification la plus importante
+### 13. LE CLOISONNEMENT, la vérification la plus importante
 ###
 ### ownership.enabled=true en production. Ce bloc vérifie qu'il PROTÈGE sans
-### ENFERMER — et c'est le point qu'on ne peut pas vérifier en lisant le code.
+### ENFERMER, et c'est le point qu'on ne peut pas vérifier en lisant le code.
 ### ============================================================
 
-### 13.1 — Créer un exploitant ordinaire
+### 13.1, Créer un exploitant ordinaire
 ### ATTENDU : 201, rôle EXPLOITANT par défaut (moindre privilège).
 ### ⭐ Notez userCode et le mot de passe généré : il n'est plus jamais rendu.
 POST {{api}}/admin/users
@@ -861,7 +861,7 @@ Content-Type: application/json
   "generatePassword": true
 }
 
-### 13.2 — Se connecter en tant qu'exploitant
+### 13.2, Se connecter en tant qu'exploitant
 ### ⭐ Recopiez son accessToken dans une variable @tokenExploitant que vous
 ###    ajouterez en tête de fichier.
 POST {{api}}/auth/login
@@ -872,7 +872,7 @@ Content-Type: application/json
   "password": "REMPLACEZ-PAR-LE-MOT-DE-PASSE-GENERE"
 }
 
-### 13.3 — L'exploitant demande LA PARCELLE DE L'ADMIN
+### 13.3, L'exploitant demande LA PARCELLE DE L'ADMIN
 ### ATTENDU : 403, ou une liste VIDE selon la route.
 ### ⭐⭐ C'EST LA VÉRIFICATION QUI COMPTE LE PLUS DE TOUT CE FICHIER. Si cet
 ###     appel renvoie la parcelle, le cloisonnement ne fonctionne pas et
@@ -881,7 +881,7 @@ Content-Type: application/json
 GET {{api}}/plots/{{plotId}}
 Authorization: Bearer {{token}}
 
-### 13.4 — L'exploitant crée SA parcelle
+### 13.4, L'exploitant crée SA parcelle
 ### ATTENDU : 201. Il doit pouvoir travailler chez lui.
 ### ⭐ Le cloisonnement doit PROTÉGER sans ENFERMER. Un exploitant qui ne peut
 ###    rien faire est un cloisonnement raté, pas un cloisonnement réussi.

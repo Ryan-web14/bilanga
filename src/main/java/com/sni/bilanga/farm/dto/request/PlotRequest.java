@@ -28,7 +28,7 @@ public class PlotRequest {
     /**
      * Coordonnées décimales de la parcelle.
      *
-     * Facultatives — une parcelle non géolocalisée reste parfaitement
+     * Facultatives, une parcelle non géolocalisée reste parfaitement
      * exploitable. Elles conditionnent seulement la météo et le risque de
      * voisinage, qui se taisent proprement en leur absence.
      */
@@ -60,7 +60,7 @@ public class PlotRequest {
     /**
      * Propriétaire. <strong>Omis à la création, la parcelle revient à l'appelant.</strong>
      *
-     * <p>Attend la clé technique — le champ {@code id} de {@code GET /auth/me}, et non le
+     * <p>Attend la clé technique, le champ {@code id} de {@code GET /auth/me}, et non le
      * code lisible {@code userId} de la même réponse. Les deux sortent en chaînes, ce qui
      * ne permet pas de les distinguer à l'œil ; le repli sur l'appelant supprime la
      * question dans le cas courant.
@@ -71,7 +71,7 @@ public class PlotRequest {
      * Champs à <strong>vider</strong> explicitement.
      *
      * <p>La mise à jour est partielle : un champ absent n'est plus écrasé. Sans ce
-     * mécanisme, certains champs deviendraient indélébiles — on aurait troqué une perte
+     * mécanisme, certains champs deviendraient indélébiles, on aurait troqué une perte
      * silencieuse contre une donnée qu'on ne peut plus retirer.
      *
      * <p>Accepte : {@code location}, {@code latitude}, {@code longitude}, {@code altitude},
@@ -81,7 +81,7 @@ public class PlotRequest {
     private java.util.List<String> clearFields;
 
     /**
-     * Exploitation de rattachement — <strong>facultative</strong>.
+     * Exploitation de rattachement, <strong>facultative</strong>.
      *
      * Absente, la parcelle appartient à son seul utilisateur et se comporte
      * comme avant l'introduction de ce niveau. Renseignée, elle devient visible

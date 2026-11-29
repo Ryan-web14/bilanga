@@ -37,25 +37,25 @@ public class OpenApiConfig {
                                 ingestion des relevés, diagnostic (modèles + moteur agronomique), \
                                 recommandations et alertes.
 
-                                **Enveloppe** — toutes les réponses sont encadrées par `ApiResponse` :
+                                **Enveloppe** : toutes les réponses sont encadrées par `ApiResponse` :
                                 `{ success, message, errorCode, timestamp, data }`. Les erreurs \
                                 partagent les mêmes champs de tête et ajoutent `status`, `traceId` \
                                 et, en cas de validation, `errors`. Le client n'a donc qu'à tester \
                                 `success`.
 
-                                **Identifiants** — tous les entiers longs, identifiants Snowflake \
+                                **Identifiants** : tous les entiers longs, identifiants Snowflake \
                                 compris, sont sérialisés **en chaînes**. Un identifiant à 19 \
                                 chiffres dépasse l'entier sûr de JavaScript et serait arrondi \
                                 silencieusement. Cela vaut aussi pour les compteurs, dont \
                                 `pageInfo.totalElements`.
 
-                                **Exception** — `POST /ingest/readings` renvoie son résultat \
+                                **Exception** : `POST /ingest/readings` renvoie son résultat \
                                 sans enveloppe : le firmware du boîtier analyse ce corps tel \
                                 quel, et un niveau d'imbrication de plus coûte cher sur un \
                                 microcontrôleur. Ses **erreurs** suivent en revanche le format \
                                 commun.
 
-                                **Pagination** — `page`, `size`, `sort` en paramètres ; le \
+                                **Pagination** : `page`, `size`, `sort` en paramètres ; le \
                                 résultat porte `data` et `pageInfo`.
                                 """))
                 .servers(List.of(new Server().url("/").description("Instance courante")))

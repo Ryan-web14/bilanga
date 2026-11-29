@@ -20,7 +20,7 @@ import java.time.LocalDate;
  * ne disait pas si cela avait rapporté. Avec les charges portées par les
  * interventions et la surface plantée portée par la culture, la récolte complète
  * le triangle : produit brut, charges, marge. C'est ce qui transforme un
- * assistant technique en outil de gestion — et, pour le mémoire, ce qui permet
+ * assistant technique en outil de gestion, et, pour le mémoire, ce qui permet
  * de <em>quantifier</em> l'apport de la plateforme au lieu de le postuler.
  */
 @AllArgsConstructor

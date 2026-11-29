@@ -1,5 +1,5 @@
 -- ============================================================
--- V31 — journal de remise des courriels
+-- V31, journal de remise des courriels
 --
 -- LE MANQUE COMBLÉ. Le module d'envoi de courrier a été repris du projet
 -- fintech et adapté à Microsoft Graph. Il porte une entité, EmailDeliveryLog,
@@ -15,14 +15,14 @@
 --
 -- Sans cette table, un code de connexion non reçu ne laisse aucune trace : on
 -- ne peut ni dire s'il est parti, ni le renvoyer, ni distinguer « refusé par
--- Microsoft » de « jamais tenté ». Le journal ne prouve pas la remise — il
+-- Microsoft » de « jamais tenté ». Le journal ne prouve pas la remise, il
 -- rend l'incident VISIBLE et REJOUABLE, ce qui est tout ce qu'on peut offrir.
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS email_delivery_log (
     id              BIGINT       PRIMARY KEY,
 
     -- Référence lisible : MAIL-20260731-3F9A2C71. C'est elle qu'on dicte au
-    -- téléphone quand on cherche pourquoi un message n'est pas arrivé — un
+    -- téléphone quand on cherche pourquoi un message n'est pas arrivé, un
     -- Snowflake à dix-neuf chiffres ne se dicte pas.
     email_number    VARCHAR(100) NOT NULL UNIQUE,
 
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS email_delivery_log (
 
     -- À quoi se rattache l'envoi : OTT, réinitialisation, notification. Sans
     -- ces deux colonnes, un journal de courriels ne répond pas à la seule
-    -- question qu'on lui pose vraiment — « le code que j'ai demandé est-il
+    -- question qu'on lui pose vraiment, « le code que j'ai demandé est-il
     -- parti ? ».
     related_type    VARCHAR(80),
     related_code    VARCHAR(120),
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS email_delivery_log (
     CONSTRAINT chk_email_delivery_status CHECK (status IN
         ('QUEUED',    -- écrit avant l'appel : un échec laisse une trace
          'SENDING',
-         'SENT',      -- accepté par Graph — NON « reçu par le destinataire »
+         'SENT',      -- accepté par Graph, NON « reçu par le destinataire »
          'FAILED'))
 );
 
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS email_delivery_log (
 CREATE INDEX IF NOT EXISTS idx_email_delivery_number
     ON email_delivery_log (email_number);
 
--- « Qu'est-ce qui a échoué aujourd'hui ? » — l'écran d'exploitation.
+-- « Qu'est-ce qui a échoué aujourd'hui ? », l'écran d'exploitation.
 CREATE INDEX IF NOT EXISTS idx_email_delivery_status
     ON email_delivery_log (status, created_at);
 

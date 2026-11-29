@@ -1,14 +1,14 @@
 -- ============================================================
--- V20 — Cache des prévisions météo
+-- V20, Cache des prévisions météo
 --
 -- Le moteur raisonne exclusivement sur le PASSÉ MESURÉ. Il ignore ce qui
 -- arrive. C'est la limite qui produit ses conseils les plus absurdes :
 --
---   « Humidité du sol à 24 %, irriguez sans délai » — alors que 18 mm de pluie
+--   « Humidité du sol à 24 %, irriguez sans délai », alors que 18 mm de pluie
 --   tombent dans six heures. L'exploitant se déplace, arrose, et la parcelle
 --   est saturée le soir même.
 --
---   « Traitez contre le mildiou » — deux heures avant une averse qui lessivera
+--   « Traitez contre le mildiou », deux heures avant une averse qui lessivera
 --   le produit. Le traitement est perdu, et son inefficacité sera mise au
 --   compte du produit ou du système.
 --
@@ -68,7 +68,7 @@ CREATE INDEX IF NOT EXISTS idx_forecast_fetched
 --
 -- La contrainte de la V11 énumérait les cinq moteurs d'alors plus l'arbitrage.
 -- Sans cette reprise, la première recommandation météo ferait échouer son
--- insertion — et, comme elle survient au cœur du diagnostic, ferait perdre
+-- insertion, et, comme elle survient au cœur du diagnostic, ferait perdre
 -- le diagnostic entier.
 -- ------------------------------------------------------------
 ALTER TABLE recommendations DROP CONSTRAINT IF EXISTS chk_recommendations_type;

@@ -1,15 +1,15 @@
 -- ============================================================
--- V15 — Acheminement des notifications
+-- V15, Acheminement des notifications
 --
 -- Une alerte n'existait qu'en base. Pour la découvrir, l'exploitant devait
--- ouvrir le tableau de bord — ce qui vide de sa substance la notion même
+-- ouvrir le tableau de bord, ce qui vide de sa substance la notion même
 -- d'alerte : le système savait qu'il fallait intervenir sans jamais le dire.
 --
 -- Le projet n'a ni ordonnanceur, ni file de messages, ni exécution asynchrone
 -- (aucun @EnableAsync, aucun @Scheduled). Cette table les remplace par le
 -- minimum qui garantisse qu'un envoi ne se perde pas : l'intention d'envoi est
 -- écrite dans la même transaction que l'alerte, puis tentée dans la foulée.
--- Si la tentative échoue, la ligne reste EN_ATTENTE et sera reprise — au
+-- Si la tentative échoue, la ligne reste EN_ATTENTE et sera reprise, au
 -- démarrage, ou par la route d'administration prévue à cet effet.
 --
 -- C'est le principe de l'outbox, réduit à ce que l'infrastructure permet.

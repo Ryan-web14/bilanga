@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * le conseil est <em>complété</em> et non supprimé, la traçabilité survit à la
  * réécriture, et {@code null} n'est pas traité comme {@code PLUVIAL}.
  */
-@DisplayName("IrrigationAdapter — rendre le conseil applicable, pas le faire disparaître")
+@DisplayName("IrrigationAdapter, rendre le conseil applicable, pas le faire disparaître")
 class IrrigationAdapterTest {
 
     private final IrrigationAdapter adapter = new IrrigationAdapter();
@@ -29,7 +29,7 @@ class IrrigationAdapterTest {
             "Irriguez la parcelle : l'humidité du sol est descendue sous le seuil de la culture.";
 
     // ============================================================
-    // Parcelle pluviale — le cas à reformuler
+    // Parcelle pluviale, le cas à reformuler
     // ============================================================
 
     @Nested
@@ -125,7 +125,7 @@ class IrrigationAdapterTest {
         /**
          * Le rattachement se fait sur la catégorie <em>et</em> sur le libellé. La
          * même catégorie porte aussi des conseils déjà compatibles avec le
-         * pluvial : les réécrire produirait un doublon absurde — « paillez le sol
+         * pluvial : les réécrire produirait un doublon absurde, « paillez le sol
          * […] paillez le sol ».
          */
         @ParameterizedTest
@@ -179,7 +179,7 @@ class IrrigationAdapterTest {
          * <strong>Le cas le plus important de cette classe.</strong> Ne rien
          * savoir du moyen d'irrigation n'autorise pas à supposer qu'il n'y en a
          * pas. Réécrire sur une hypothèse dirait à un exploitant équipé d'un
-         * goutte-à-goutte que « l'irrigation n'est pas une option » — une
+         * goutte-à-goutte que « l'irrigation n'est pas une option », une
          * affirmation fausse, sur la foi d'une fiche incomplète.
          */
         @ParameterizedTest
@@ -227,7 +227,7 @@ class IrrigationAdapterTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Entrées dégénérées — jamais d'exception dans le pipeline de diagnostic")
+    @DisplayName("Entrées dégénérées, jamais d'exception dans le pipeline de diagnostic")
     class Degenerate {
 
         @Test
@@ -256,7 +256,7 @@ class IrrigationAdapterTest {
 
         /**
          * Catégorie absente : le rattachement se fait alors sur le seul libellé.
-         * C'est volontaire — un moteur qui omettrait la catégorie ne doit pas
+         * C'est volontaire, un moteur qui omettrait la catégorie ne doit pas
          * échapper à l'adaptation.
          */
         @Test

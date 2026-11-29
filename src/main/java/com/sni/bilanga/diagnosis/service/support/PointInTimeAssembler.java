@@ -24,7 +24,7 @@ import java.util.function.Function;
  *
  * <p>Séparé de {@link PointInTimeResolver} : celui-ci décide <em>quoi</em> montrer,
  * celui-ci décide <em>comment le dire</em>. La frontière tient parce que la rédaction
- * des réserves est ici la partie la plus délicate — cette vue superpose trois choses
+ * des réserves est ici la partie la plus délicate, cette vue superpose trois choses
  * d'inégale solidité, et les présenter au même rang serait malhonnête.
  *
  * <p>Sans état ni transaction. Réutilise {@link DiagnosisReplayer} pour le recalcul
@@ -82,7 +82,7 @@ public class PointInTimeAssembler {
                         replayer.linesOfPersisted(persisted));
 
         // Comparer n'a de sens que si les DEUX côtés existent. Sans conclusion
-        // d'époque, une liste vide se lirait « rien n'a changé » — c'est faux, il n'y
+        // d'époque, une liste vide se lirait « rien n'a changé », c'est faux, il n'y
         // avait rien à changer.
         List<DiagnosisReplay.Difference> differences =
                 thenSnapshot == null || nowWould == null
@@ -116,7 +116,7 @@ public class PointInTimeAssembler {
      * Ce que la connaissance actuelle conclurait sur ces mesures.
      *
      * <p>{@code result} et {@code source} viennent de la conclusion d'époque quand
-     * elle existe — sans quoi l'étape de classification est sautée, et seuls les
+     * elle existe, sans quoi l'étape de classification est sautée, et seuls les
      * moteurs agronomiques déterministes tournent. On ne rappelle jamais le
      * microservice d'inférence : voir la javadoc de
      * {@link DiagnosisReplayer#recomputeItems(Plot, String, SensorReading, String, String)}.

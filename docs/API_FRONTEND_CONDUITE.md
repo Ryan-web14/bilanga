@@ -1,4 +1,4 @@
-# API Bilanga — Conduite de campagne
+# API Bilanga, Conduite de campagne
 
 > **Public** : Rolle (React) et toute personne qui consomme l'API.
 > **Établi le 2026-07-30**, après la migration **V29**.
@@ -7,7 +7,7 @@
 >
 > | Document | Ce qu'il couvre |
 > |---|---|
-> | `API_FRONTEND.md` | le contrat général — enveloppe, pagination, erreurs, tout le socle |
+> | `API_FRONTEND.md` | le contrat général, enveloppe, pagination, erreurs, tout le socle |
 > | `API_FRONTEND_CYCLES.md` | **clore** une campagne, la **relire** : `/close`, `/closure`, `/journal`, `/calendar`, `/diagnosis/at` |
 > | **`API_FRONTEND_CONDUITE.md`** *(ce document)* | **conduire** une campagne : la suite des campagnes, l'itinéraire technique, le clonage, les seuils |
 >
@@ -48,7 +48,7 @@ Cinq routes, cinq questions que le système ne savait pas traiter.
 | `/crops/{id}/clone` | « refaire comme l'an dernier » | dix champs et autant de lignes à recopier à la main |
 | `/crops/{id}/thresholds` | « **sur quoi** le système me juge ? » | l'exploitant voyait le conseil, jamais le seuil |
 
-> **Aucune de ces routes ne demande une saisie supplémentaire**, sauf l'itinéraire — qui
+> **Aucune de ces routes ne demande une saisie supplémentaire**, sauf l'itinéraire, qui
 > est précisément le terme manquant. Tout le reste se dérive de données déjà présentes.
 
 ---
@@ -92,7 +92,7 @@ Aucun paramètre. Non paginé : une parcelle compte quelques dizaines de campagn
   ],
 
   "monocultureWarnings": [
-    "TOMATE a été cultivé 2 campagnes de suite sur cette parcelle. La monoculture épuise les mêmes réserves du sol et concentre les ravageurs propres à l'espèce — envisagez une rotation."
+    "TOMATE a été cultivé 2 campagnes de suite sur cette parcelle. La monoculture épuise les mêmes réserves du sol et concentre les ravageurs propres à l'espèce, envisagez une rotation."
   ],
 
   "limitation": "Cet historique décrit ce qui a été SAISI, non ce qui a poussé…",
@@ -103,31 +103,31 @@ Aucun paramètre. Non paginé : une parcelle compte quelques dizaines de campagn
 
 ### Les quatre champs à ne pas ignorer
 
-**`endDateIsEstimated: true`** — la campagne n'a pas de date de fin **réelle** ; la date de
+**`endDateIsEstimated: true`** : la campagne n'a pas de date de fin **réelle** ; la date de
 récolte *prévue* est utilisée à sa place.
 
 > Un intervalle calculé sur une date prévue n'a pas la même valeur qu'un intervalle
-> calculé sur un constat. Marquez-le visuellement — un astérisque, une date en italique —
+> calculé sur un constat. Marquez-le visuellement, un astérisque, une date en italique -
 > et renvoyez vers `POST /crops/{id}/close` (`API_FRONTEND_CYCLES.md` §2), qui est ce qui
 > comble ce manque.
 
-**`monocultureWarnings`** — même espèce deux campagnes de suite ou plus. C'est un signal
+**`monocultureWarnings`** : même espèce deux campagnes de suite ou plus. C'est un signal
 agronomique réel, pas une coquetterie : la monoculture épuise les mêmes réserves du sol et
 concentre les ravageurs propres à l'espèce. **Le système disposait de l'information depuis
 toujours et ne la disait à personne.** À afficher en tête, pas en pied de page.
 
-**`fallowPeriods`** — les périodes de sol nu. Seuls les intervalles de **21 jours ou plus**
+**`fallowPeriods`** : les périodes de sol nu. Seuls les intervalles de **21 jours ou plus**
 y figurent : en deçà, ce n'est pas une jachère, c'est le temps de préparer le sol, et le
 signaler noierait les vrais repos sous du bruit.
 
-**`daysSincePrevious` négatif** — les deux campagnes se **chevauchent**. C'est une
+**`daysSincePrevious` négatif** : les deux campagnes se **chevauchent**. C'est une
 incohérence de saisie sur des données héritées. Elle est **signalée, pas écrasée** : la
 masquer à zéro ferait disparaître le seul indice qu'on en a. Affichez-la comme une alerte
 de saisie, avec un lien vers l'édition des dates.
 
 ### Ce qui est exclu, et pourquoi
 
-Les campagnes closes pour **`ERREUR_DE_SAISIE`** n'apparaissent **pas** — ni dans
+Les campagnes closes pour **`ERREUR_DE_SAISIE`** n'apparaissent **pas** : ni dans
 `campaigns`, ni dans le calcul des jachères, ni dans la détection de monoculture.
 
 > Une erreur de saisie n'a jamais occupé le sol. La compter fausserait le précédent
@@ -192,13 +192,13 @@ Indicateurs comparés : `yieldPerHectare`, `marginPerHectare`, `grossRevenue`,
 | **`null`** | **la direction n'a pas de sens pour cet indicateur**, ou l'écart est nul |
 
 > **`totalCost` porte toujours `better: null`, et c'est délibéré.** Des charges qui montent
-> peuvent monter pour de bonnes raisons — un traitement de plus qui sauve la récolte. Les
+> peuvent monter pour de bonnes raisons, un traitement de plus qui sauve la récolte. Les
 > marquer « moins bien » serait un jugement que la donnée ne soutient pas.
 >
 > **Ne repliez pas `null` sur `false`** dans votre code d'affichage : ce sont trois états
 > distincts, et le neutre est une information.
 
-### `comparable: false` — première campagne
+### `comparable: false` : première campagne
 
 `previous` vaut `null`, `metrics` est vide, et **`summary` l'énonce** :
 
@@ -210,7 +210,7 @@ blanc n'en est pas une.
 
 ### `metrics` vide alors que `comparable: true`
 
-Au moins une des deux campagnes n'a **pas de bilan arrêté** — elle a été close par
+Au moins une des deux campagnes n'a **pas de bilan arrêté** : elle a été close par
 `DELETE /crops/{id}` avant l'existence de `POST /crops/{id}/close`, ou n'est pas encore
 close. La ligne correspondante figure dans `missingData`.
 
@@ -221,7 +221,7 @@ close. La ligne correspondante figure dans `missingData`.
 ### `changePercent: null`
 
 La valeur antérieure était nulle. Diviser par zéro afficherait « +∞ », ce qui ne se lit
-pas — et un pourcentage inventé serait pire que son absence. **`change` reste renseigné** :
+pas, et un pourcentage inventé serait pire que son absence. **`change` reste renseigné** :
 affichez l'écart absolu seul.
 
 ---
@@ -236,7 +236,7 @@ Le système enregistrait ce qui a été **fait** (`/interventions`) et ce qu'il 
 C'est pourtant ce troisième terme qui rend les deux autres lisibles :
 
 - une opération **oubliée** est indiscernable d'une opération **jamais planifiée** ;
-- le **coût prévisionnel** d'une campagne ne se calculait qu'après la récolte — trop tard
+- le **coût prévisionnel** d'une campagne ne se calculait qu'après la récolte, trop tard
   pour arbitrer ;
 - « il fallait traiter à l'entrée en floraison » restait dans la tête de l'exploitant.
 
@@ -245,7 +245,7 @@ C'est pourtant ce troisième terme qui rend les deux autres lisibles :
 | Méthode | Route | Notes |
 |---|---|---|
 | GET | `/crops/{id}/itinerary` | l'itinéraire complet, rapprochements compris |
-| POST | `/crops/{id}/itinerary` | ajoute une opération — **201** |
+| POST | `/crops/{id}/itinerary` | ajoute une opération, **201** |
 | PUT | `/crops/{id}/itinerary/{operationId}` | **remplacement complet** |
 | DELETE | `/crops/{id}/itinerary/{operationId}` | suppression **réelle** |
 | POST | `/crops/{id}/itinerary/{operationId}/match?interventionId=` | §4 |
@@ -254,7 +254,7 @@ C'est pourtant ce troisième terme qui rend les deux autres lisibles :
 
 ```jsonc
 {
-  "type": "FERTILISATION",          // OBLIGATOIRE — vocabulaire d'InterventionType
+  "type": "FERTILISATION",          // OBLIGATOIRE, vocabulaire d'InterventionType
   "label": "Deuxième apport d'azote",
 
   "daysAfterPlanting": 45,          // ← PRÉFÉREZ CETTE FORME
@@ -349,11 +349,11 @@ ligne. Une bascule « J+n / date fixe » avec **J+n par défaut** est le bon com
 
 | Champ | Pourquoi il n'est pas stocké |
 |---|---|
-| `resolvedDate` | persistée, elle serait fausse dès qu'on corrige la date de plantation — la correction la plus fréquente |
+| `resolvedDate` | persistée, elle serait fausse dès qu'on corrige la date de plantation, la correction la plus fréquente |
 | `late` / `lateByDays` | le backend n'a **ni ordonnanceur ni tâche de fond** : un statut « en retard » écrit en base serait faux dès le lendemain |
 | le rapprochement inféré | voir §4 |
 
-**Ne les mettez pas en cache côté client au-delà de la session** — ils sont vrais à
+**Ne les mettez pas en cache côté client au-delà de la session** : ils sont vrais à
 l'instant de l'appel.
 
 ### `resolvedDate: null`
@@ -368,7 +368,7 @@ L'opération **figure quand même** dans la liste, en fin, et `missingData` dit 
 
 | Valeur | Sens |
 |---|---|
-| `true` | date dépassée, rien de rapproché — **soit l'opération n'a pas été faite, soit elle n'a pas été saisie** |
+| `true` | date dépassée, rien de rapproché, **soit l'opération n'a pas été faite, soit elle n'a pas été saisie** |
 | `false` | date à venir |
 | **`null`** | **la question ne se pose pas** : opération déjà rapprochée, abandonnée, ou non datable |
 
@@ -377,7 +377,7 @@ L'opération **figure quand même** dans la liste, en fin, et `missingData` dit 
 ### `completionRate: null`
 
 L'itinéraire est **vide**. `0 %` laisserait croire que rien n'a été fait, alors que rien
-n'a été planifié — ce sont deux situations opposées.
+n'a été planifié, ce sont deux situations opposées.
 
 ### `costVariance: null`
 
@@ -394,22 +394,22 @@ C'est le point le plus important de ce document.
 
 | `matchConfirmed` | Ce que c'est | Durée de vie |
 |:---:|---|---|
-| **`true`** | un **fait** — quelqu'un l'a validé | écrit en base, permanent |
+| **`true`** | un **fait** : quelqu'un l'a validé | écrit en base, permanent |
 | **`false`** | une **hypothèse du système** | recalculée à **chaque** appel |
-| `null` | aucun rapprochement | — |
+| `null` | aucun rapprochement | |
 
 > **Pourquoi c'est une inférence.** Rien, dans les données, n'établit qu'une fertilisation
 > du 14 mai est celle qui était prévue le 12. On le suppose parce que c'est la lecture la
 > plus économique.
 >
-> **Pourquoi elle n'est pas persistée.** Un mauvais appariement écrit en base se propage —
-> au coût constaté, au taux de réalisation, au clonage — et devra être défait à la main. Un
+> **Pourquoi elle n'est pas persistée.** Un mauvais appariement écrit en base se propage -
+> au coût constaté, au taux de réalisation, au clonage, et devra être défait à la main. Un
 > mauvais appariement recalculé disparaît de lui-même dès que la donnée s'améliore : une
 > date corrigée, une intervention saisie après coup.
 
 **Conséquence pour votre écran** : un rapprochement inféré **peut changer d'un appel à
 l'autre**. Ne le présentez pas comme acquis. Un liseré, une icône « ~ », ou le mot
-« probable » suffisent — mais quelque chose doit distinguer les deux.
+« probable » suffisent, mais quelque chose doit distinguer les deux.
 
 ### Les fenêtres
 
@@ -417,9 +417,9 @@ l'autre**. Ne le présentez pas comme acquis. Un liseré, une icône « ~ », ou
 |---|---|---|
 | `EXACTE` | ≤ 2 jours | une opération se décale d'un jour pour une pluie, sans cesser d'être celle qui était prévue |
 | `PROBABLE` | ≤ 10 jours | un report ordinaire |
-| `MANUELLE` | — | confirmé par un humain, quel que soit l'écart |
+| `MANUELLE` | | confirmé par un humain, quel que soit l'écart |
 
-**Au-delà de dix jours, il n'y a pas de rapprochement du tout** — pas un rapprochement
+**Au-delà de dix jours, il n'y a pas de rapprochement du tout** : pas un rapprochement
 faible. Les confondre reviendrait à relier une irrigation de mars à une opération prévue en
 août.
 
@@ -434,8 +434,8 @@ valeur absolue.
 Deux opérations du même type ne peuvent **jamais** se réclamer de la même intervention. Le
 serveur résout l'appariement globalement, la paire la plus serrée d'abord.
 
-> C'est exactement ce qu'un appariement naïf côté client — « pour chaque opération,
-> l'intervention la plus proche » — produirait de faux : la liste paraîtrait complète, une
+> C'est exactement ce qu'un appariement naïf côté client, « pour chaque opération,
+> l'intervention la plus proche », produirait de faux : la liste paraîtrait complète, une
 > intervention serait comptée deux fois, et une opération manquante passerait inaperçue.
 > **Ne refaites pas ce calcul côté client.**
 
@@ -448,7 +448,7 @@ POST /sni/api/v1/crops/{id}/itinerary/{operationId}/match?interventionId=778899
 Bascule aussi le statut en `REALISEE` (sauf s'il valait déjà `PARTIELLE`, qui porte une
 information que la confirmation ne remplace pas).
 
-**Défaire** — `interventionId` omis ou vide :
+**Défaire** : `interventionId` omis ou vide :
 
 ```http
 POST /sni/api/v1/crops/{id}/itinerary/{operationId}/match
@@ -461,7 +461,7 @@ serait définitive.
 
 | Message | Cause |
 |---|---|
-| « Cette intervention n'appartient pas à la campagne… » | l'intervention est rattachée à un autre `cropId` — la rapprocher fausserait le coût constaté des deux |
+| « Cette intervention n'appartient pas à la campagne… » | l'intervention est rattachée à un autre `cropId` : la rapprocher fausserait le coût constaté des deux |
 | « Cette intervention est déjà rapprochée d'une autre opération prévue… » | une intervention ne satisfait qu'une opération. Défaites d'abord l'autre |
 
 ---
@@ -475,7 +475,7 @@ serait définitive.
   "plantingDate": "2027-04-05",   // SEUL CHAMP OBLIGATOIRE
   "plotId": null,                 // omis = même parcelle
   "variety": null,                // omis = repris de la source
-  "seedLot": "LOT-2027-B03",      // ⚠️ JAMAIS repris — voir ci-dessous
+  "seedLot": "LOT-2027-B03",      // ⚠️ JAMAIS repris, voir ci-dessous
   "plantedArea": null,
   "plantDensity": null,
   "cycleDurationDays": null,
@@ -483,16 +483,16 @@ serait définitive.
 }
 ```
 
-Renvoie un `CropResponse` ordinaire — la nouvelle campagne.
+Renvoie un `CropResponse` ordinaire, la nouvelle campagne.
 
 ### Ce qui est repris, ce qui ne l'est pas
 
 | Repris | Non repris, et pourquoi |
 |---|---|
-| `cropName`, `variety` | **`seedLot`** — un lot est **consommé**. Le reporter serait un mensonge de traçabilité, sur le champ précisément dont on a besoin le jour où l'on cherche l'origine d'un problème de levée |
-| `cycleDurationDays` | **`growthStage`** — redérivé de la nouvelle date de plantation. Copié, la campagne démarrerait au stade où finissait l'ancienne |
-| `plantedArea`, `plantDensity` | **les champs de clôture** — la nouvelle campagne n'est pas close. Copier un bilan lui attribuerait celui d'une autre |
-| **l'itinéraire technique**, décalé | **le journal** — il appartient à la campagne d'origine. Une seule entrée `CLONAGE` est écrite, qui nomme la source |
+| `cropName`, `variety` | **`seedLot`** : un lot est **consommé**. Le reporter serait un mensonge de traçabilité, sur le champ précisément dont on a besoin le jour où l'on cherche l'origine d'un problème de levée |
+| `cycleDurationDays` | **`growthStage`** : redérivé de la nouvelle date de plantation. Copié, la campagne démarrerait au stade où finissait l'ancienne |
+| `plantedArea`, `plantDensity` | **les champs de clôture** : la nouvelle campagne n'est pas close. Copier un bilan lui attribuerait celui d'une autre |
+| **l'itinéraire technique**, décalé | **le journal** : il appartient à la campagne d'origine. Une seule entrée `CLONAGE` est écrite, qui nomme la source |
 
 > **Prévoyez le champ `seedLot` dans le formulaire de clonage, vide, avec la mention de son
 > usage.** L'utilisateur qui clone s'attend à tout retrouver ; c'est le seul champ dont
@@ -502,7 +502,7 @@ Renvoie un `CropResponse` ordinaire — la nouvelle campagne.
 
 | Datation de l'opération source | Ce qui arrive |
 |---|---|
-| `daysAfterPlanting` | **reportée telle quelle** — elle décrit une position dans le cycle, pas un jour |
+| `daysAfterPlanting` | **reportée telle quelle** : elle décrit une position dans le cycle, pas un jour |
 | `plannedOn` (date ferme) | **décalée** du même nombre de jours que la plantation |
 
 Les rapprochements, coûts constatés et statuts sont **remis à zéro** : ils décrivaient
@@ -516,7 +516,7 @@ l'autre campagne. Toutes les opérations clonées reviennent à `PREVUE`.
 > « Une culture est déjà en cours sur cette parcelle. Terminez-la avant d'en déclarer une
 > nouvelle. »
 
-La règle « une seule campagne `EN_COURS` par parcelle » vaut aussi pour le clonage — sans
+La règle « une seule campagne `EN_COURS` par parcelle » vaut aussi pour le clonage, sans
 quoi il serait la porte dérobée par laquelle on en déclare deux. **Proposez de clôturer la
 précédente** (`POST /crops/{id}/close`), avec un enchaînement direct.
 
@@ -600,7 +600,7 @@ Mesures possibles : `humidite_sol`, `temperature`, `ph`, `azote`, `phosphore`,
 > déclenche un conseil en fructification et pas en levée. Dire que **le seuil lui-même a
 > changé** transforme une incohérence apparente en information agronomique.
 
-Une surcharge qui reprend la valeur générale reste `GENERALE` — c'est une comparaison de
+Une surcharge qui reprend la valeur générale reste `GENERALE` : c'est une comparaison de
 **valeurs**, pas de présence. Annoncer « propre au stade » sur une valeur identique ferait
 chercher une nuance qui n'existe pas.
 
@@ -621,14 +621,14 @@ maximum donnerait un seuil que le moteur n'applique pas.
 
 ### Une mesure **absente** de `measures`
 
-Elle n'a **aucune borne** — le moteur ne la juge pas. Ne la rendez pas à zéro : un pH
+Elle n'a **aucune borne** : le moteur ne la juge pas. Ne la rendez pas à zéro : un pH
 minimum de 0 déclencherait un conseil sur toute mesure.
 
 ### ⚠️ `limitation` doit être affiché
 
 Les valeurs semées à l'installation (V3, V6, V7, V10) sont **indicatives** et n'ont pas été
 validées par une source agronomique congolaise. Elles se règlent par
-`/knowledge/crop-requirements` — et **une modification peut mettre jusqu'à trente minutes
+`/knowledge/crop-requirements` : et **une modification peut mettre jusqu'à trente minutes
 à se refléter**, les tables de connaissance étant en cache. Les écritures via l'API
 évincent le cache immédiatement ; une modification faite directement en base, non.
 
@@ -641,10 +641,10 @@ validées par une source agronomique congolaise. Elles se règlent par
 | **`plannedOperation.status`** | `PREVUE` `REALISEE` `PARTIELLE` `ABANDONNEE` |
 | **`matchConfidence`** | `EXACTE` `PROBABLE` `MANUELLE` |
 | **`threshold.origin`** | `GENERALE` `STADE` |
-| `plannedOperation.type` | **identique à `intervention.type`** — `IRRIGATION` `FERTILISATION` `TRAITEMENT` `DESHERBAGE` `SEMIS` `RECOLTE` `AUTRE` |
+| `plannedOperation.type` | **identique à `intervention.type`** : `IRRIGATION` `FERTILISATION` `TRAITEMENT` `DESHERBAGE` `SEMIS` `RECOLTE` `AUTRE` |
 
 > **Le vocabulaire de `type` est délibérément celui des interventions.** Le rapprochement
-> se fait sur `(campagne, type)` : deux vocabulaires distincts le rendraient impossible —
+> se fait sur `(campagne, type)` : deux vocabulaires distincts le rendraient impossible -
 > et rien ne permettrait de s'en apercevoir, les listes seraient simplement toujours vides.
 
 **`PARTIELLE` porte une information que `REALISEE` n'a pas** : faite, mais pas comme prévu
@@ -656,8 +656,8 @@ fait, et c'est ce qui expliquera un écart de résultat que rien d'autre n'expli
 
 | Champ | Type JSON |
 |---|---|
-| `id`, `cropId`, `plotId`, `interventionId` | **chaîne** (Snowflake — `API_FRONTEND.md` §1.3) |
-| `estimatedCost`, `interventionCost`, `totalEstimatedCost`, `costVariance` | **nombre** — ce sont des `BigDecimal`, non concernés par la règle des `Long` |
+| `id`, `cropId`, `plotId`, `interventionId` | **chaîne** (Snowflake, `API_FRONTEND.md` §1.3) |
+| `estimatedCost`, `interventionCost`, `totalEstimatedCost`, `costVariance` | **nombre** : ce sont des `BigDecimal`, non concernés par la règle des `Long` |
 | `matchGapDays`, `lateByDays`, `durationDays`, `daysSincePrevious`, `days`, `operationCount`, `matchedCount`, `lateCount` | **nombre** |
 | `completionRate`, `changePercent`, `min`, `max`, `toleranceSecheresse` | **nombre** |
 
@@ -678,8 +678,8 @@ par **`FARM:{action}`** (`RBAC_FRONTEND.md` §4.2) :
 
 ### ⚠️ Un point de conception non tranché, à connaître
 
-Trois de ces réponses exposent des **montants** — `frozenEconomics` et les `metrics` de la
-comparaison, `estimatedCost` et `costVariance` de l'itinéraire — alors que
+Trois de ces réponses exposent des **montants** : `frozenEconomics` et les `metrics` de la
+comparaison, `estimatedCost` et `costVariance` de l'itinéraire, alors que
 `/plots/{id}/economics` et `/overview/economics` relèvent, eux, de **`HARVEST:READ`**
 précisément parce qu'ils exposent des marges.
 
@@ -713,7 +713,7 @@ GET /crops/{cropId}/compare-previous     → « mieux ou moins bien que la préc
 GET /crops/{cropId}/closure              → le bilan arrêté (API_FRONTEND_CYCLES.md §3)
 ```
 
-Marquez les `endDateIsEstimated: true` — et proposez `POST /crops/{id}/close` dessus.
+Marquez les `endDateIsEstimated: true` : et proposez `POST /crops/{id}/close` dessus.
 
 ### 9.2 Planifier une campagne
 
@@ -776,7 +776,7 @@ réglage.
 1. **`matchConfirmed: false` est une hypothèse**, recalculée à chaque appel. Ne la
    présentez pas comme un fait, et ne la mettez pas en cache.
 2. **`better: null` n'est pas `false`.** Trois états ; les charges portent toujours `null`.
-3. **`late: null` n'est pas `false`.** La question ne se pose pas — abandonnée, déjà
+3. **`late: null` n'est pas `false`.** La question ne se pose pas, abandonnée, déjà
    rapprochée, ou non datable.
 4. **`completionRate: null` ≠ `0 %`.** Rien n'a été planifié, non « rien n'a été fait ».
 5. **`costVariance: null` n'est pas une économie.** Un côté manque.
@@ -795,7 +795,7 @@ Pour éviter de le chercher.
 - **Pas de modèle d'itinéraire réutilisable** (« itinéraire type tomate »). Le clonage en
   tient lieu : on repart d'une campagne réelle, ce qui a l'avantage d'être une pratique
   éprouvée plutôt qu'un idéal.
-- **Pas de statut `EN_RETARD` en base.** Il est calculé — le backend n'a ni ordonnanceur ni
+- **Pas de statut `EN_RETARD` en base.** Il est calculé, le backend n'a ni ordonnanceur ni
   tâche de fond, un statut persisté serait faux dès le lendemain.
 - **Pas de rapprochement automatique persisté.** Seules les confirmations humaines
   s'écrivent (§4).

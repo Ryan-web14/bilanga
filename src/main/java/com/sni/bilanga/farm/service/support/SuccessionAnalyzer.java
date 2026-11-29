@@ -27,15 +27,15 @@ import java.util.Map;
  * dérivaient entièrement de données déjà présentes :
  *
  * <ul>
- *   <li>les <strong>intervalles de sol nu</strong> — une jachère de trois semaines et
+ *   <li>les <strong>intervalles de sol nu</strong>, une jachère de trois semaines et
  *       une de trois ans ne se lisent pas pareil ;</li>
- *   <li>la <strong>monoculture</strong> — même espèce deux campagnes de suite, ce qui
+ *   <li>la <strong>monoculture</strong>, même espèce deux campagnes de suite, ce qui
  *       épuise le sol et concentre les ravageurs spécifiques ;</li>
  *   <li>le <strong>précédent cultural</strong>, qui conditionne ce qu'on peut semer.</li>
  * </ul>
  *
  * <p><strong>Aucune donnée nouvelle, aucune migration.</strong> Tout se déduit de
- * l'ordre des dates de plantation — et c'est pourquoi aucune colonne
+ * l'ordre des dates de plantation, et c'est pourquoi aucune colonne
  * {@code previous_crop_id} n'est stockée : un pointeur se périme dès qu'on corrige une
  * date ou qu'on saisit après coup une campagne oubliée. Le tri, lui, reste juste.
  *
@@ -71,7 +71,7 @@ public class SuccessionAnalyzer {
 
     /**
      * @param crops campagnes de la parcelle, <strong>de la plus récente à la plus
-     *              ancienne</strong> — l'ordre du dépôt
+     *              ancienne</strong>, l'ordre du dépôt
      */
     public PlotSuccession analyze(Plot plot, List<Crop> crops) {
         List<String> missing = new ArrayList<>();
@@ -158,7 +158,7 @@ public class SuccessionAnalyzer {
     /**
      * Les périodes de sol nu.
      *
-     * <p>Un chevauchement — fin postérieure à la plantation suivante — donne un
+     * <p>Un chevauchement, fin postérieure à la plantation suivante, donne un
      * intervalle négatif. Il est <strong>signalé, pas écrasé</strong> : c'est une
      * incohérence de saisie qu'il faut voir, et la masquer à zéro ferait disparaître le
      * seul indice qu'on a d'une erreur.
@@ -229,7 +229,7 @@ public class SuccessionAnalyzer {
      *
      * <p>Les bilans figés, et non recalculés : c'est ce qui rend la comparaison stable.
      * Recalculer les deux côtés à chaque appel les ferait bouger sous les pieds de
-     * l'utilisateur dès qu'une récolte est saisie — et deux consultations successives
+     * l'utilisateur dès qu'une récolte est saisie, et deux consultations successives
      * donneraient des écarts différents.
      */
     public CropComparison compare(Plot plot, Crop current, Crop previous) {
@@ -277,7 +277,7 @@ public class SuccessionAnalyzer {
         metrics.add(metric("marginPerHectare", "Marge à l'hectare", null, then, now, true));
         metrics.add(metric("grossRevenue", "Produit brut", null, then, now, true));
         // Les charges ne sont PAS orientées : elles peuvent monter pour de bonnes
-        // raisons — un traitement de plus qui sauve la récolte.
+        // raisons, un traitement de plus qui sauve la récolte.
         metrics.add(metric("totalCost", "Charges", null, then, now, null));
         metrics.add(metric("uptakeRate", "Taux de suivi des conseils", "%", then, now, true));
 

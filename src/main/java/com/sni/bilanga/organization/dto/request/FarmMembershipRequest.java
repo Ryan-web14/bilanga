@@ -9,7 +9,7 @@ import lombok.Data;
  *
  * <p>Le rôle est obligatoire et typé : c'est lui qui décide de ce que la
  * personne verra. Le laisser libre ou facultatif reviendrait à ouvrir l'accès
- * complet par défaut — exactement l'inverse de ce que cette table sert à faire.
+ * complet par défaut, exactement l'inverse de ce que cette table sert à faire.
  */
 @Data
 public class FarmMembershipRequest {

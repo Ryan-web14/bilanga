@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * une comparaison sans campagne antérieure produit une <em>phrase</em> plutôt qu'un
  * tableau vide.
  */
-@DisplayName("SuccessionAnalyzer — l'histoire agronomique d'une parcelle")
+@DisplayName("SuccessionAnalyzer, l'histoire agronomique d'une parcelle")
 class SuccessionAnalyzerTest {
 
     private final SuccessionAnalyzer analyzer = new SuccessionAnalyzer();
@@ -320,7 +320,7 @@ class SuccessionAnalyzerTest {
 
         /**
          * Les charges ne sont pas orientées : elles peuvent monter pour de bonnes
-         * raisons — un traitement de plus qui sauve la récolte. Les marquer « moins
+         * raisons, un traitement de plus qui sauve la récolte. Les marquer « moins
          * bien » serait un jugement que la donnée ne soutient pas.
          */
         @Test

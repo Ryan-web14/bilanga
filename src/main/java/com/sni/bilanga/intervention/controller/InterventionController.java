@@ -75,7 +75,7 @@ public class InterventionController {
      *
      * <p>Compare les mesures des quarante-huit heures qui précèdent à celles des
      * quarante-huit heures qui suivent. Le verdict constate une évolution ; il
-     * n'établit pas une causalité, et la réponse porte cette réserve — une
+     * n'établit pas une causalité, et la réponse porte cette réserve, une
      * pluie survenue dans la même fenêtre produirait le même chiffre.
      */
     @GetMapping("/{id}/effect")

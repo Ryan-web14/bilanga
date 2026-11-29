@@ -9,11 +9,11 @@ import java.util.Set;
 import static com.sni.bilanga.security.authorization.AppPermission.*;
 
 /**
- * Rôles de la plateforme — source unique de vérité, semée par la migration V24.
+ * Rôles de la plateforme, source unique de vérité, semée par la migration V24.
  *
  * <p><strong>Ce que ces rôles disent, et ce qu'ils ne disent pas.</strong> Ils
  * gouvernent l'accès aux <em>routes</em> : qui peut appeler quoi. Ils ne disent
- * rien de <em>quelles parcelles</em> chacun voit — cela relève de
+ * rien de <em>quelles parcelles</em> chacun voit, cela relève de
  * {@code AccessGuard} et, pour les membres d'une exploitation, de
  * {@code MembershipRole}.
  *
@@ -52,7 +52,7 @@ public enum SecurityRole {
             Arrays.asList(values0())),
 
     /**
-     * Expert agronomique. Pilote la base de connaissance — c'est lui qui ajuste
+     * Expert agronomique. Pilote la base de connaissance, c'est lui qui ajuste
      * les seuils dont dépendent tous les diagnostics.
      *
      * Aucun droit système : il ne crée pas de comptes et ne lit pas les
@@ -73,7 +73,7 @@ public enum SecurityRole {
      * Responsable du parc de terrain.
      *
      * Voit et administre le matériel, lit les parcelles pour savoir où il se
-     * trouve — et rien d'autre. Ni diagnostics, ni conseils, ni économie :
+     * trouve, et rien d'autre. Ni diagnostics, ni conseils, ni économie :
      * réparer une sonde ne demande pas de savoir ce qu'elle mesure.
      */
     TECHNICIEN("Technicien",
@@ -83,7 +83,7 @@ public enum SecurityRole {
                     OVERVIEW_READ)),
 
     /**
-     * L'agriculteur. Rôle par défaut de tout compte créé sans rôle explicite —
+     * L'agriculteur. Rôle par défaut de tout compte créé sans rôle explicite -
      * le moindre privilège est le bon défaut.
      *
      * Il dispose de tout le métier sur <em>ses</em> parcelles, le cloisonnement
@@ -118,7 +118,7 @@ public enum SecurityRole {
         this.permissions = permissions;
     }
 
-    /** Toutes les permissions — évite de les énumérer deux fois pour SUPER_ADMIN et ADMIN. */
+    /** Toutes les permissions, évite de les énumérer deux fois pour SUPER_ADMIN et ADMIN. */
     private static AppPermission[] values0() {
         return AppPermission.values();
     }

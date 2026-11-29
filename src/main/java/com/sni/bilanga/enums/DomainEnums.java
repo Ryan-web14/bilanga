@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
  * Conversion entre les valeurs textuelles portées par la base et les
  * énumérations du domaine.
  *
- * Les colonnes restent en {@code VARCHAR} — le vocabulaire est verrouillé par des
+ * Les colonnes restent en {@code VARCHAR}, le vocabulaire est verrouillé par des
  * contraintes {@code CHECK}. Ce point de passage unique évite que chaque appelant
  * réinvente sa propre comparaison de chaînes, source des divergences de casse
  * qu'on trouvait jusqu'ici (« HAUTE », « haute », « Haute »).
@@ -42,7 +42,7 @@ public final class DomainEnums {
         return expected != null && expected == parse(expected.getDeclaringClass(), value);
     }
 
-    /** Nom de la constante, ou {@code null} — pour écrire une entité sans test préalable. */
+    /** Nom de la constante, ou {@code null}, pour écrire une entité sans test préalable. */
     public static String nameOf(Enum<?> constant) {
         return constant == null ? null : constant.name();
     }

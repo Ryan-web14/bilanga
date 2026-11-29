@@ -1,4 +1,4 @@
-# Implémentation V16 → V23 — document de reprise
+# Implémentation V16 → V23, document de reprise
 
 > **Écrit pour être lu au démarrage d'une session, sans contexte préalable.**
 > Séance du **2026-07-29**, complétée le **2026-07-30**.
@@ -16,7 +16,7 @@ Huit migrations (`V16` → `V23`) et quatre nouveaux modules Java (`intervention
 modules existants.
 
 Le fil conducteur : **le système calcule et décide davantage, il ne demande pas davantage de
-saisie.** Chaque colonne ajoutée est l'entrée d'un calcul — stade déduit, santé des sondes
+saisie.** Chaque colonne ajoutée est l'entrée d'un calcul, stade déduit, santé des sondes
 inférée, destinataire résolu, effet d'une intervention mesuré, marge agrégée.
 
 Le schéma est vérifié colonne par colonne contre la base de développement (§1 bis). Ce qui
@@ -24,7 +24,7 @@ n'a **pas** encore été fait : le parcours fonctionnel des neuf rangs (§7.2).
 
 ---
 
-## 1 bis. L'incident V22 — à lire avant de toucher aux migrations
+## 1 bis. L'incident V22, à lire avant de toucher aux migrations
 
 **Ce qui s'est passé.** La V22 a été écrite **trois fois dans la même séance**, au fil de
 changements d'avis sur le périmètre : coopérative complète → exploitation seule → organisation
@@ -56,7 +56,7 @@ le nom.
    | `farm_code_seq` | idem pour une exploitation |
    | `idx_farms_owner` | cosmétique |
 
-2. **Réalignement de l'historique** — l'équivalent exact de `flyway repair` :
+2. **Réalignement de l'historique** : l'équivalent exact de `flyway repair` :
 
    ```sql
    UPDATE flyway_schema_history
@@ -67,19 +67,19 @@ le nom.
 
 3. **`V23__organization_completion.sql`** comble les quatre objets. **Tout y est conditionnel**
    (`IF NOT EXISTS`) : sur une base **neuve**, la V22 les crée déjà et la V23 ne fait rien. Les
-   deux chemins convergent vers le même schéma — condition pour que ce rattrapage ne devienne
+   deux chemins convergent vers le même schéma, condition pour que ce rattrapage ne devienne
    pas lui-même une source de divergence.
 
 > **La leçon, pour la suite.** Une migration cesse d'être modifiable **dès le premier
 > démarrage de l'application**, pas au moment du commit. En cas de changement d'avis sur le
 > périmètre en cours de séance, la bonne réponse est une migration **suivante**, jamais une
-> réécriture — même si le fichier vient d'être écrit dix minutes plus tôt.
+> réécriture, même si le fichier vient d'être écrit dix minutes plus tôt.
 
 ---
 
 ## 2. Ce qui a été livré, rang par rang
 
-### Rang 1 — Champs métier et géolocalisation · `V16__business_fields.sql`
+### Rang 1, Champs métier et géolocalisation · `V16__business_fields.sql`
 
 | Table | Colonnes ajoutées |
 |---|---|
@@ -102,7 +102,7 @@ le nom.
 
 **Branchements**
 
-- `ContextResolver.resolve` appelle `cropService.refreshGrowthStage(crop)` — **le stade est
+- `ContextResolver.resolve` appelle `cropService.refreshGrowthStage(crop)` : **le stade est
   réaligné là où le moteur va s'en servir**, pas par un ordonnanceur.
 - `DiagnosisServiceImpl.build` appelle `knowledgeService.adaptToPlot(...)` **après**
   l'arbitrage et **avant** le tri.
@@ -112,14 +112,14 @@ le nom.
 - `OverviewServiceImpl.deviceStatus` se fonde désormais sur `lastSeenAt` (repli sur le dernier
   relevé pour les boîtiers antérieurs).
 - `DiagnosisServiceImpl.toFeatureMap` ajoute `temperature_sol`, `pluviometrie`,
-  `conductivite_electrique` — **clés ajoutées, aucune renommée**.
+  `conductivite_electrique` : **clés ajoutées, aucune renommée**.
 - `PlausibilityChecker` étendu : `temperature_sol ∈ [-10, 60]` (plus étroit que l'air : le sol
   tamponne les extrêmes), `pluviometrie ∈ [0, 500]`, conductivité ≥ 0.
 - Nouveau `PATCH /alerts/{id}/assign`.
 
 ---
 
-### Rang 2 — Détection de panne de sonde · `V17__sensor_health.sql`
+### Rang 2, Détection de panne de sonde · `V17__sensor_health.sql`
 
 ```
 iot_devices  + sensor_health (SAINE|SUSPECTE|DEFAILLANTE), sensor_health_reason,
@@ -136,10 +136,10 @@ alerts       + category (AGRONOMIQUE|TECHNIQUE)  NOT NULL DEFAULT 'AGRONOMIQUE'
 
 **Branchements**
 
-- `IngestServiceImpl.assessHealth(device)` — **hors du chemin critique**, `try/catch` global
+- `IngestServiceImpl.assessHealth(device)` : **hors du chemin critique**, `try/catch` global
   qui retombe sur `SAINE`.
 - `DEFAILLANTE` ⇒ `skipReason = SONDE_DEFAILLANTE`, le diagnostic n'est pas lancé.
-- `AlertService.raiseTechnical(plot, deviceKey, reason, faulty)` — signature
+- `AlertService.raiseTechnical(plot, deviceKey, reason, faulty)` : signature
   `TECHNIQUE:<technicalId>`, niveau `ELEVEE`, **se referme** quand le verdict repasse `SAINE`.
 - `DiagnosisResult.dataQualityNote` renseigné quand la sonde est `SUSPECTE`.
 - `AlertRepository.search` gagne un paramètre `category` ; `AlertController` aussi.
@@ -148,7 +148,7 @@ alerts       + category (AGRONOMIQUE|TECHNIQUE)  NOT NULL DEFAULT 'AGRONOMIQUE'
 
 ---
 
-### Rang 3 — Canal SMS · `V18__notification_delivery.sql`
+### Rang 3, Canal SMS · `V18__notification_delivery.sql`
 
 ```
 users                 + phone
@@ -175,12 +175,12 @@ DROP INDEX uq_notification_alert_channel      ← remplacé par un index simple
   `UserAdminServiceImpl` : champ `phone`.
 
 **Pourquoi l'index unique de V15 est supprimé** : il datait d'un temps où une alerte donnait au
-plus un envoi par canal. Le regroupement change cela, et `group_key` déduplique mieux — il
+plus un envoi par canal. Le regroupement change cela, et `group_key` déduplique mieux, il
 couvre plusieurs alertes, là où l'index n'en couvrait qu'une.
 
 ---
 
-### Rang 4 — Chronologie unifiée · aucune migration
+### Rang 4, Chronologie unifiée · aucune migration
 
 | Fichier | Rôle |
 |---|---|
@@ -195,7 +195,7 @@ couvre plusieurs alertes, là où l'index n'en couvrait qu'une.
 
 ---
 
-### Rang 5 — Journal d'interventions · `V19__interventions.sql`
+### Rang 5, Journal d'interventions · `V19__interventions.sql`
 
 Module `intervention/` complet : `model`, `repository`, `dto/request|response`,
 `service/interfaces|implementation`, `service/support/{InterventionMapper, EffectAnalyzer}`,
@@ -214,7 +214,7 @@ Module `intervention/` complet : `model`, `repository`, `dto/request|response`,
 
 ---
 
-### Rang 6 — Météo · `V20__weather_forecast.sql`
+### Rang 6, Météo · `V20__weather_forecast.sql`
 
 ```
 weather_forecast (nouvelle table, UNIQUE (plot_id, forecast_at))
@@ -225,7 +225,7 @@ Module `weather/` : `model`, `repository`, `client/{interfaces,implementation,dt
 
 | Fichier | Rôle |
 |---|---|
-| `weather/client/interfaces/WeatherClient` | Contrat neutre — les noms de champs d'Open-Meteo ne remontent pas |
+| `weather/client/interfaces/WeatherClient` | Contrat neutre, les noms de champs d'Open-Meteo ne remontent pas |
 | `weather/client/implementation/OpenMeteoClient` | JDK `HttpClient`, patron de `MlHttpExchange`, `timezone=UTC` |
 | `weather/service/WeatherService` | Cache, rafraîchissement à la demande, `REQUIRES_NEW` |
 | `knowledge/service/support/WeatherEngine` | 6ᵉ moteur, 3 règles |
@@ -234,12 +234,12 @@ Module `weather/` : `model`, `repository`, `client/{interfaces,implementation,dt
 de `DiagnosisServiceImpl`.
 
 ⚠️ **La contrainte `chk_recommendations_type` devait être étendue** : sans cela la première
-recommandation `METEO` ferait échouer son insertion — et, survenant au cœur du diagnostic,
+recommandation `METEO` ferait échouer son insertion, et, survenant au cœur du diagnostic,
 ferait perdre le diagnostic entier. **Même réflexe pour tout nouveau moteur.**
 
 ---
 
-### Rang 7 — Explication comparative · aucune migration
+### Rang 7, Explication comparative · aucune migration
 
 | Fichier | Rôle |
 |---|---|
@@ -255,7 +255,7 @@ reproductibles depuis le relevé enregistré.
 
 ---
 
-### Rang 8 — Rendement et économie · `V21__harvest.sql`
+### Rang 8, Rendement et économie · `V21__harvest.sql`
 
 Module `harvest/` complet + `enums/HarvestQuality` + `utils/export/CsvSeriesWriter`.
 
@@ -266,11 +266,11 @@ Module `harvest/` complet + `enums/HarvestQuality` + `utils/export/CsvSeriesWrit
 | `GET /overview/economics` | Liste triée par marge/ha |
 | `GET /plots/{id}/history.csv` | Export |
 
-`MarginCalculator` recalcule tout à la demande — rien n'est stocké.
+`MarginCalculator` recalcule tout à la demande, rien n'est stocké.
 
 ---
 
-### Rang 9 — Organisation · `V22__organization.sql`
+### Rang 9, Organisation · `V22__organization.sql`
 
 ```
 cooperatives      (+ séquence cooperative_code_seq)
@@ -287,12 +287,12 @@ pour les trois niveaux), `OrganizationMapper`, `CooperativeController`, `FarmCon
 | `enums/MembershipRole` | 4 rôles, `allows(AccessScope)` |
 | `enums/AccessScope` | `AGRONOMIQUE` / `ECONOMIQUE` / `TECHNIQUE` |
 
-**`AccessGuard` réécrit** — c'est la pièce centrale du rang :
+**`AccessGuard` réécrit** : c'est la pièce centrale du rang :
 
 ```java
 requireAccess(plot)          // propriétaire direct OU membre de l'exploitation
-requireScope(plot, scope)    // levant   — employé sur /plots/{id}/economics
-canRead(plot, scope)         // non levant — employé sur /overview/economics
+requireScope(plot, scope)    // levant  , employé sur /plots/{id}/economics
+canRead(plot, scope)         // non levant, employé sur /overview/economics
 visibleFarmIds()             // périmètre des recherches
 ```
 
@@ -330,7 +330,7 @@ Idem sans coordonnées sur la parcelle, sans boîtier voisin, sans microservice 
 ### 3.3 L'organisation est purement additive
 
 - `plots.farm_id` et `farms.cooperative_id` **nullables**.
-- `AccessGuard.roleOn()` **court-circuite** sur `farm == null` — le cas majoritaire ne coûte
+- `AccessGuard.roleOn()` **court-circuite** sur `farm == null` : le cas majoritaire ne coûte
   aucune requête supplémentaire.
 - `hasAnyAccess()` = propriétaire direct **OU** membre. Une appartenance **ajoute** un accès,
   n'en retire jamais.
@@ -347,7 +347,7 @@ Idem sans coordonnées sur la parcelle, sans boîtier voisin, sans microservice 
 > une action irréalisable.
 
 Corollaire technique : `IrrigationAdapter` **préserve** `measureField`, `observedValue`,
-`thresholdValue`, `sourceRuleId` — sinon `DiagnosisExplainer` ne saurait plus justifier.
+`thresholdValue`, `sourceRuleId` : sinon `DiagnosisExplainer` ne saurait plus justifier.
 
 ### 3.5 Un chiffre sans réserve est lu comme une démonstration
 
@@ -357,7 +357,7 @@ Trois champs sont **toujours** renseignés et destinés à l'affichage :
 |---|---|---|
 | `limitation` | `InterventionEffect` | une comparaison avant/après n'établit pas une cause |
 | `limitation` | `PlotEconomics` | « conseils suivis / rendement » est un constat, pas une causalité |
-| `missingData` | `PlotEconomics` | pourquoi tel chiffre est nul — absence de saisie, pas absence de fait |
+| `missingData` | `PlotEconomics` | pourquoi tel chiffre est nul, absence de saisie, pas absence de fait |
 | `dataQualityNote` | `DiagnosisResult` | la confiance du modèle ne dit rien de la fiabilité de la sonde |
 
 ---
@@ -369,7 +369,7 @@ Trois champs sont **toujours** renseignés et destinés à l'affichage :
 | `temperature` **non renommée** | `temperature_air` | Casserait le contrat d'API **et** la feature map du microservice d'inférence. `temperature_sol` s'ajoute, deux `COMMENT ON COLUMN` lèvent l'ambiguïté |
 | **Coopérative incluse**, mais non bloquante | Farm seul, ou rien | Demandé explicitement. Le non-blocage est tenu par la nullabilité en cascade et par `AccessGuard` qui n'élargit jamais qu'en ajoutant |
 | **Open-Meteo** | OpenWeatherMap | Aucune clé d'API : démontrable sans compte à gérer, ni abonnement susceptible d'expirer avant la soutenance |
-| **Passerelle SMS générique** | SDK Twilio ou Africa's Talking | Trois opérateurs, un seul appel HTTP. Un client par opérateur obligerait à **livrer du code pour changer de fournisseur** — au moment précis où l'ancien ne marche plus |
+| **Passerelle SMS générique** | SDK Twilio ou Africa's Talking | Trois opérateurs, un seul appel HTTP. Un client par opérateur obligerait à **livrer du code pour changer de fournisseur** : au moment précis où l'ancien ne marche plus |
 | Stade en **fraction du cycle** | Table de correspondance par variété | Une variété précoce et une tardive traversent les mêmes phases dans les mêmes proportions. `cycleDurationDays` ajuste tout d'un coup |
 | Recalcul du stade dans `ContextResolver` | `@Scheduled` | Le projet n'a pas d'ordonnanceur, et un stade recalculé que personne ne lit n'a aucune valeur |
 | **Médiane** des voisins | Moyenne | Avec trois boîtiers dont un en panne, la moyenne serait tirée par le fautif et disculperait celui qu'on examine |
@@ -387,7 +387,7 @@ Trois champs sont **toujours** renseignés et destinés à l'affichage :
 Deux affirmations de `API_FRONTEND.md` (version du matin) étaient devenues fausses et ont été
 corrigées :
 
-1. **« Ne triez pas sur `priority`, `level`, `status` — le tri est alphabétique. »**
+1. **« Ne triez pas sur `priority`, `level`, `status` : le tri est alphabétique. »**
    Faux : `SemanticSort` est en place sur `alerts.level|status` et
    `recommendations.priority|status`. Le frontend a peut-être encore des contournements à
    supprimer.
@@ -395,7 +395,7 @@ corrigées :
    Faux depuis le rang 3.
 
 `docs/Documentation_API_BILANGA (3).md` (24 juillet) **n'a pas été touché** et contredit
-désormais les deux nouveaux documents. À archiver ou supprimer — voir §7.
+désormais les deux nouveaux documents. À archiver ou supprimer, voir §7.
 
 ---
 
@@ -445,11 +445,11 @@ organization/   model(×3)  repository(×3)  dto/request(×3)  dto/response(×3)
 docs/           IMPLEMENTATION_V16_V22.md  (ce fichier)
 ```
 
-### Modifiés — les points d'attention
+### Modifiés, les points d'attention
 
 | Fichier | Nature de la modification |
 |---|---|
-| **`security/access/AccessGuard`** | **Réécrit** — cœur du rang 9 |
+| **`security/access/AccessGuard`** | **Réécrit** : cœur du rang 9 |
 | `NotificationService` | `enqueue` réécrite (destinataire, report, regroupement) |
 | `DiagnosisServiceImpl` | 6ᵉ moteur ×4 entrées, `adaptToPlot`, `comparison`, `dataQualityNote`, feature map |
 | `IngestServiceImpl` | `touch()`, `assessHealth()`, `touchByTechnicalId()`, `SKIP_FAULTY_SENSOR` |
@@ -460,13 +460,13 @@ docs/           IMPLEMENTATION_V16_V22.md  (ce fichier)
 | `PlotController` | `/timeline`, `/economics`, `/history.csv` |
 | Entités | `Plot`, `Crop`, `SensorReading`, `IotDevice`, `Alert`, `Recommendation`, `Users` |
 | Config | `BilangaProperties` (+3 blocs), `PropertiesConfig`, `application.yaml` |
-| Docs | `CLAUDE.md`, `ARCHITECTURE.md`, `EVOLUTIONS_PROPOSEES.md`, `API_FRONTEND.md` (réécrit), `API_BACKEND.md` (créé) |
+| Docs | `ARCHITECTURE.md`, `EVOLUTIONS_PROPOSEES.md`, `API_FRONTEND.md` (réécrit), `API_BACKEND.md` (créé) |
 
 ---
 
-## 7. Ce qui reste à faire — par ordre de priorité
+## 7. Ce qui reste à faire, par ordre de priorité
 
-### 7.1 ✅ Fait — migrations appliquées et schéma vérifié
+### 7.1 ✅ Fait, migrations appliquées et schéma vérifié
 
 **V16 → V22 sont appliquées** en base de développement (`bilanga_dev_db`, conteneur
 `bilanga_dev_db`, port hôte 55820), toutes en `success = t`.
@@ -493,10 +493,10 @@ mvn spring-boot:run     # à lancer par l'utilisateur, dans son IDE
 ```
 
 Si `validate` signale encore un écart, il portera sur un détail de **type** (précision d'un
-`NUMERIC`, longueur d'un `VARCHAR`) et non sur une colonne absente — celles-là ont toutes été
+`NUMERIC`, longueur d'un `VARCHAR`) et non sur une colonne absente, celles-là ont toutes été
 vérifiées.
 
-### 7.2 🟠 Important — vérifications fonctionnelles
+### 7.2 🟠 Important, vérifications fonctionnelles
 
 Une fois l'application démarrée. Préfixe `/sni/api/v1`.
 
@@ -518,25 +518,25 @@ Une fois l'application démarrée. Préfixe `/sni/api/v1`.
 
 | Tâche | Pourquoi |
 |---|---|
-| **Premiers tests unitaires** | Les classes de `service/support` sont sans état ni transaction, donc directement instanciables : `GrowthStageResolver`, `PlausibilityChecker`, `IrrigationAdapter`, `ComparativeExplainer`, `CsvSeriesWriter`, `MarginCalculator`. **C'est par là qu'il faut commencer** — aucune base requise |
+| **Premiers tests unitaires** | Les classes de `service/support` sont sans état ni transaction, donc directement instanciables : `GrowthStageResolver`, `PlausibilityChecker`, `IrrigationAdapter`, `ComparativeExplainer`, `CsvSeriesWriter`, `MarginCalculator`. **C'est par là qu'il faut commencer** : aucune base requise |
 | **Archiver `Documentation_API_BILANGA (3).md`** | Daté du 24 juillet, contredit `API_FRONTEND.md`. Quelqu'un le lira |
 | **Signaler à Rolle les deux corrections** du §5 | Il a peut-être des tris de contournement à supprimer |
 | **Seed de démonstration** | Une parcelle géolocalisée, deux boîtiers (pour que la comparaison de sondes fonctionne), une culture datée, quelques interventions et une récolte |
 | **Nettoyer `GeneratorOfId`** | `System.out.println` à chaque identifiant généré |
 | **Purge de `weather_forecast`** | Déclenchée au rafraîchissement seulement : une parcelle qui cesse d'être interrogée conserve ses prévisions périmées |
 
-### 7.4 ⚪ Non entrepris — hors périmètre des neuf rangs
+### 7.4 ⚪ Non entrepris, hors périmètre des neuf rangs
 
 | Item | Note |
 |---|---|
 | §9.2 signalement des règles à réviser | `GET /recommendations/uptake` fournit la donnée ; il manque l'écran et le seuil |
 | §9.3 seuils adaptatifs par parcelle | |
-| §9.4 risque de voisinage | **Les coordonnées et l'index géographique existent maintenant** — c'est le prochain candidat naturel |
+| §9.4 risque de voisinage | **Les coordonnées et l'index géographique existent maintenant** : c'est le prochain candidat naturel |
 | §9.5 versionnement de la connaissance | La traçabilité par colonnes tient lieu de palliatif |
 | §8.4 export PDF | Le CSV existe |
 | Canaux WhatsApp et e-mail | `NotificationChannel` les accueille sans changer le reste |
 | `estimatedCost` sur les règles | La colonne existe et est exposée ; aucune règle ne la renseigne |
-| Durcissement de la sécurité | **Chantier distinct**, volontairement non touché — voir §8 |
+| Durcissement de la sécurité | **Chantier distinct**, volontairement non touché, voir §8 |
 
 ---
 
@@ -547,7 +547,7 @@ le secret JWT en dur : tout est resté en l'état. C'est un chantier distinct qu
 décision, pas une modification opportuniste au fil d'un autre travail.
 
 `app.security.ownership.enabled` reste à **`false`** : le cloisonnement du rang 9 est donc
-écrit, compilé, mais **inerte**. C'est voulu — l'activer sans comptes en base rendrait l'API
+écrit, compilé, mais **inerte**. C'est voulu, l'activer sans comptes en base rendrait l'API
 inutilisable.
 
 **Le scaffolding fintech** (RabbitMQ, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker,
@@ -556,13 +556,13 @@ c'est un lot en soi.
 
 ---
 
-## 9. Pour reprendre — les cinq choses à savoir
+## 9. Pour reprendre, les cinq choses à savoir
 
 1. **`mvn clean compile` passe. V16→V22 sont appliquées, V23 attend un redémarrage.**
    Le schéma est vérifié colonne par colonne ; le parcours **fonctionnel** des neuf rangs
    (§7.2) reste entier.
 
-2. **Ne jamais éditer une migration appliquée** — et « appliquée » veut dire « l'application a
+2. **Ne jamais éditer une migration appliquée** : et « appliquée » veut dire « l'application a
    démarré une fois », pas « c'est commité ». Cette règle a été enfreinte sur la V22 et a coûté
    un incident (§1 bis). Toute correction passe par une migration **suivante**, ici une V24.
 
@@ -576,6 +576,6 @@ c'est un lot en soi.
    à l'affichage, annule plus qu'il n'apporte.
 
 5. **La source de vérité, dans cet ordre** : le code → les migrations Flyway →
-   `ARCHITECTURE.md` → `API_BACKEND.md` → ce document. `PROJECT_CONTEXT.md` et
+   `ARCHITECTURE.md` → `API_BACKEND.md` → ce document. Les anciens documents de conception et
    `Documentation_API_BILANGA (3).md` décrivent une cible ancienne et sont **faux** sur
    plusieurs points techniques.

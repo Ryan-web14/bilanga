@@ -25,7 +25,7 @@ import java.util.List;
 /**
  * Suivi des conseils émis.
  *
- * Les recommandations sont produites par le moteur de diagnostic — ce
+ * Les recommandations sont produites par le moteur de diagnostic, ce
  * contrôleur ne permet donc ni d'en créer ni d'en supprimer, seulement de les
  * consulter et de leur donner suite.
  */

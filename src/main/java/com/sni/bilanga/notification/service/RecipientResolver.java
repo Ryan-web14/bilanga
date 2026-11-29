@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
  * <p><strong>Le manque que cela comble.</strong> {@code notification_outbox}
  * porte une colonne {@code recipient} depuis la migration V15 ; elle n'a jamais
  * été renseignée. Le seul canal implémenté écrivait dans les journaux et n'avait
- * donc besoin de personne — ce qui a masqué le fait que le système ne savait pas
+ * donc besoin de personne, ce qui a masqué le fait que le système ne savait pas
  * à qui il s'adressait. Dès qu'un canal réel apparaît, la question devient
  * bloquante.
  *
@@ -48,7 +48,7 @@ public class RecipientResolver {
     private final AppProperties appProperties;
 
     /**
-     * Ce qu'il faut savoir pour enfiler — ou non — une notification.
+     * Ce qu'il faut savoir pour enfiler, ou non, une notification.
      *
      * @param user            propriétaire de la parcelle, ou {@code null}
      * @param preference      ses réglages, ou {@code null} s'il n'en a pas défini
@@ -85,7 +85,7 @@ public class RecipientResolver {
      *
      * <p>Un agronome-conseil veut tout voir ; un exploitant ne veut être dérangé
      * que pour ce qui appelle une action immédiate. Sans réglage personnel, le
-     * seuil global s'applique — l'absence de préférence ne rend jamais le
+     * seuil global s'applique, l'absence de préférence ne rend jamais le
      * système muet.
      */
     public boolean warrants(Target target, Alert alert) {
@@ -113,7 +113,7 @@ public class RecipientResolver {
      * Adresse à employer sur ce canal.
      *
      * <p>Renvoie {@code null} lorsqu'on ne sait pas joindre la personne par ce
-     * moyen — un exploitant sans numéro de téléphone, par exemple. L'appelant
+     * moyen, un exploitant sans numéro de téléphone, par exemple. L'appelant
      * n'enfile alors rien : une ligne en attente sans destinataire n'échouerait
      * que pour être reprise, indéfiniment, sans jamais aboutir.
      */

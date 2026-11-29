@@ -6,7 +6,7 @@ package com.sni.bilanga.enums;
  * <p><strong>Le manque comblé.</strong> {@code CropServiceImpl.delete()} se
  * contentait de passer {@code status → TERMINEE}. Une campagne récoltée à terme et
  * une campagne détruite par le mildiou se ressemblaient donc trait pour trait en
- * base — alors que ce sont les deux situations les plus opposées qu'une exploitation
+ * base, alors que ce sont les deux situations les plus opposées qu'une exploitation
  * puisse connaître.
  *
  * <p><strong>Pourquoi cela compte au-delà de la traçabilité.</strong> Le motif est ce
@@ -17,7 +17,7 @@ package com.sni.bilanga.enums;
  * ignore ce qu'ils mesurent.
  *
  * <p>Miroir exact de la contrainte {@code chk_crops_closure_reason} de la V28 : le
- * vocabulaire est tenu des deux côtés — l'énumération protège l'API, la contrainte
+ * vocabulaire est tenu des deux côtés, l'énumération protège l'API, la contrainte
  * protège les données contre une écriture directe.
  */
 public enum CropClosureReason {
@@ -26,7 +26,7 @@ public enum CropClosureReason {
     RECOLTE_NORMALE("Récolte normale", true),
 
     /**
-     * Récoltée avant le terme prévu — opportunité de prix, météo annoncée, maladie
+     * Récoltée avant le terme prévu, opportunité de prix, météo annoncée, maladie
      * naissante. Le rendement est légitimement inférieur au potentiel : le comparer
      * à une récolte à terme sans le savoir serait trompeur.
      */
@@ -45,7 +45,7 @@ public enum CropClosureReason {
     RETOURNEE("Retournée", false),
 
     /**
-     * La campagne n'a jamais existé — saisie erronée.
+     * La campagne n'a jamais existé, saisie erronée.
      *
      * <p>Distinct d'{@code ABANDON} : une campagne abandonnée a bien occupé le sol et
      * consommé des intrants, et elle doit rester dans l'historique de succession.
@@ -78,7 +78,7 @@ public enum CropClosureReason {
         return harvested;
     }
 
-    /** Vrai pour toute clôture décrivant une perte — utile aux bilans. */
+    /** Vrai pour toute clôture décrivant une perte, utile aux bilans. */
     public boolean isLoss() {
         return this == PERTE_MALADIE || this == PERTE_CLIMATIQUE || this == PERTE_RAVAGEURS;
     }

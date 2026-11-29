@@ -21,7 +21,7 @@ INSERT INTO recommendation_arbitration
 (id, crop_name, category_a, category_b, synthesis, priority) VALUES
 
 -- Le cas rencontré en test : maladie foliaire et déficit hydrique simultanés.
--- Les deux conseils visent des compartiments différents — l'air et le sol —
+-- Les deux conseils visent des compartiments différents, l'air et le sol -
 -- et se concilient par la technique d'apport.
 (1, '*', 'MALADIE_FOLIAIRE', 'STRESS_HYDRIQUE',
  'Les besoins en eau et la lutte contre la maladie foliaire se concilient par la technique d''arrosage : '
@@ -55,8 +55,8 @@ INSERT INTO recommendation_arbitration
 -- Stress évaporatif et déficit hydrique : ne pas surdoser l'irrigation
 (6, '*', 'STRESS_HYDRIQUE', 'STRESS_THERMIQUE',
  'La demande évaporative est le facteur dominant : augmenter les apports d''eau ne suffira pas si la plante '
-     || 'perd plus qu''elle n''absorbe. Cherchez d''abord à réduire la contrainte — ombrage aux heures chaudes, '
-     || 'paillage pour limiter l''évaporation du sol — avant d''accroître l''irrigation.',
+     || 'perd plus qu''elle n''absorbe. Cherchez d''abord à réduire la contrainte, ombrage aux heures chaudes, '
+     || 'paillage pour limiter l''évaporation du sol, avant d''accroître l''irrigation.',
  'HAUTE');
 
 -- ============================================================

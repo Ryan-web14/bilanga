@@ -41,7 +41,7 @@ public class HarvestResponse {
 
     /**
      * Rendement à l'hectare, calculé depuis la surface plantée de la culture.
-     * Nul si la surface n'a pas été renseignée — c'est le seul chiffre qui
+     * Nul si la surface n'a pas été renseignée, c'est le seul chiffre qui
      * permette de comparer deux parcelles de tailles différentes.
      */
     private Double yieldPerHectare;

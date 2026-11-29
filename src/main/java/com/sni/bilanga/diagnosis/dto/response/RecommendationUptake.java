@@ -38,7 +38,7 @@ public class RecommendationUptake {
 
     /**
      * Part des conseils tranchés qui ont été appliqués, entre 0 et 1.
-     * {@code null} tant qu'aucun conseil de ce type n'a reçu de réponse —
+     * {@code null} tant qu'aucun conseil de ce type n'a reçu de réponse -
      * un taux calculé sur zéro réponse serait trompeur.
      */
     private Double applicationRate;

@@ -31,11 +31,11 @@ import java.util.Set;
  * asynchrone dans le projet :
  *
  * <ol>
- *   <li>l'intention d'envoi est écrite <em>dans la transaction de l'alerte</em> —
+ *   <li>l'intention d'envoi est écrite <em>dans la transaction de l'alerte</em> -
  *       ainsi rien n'est notifié pour une alerte dont la transaction échouerait ;</li>
  *   <li>la tentative d'envoi a lieu juste après, hors de cette transaction. Un
  *       canal indisponible laisse la ligne en attente au lieu de faire échouer
- *       le diagnostic — perdre un diagnostic pour un serveur de courriel muet
+ *       le diagnostic, perdre un diagnostic pour un serveur de courriel muet
  *       serait absurde.</li>
  * </ol>
  */
@@ -106,7 +106,7 @@ public class NotificationService {
 
             // Regroupement : une ligne encore en attente sur la même empreinte
             // est complétée au lieu d'être doublée. Cinq alertes en dix minutes
-            // font un message, pas cinq — sans quoi l'exploitant coupe ses
+            // font un message, pas cinq, sans quoi l'exploitant coupe ses
             // notifications et n'apprendra pas non plus la suivante.
             Optional<NotificationOutbox> pending = groupKey == null
                     ? Optional.empty()
@@ -141,7 +141,7 @@ public class NotificationService {
      *
      * <p>Le corps est augmenté plutôt que remplacé : les deux situations sont
      * réelles, et n'en transmettre qu'une reviendrait à taire l'autre. Le sujet,
-     * lui, devient un décompte — « 3 situations sur la parcelle X » —, un
+     * lui, devient un décompte, « 3 situations sur la parcelle X » -, un
      * en-tête ayant plus de valeur qu'une répétition.
      */
     private void appendTo(NotificationOutbox notification, Alert alert,
@@ -193,7 +193,7 @@ public class NotificationService {
     /**
      * Le canal de repli écrit dans les journaux : il n'a pas de destinataire à
      * connaître, et exiger une adresse le rendrait muet précisément dans le cas
-     * où il sert — quand aucun canal réel n'est configuré.
+     * où il sert, quand aucun canal réel n'est configuré.
      */
     private boolean requiresRecipient(NotificationChannel channel) {
         return !LogNotificationChannel.NAME.equals(channel.name());
@@ -204,7 +204,7 @@ public class NotificationService {
      * transaction en cours.
      *
      * Envoyer immédiatement reviendrait à notifier une alerte que la transaction
-     * pourrait encore annuler — l'exploitant se déplacerait pour une situation
+     * pourrait encore annuler, l'exploitant se déplacerait pour une situation
      * qui n'a jamais été enregistrée. C'est le seul point d'accroche disponible
      * ici : le projet n'a ni ordonnanceur ni exécution asynchrone.
      */
@@ -304,7 +304,7 @@ public class NotificationService {
      * <p>La colonne {@code notification_preference.language} existait depuis la V18
      * et n'était <strong>lue par personne</strong> : le sujet et le corps étaient
      * composés en français quelle qu'en soit la valeur. L'utilisateur pouvait la
-     * régler et constater que rien ne changeait — le pire des cas, puisqu'il en
+     * régler et constater que rien ne changeait, le pire des cas, puisqu'il en
      * concluait que le réglage ne servait à rien plutôt qu'à un défaut.
      */
     private NotificationLanguage languageOf(RecipientResolver.Target target) {

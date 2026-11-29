@@ -18,7 +18,7 @@ import java.util.Set;
  * Répond à « pourquoi cette maladie, et pas l'autre ? ».
  *
  * <p><strong>Ce que cela change.</strong> Le système affichait « mildiou 97 %,
- * alternariose 2 % » — un verdict, pas une explication. Un agronome à qui l'on
+ * alternariose 2 % », un verdict, pas une explication. Un agronome à qui l'on
  * annonce un mildiou demande immédiatement ce qui permet d'écarter
  * l'alternariose, puisque les deux donnent des taches foliaires. Sans réponse,
  * le diagnostic reste une opinion de machine.
@@ -112,13 +112,13 @@ public class ComparativeExplainer {
      * Comparaison reconstituée <strong>sans</strong> les probabilités du modèle.
      *
      * <p>Employée par l'explication d'un diagnostic passé. Les probabilités
-     * rendues par le classifieur ne sont pas conservées en base — seul le
+     * rendues par le classifieur ne sont pas conservées en base, seul le
      * résultat retenu et sa confiance le sont. Les recalculer supposerait de
      * relancer l'inférence sur une image qu'on n'a plus, et donnerait de toute
      * façon la réponse d'aujourd'hui, pas celle du moment où le conseil a été
      * émis. C'est la règle déjà posée par {@code DiagnosisExplainer}.
      *
-     * <p>Reste donc la seconde voie, celle des mesures — qui a l'avantage d'être
+     * <p>Reste donc la seconde voie, celle des mesures, qui a l'avantage d'être
      * exactement reproductible depuis le relevé enregistré. Les alternatives
      * candidates sont les maladies dont les conditions étaient partiellement
      * réunies : ce sont précisément celles qu'on aurait pu confondre.
@@ -192,7 +192,7 @@ public class ComparativeExplainer {
         }
         text.append(" : ");
 
-        // Cas 1 — les mesures départagent, et c'est l'argument le plus fort :
+        // Cas 1, les mesures départagent, et c'est l'argument le plus fort :
         // deux voies indépendantes concordent.
         if (!distinguishing.isEmpty() && retainedRisk != null && alternativeRisk != null
                 && retainedRisk.getRiskScore() > alternativeRisk.getRiskScore()) {
@@ -212,7 +212,7 @@ public class ComparativeExplainer {
             return text.toString();
         }
 
-        // Cas 2 — les mesures pencheraient plutôt pour l'alternative. Le dire est
+        // Cas 2, les mesures pencheraient plutôt pour l'alternative. Le dire est
         // plus utile que de le taire : c'est le cas où un œil humain doit trancher.
         if (retainedRisk != null && alternativeRisk != null
                 && alternativeRisk.getRiskScore() > retainedRisk.getRiskScore()) {
@@ -225,7 +225,7 @@ public class ComparativeExplainer {
                     retainedRisk.getRiskScore() * 100)).toString();
         }
 
-        // Cas 3 — les mesures ne départagent pas : la conclusion ne tient que sur
+        // Cas 3, les mesures ne départagent pas : la conclusion ne tient que sur
         // l'image, et le reconnaître vaut mieux que de laisser croire au contraire.
         if (!shared.isEmpty()) {
             return text.append("les conditions mesurées (")
@@ -235,7 +235,7 @@ public class ComparativeExplainer {
                     .toString();
         }
 
-        // Cas 4 — aucune condition connue n'est réunie de part ni d'autre.
+        // Cas 4, aucune condition connue n'est réunie de part ni d'autre.
         return text.append("aucune des conditions d'apparition connues n'est réunie pour l'une "
                            + "ni pour l'autre. Le départage repose uniquement sur l'aspect des "
                            + "lésions relevé par le modèle.").toString();

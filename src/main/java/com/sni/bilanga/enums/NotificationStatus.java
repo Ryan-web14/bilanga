@@ -3,7 +3,7 @@ package com.sni.bilanga.enums;
 /**
  * Cycle de vie d'un envoi.
  *
- * {@code ECHOUEE} est réversible — la reprise la retentera ; {@code ABANDONNEE}
+ * {@code ECHOUEE} est réversible, la reprise la retentera ; {@code ABANDONNEE}
  * ne l'est pas : au-delà d'un certain nombre de tentatives, insister ne fait
  * qu'entretenir du bruit sur une adresse qui ne répondra pas.
  */

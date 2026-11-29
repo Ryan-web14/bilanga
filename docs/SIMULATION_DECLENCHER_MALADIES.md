@@ -11,16 +11,16 @@
 
 | | Déclenchable par les mesures ? |
 |---|---|
-| **Risques de maladie** (`RiskEngine`) | ✅ oui — c'est l'objet de ce document |
+| **Risques de maladie** (`RiskEngine`) | ✅ oui, c'est l'objet de ce document |
 | Écarts agronomiques (`AgronomicEngine`) | ✅ oui |
 | Tendances (`TrendAnalyzer`) | ✅ oui, avec une **série** |
 | Santé de sonde | ✅ oui, en répétant |
-| **Maladie diagnostiquée** (`VisionClient`) | ❌ **non** — il faut une **photo** |
+| **Maladie diagnostiquée** (`VisionClient`) | ❌ **non** : il faut une **photo** |
 
 > ⚠️ **La distinction la plus importante du document.** Une sonde ne voit pas une maladie.
 > Elle mesure les conditions dans lesquelles une maladie **peut apparaître**.
 >
-> Le `RiskEngine` répond à « les conditions d'apparition sont-elles réunies ? » — une alerte
+> Le `RiskEngine` répond à « les conditions d'apparition sont-elles réunies ? », une alerte
 > **précoce**, avant tout symptôme. Le `result` d'un diagnostic capteur reste une catégorie
 > agronomique (`STRESS_HYDRIQUE`, `RISQUE_MALADIE`…), jamais un nom de maladie.
 >
@@ -42,7 +42,7 @@ score = poids des conditions SATISFAITES / poids TOTAL
 | ≥ 0,60 | `MODERE` | conseil produit |
 | < 0,60 | `FAIBLE` | **non signalé** |
 
-**Une condition dont la mesure est absente est ignorée** — elle ne compte ni au numérateur
+**Une condition dont la mesure est absente est ignorée** : elle ne compte ni au numérateur
 ni au dénominateur. Envoyer `humiditeAir: null` sur une maladie qui en dépend fait donc
 monter le score des autres conditions, ce qui n'est pas le comportement recherché : envoyez
 toutes les mesures citées.
@@ -54,7 +54,7 @@ toutes les mesures citées.
 
 ## 🍅 TOMATE
 
-### Mildiou — `Late_blight`
+### Mildiou, `Late_blight`
 
 | Condition | Poids |
 |---|:-:|
@@ -71,7 +71,7 @@ toutes les mesures citées.
 > Le plus démontrable des cinq : deux conditions, toutes deux faciles à tenir, et c'est la
 > maladie la plus connue de la tomate.
 
-### Alternariose — `Early_blight`
+### Alternariose, `Early_blight`
 
 | Condition | Poids |
 |---|:-:|
@@ -88,7 +88,7 @@ toutes les mesures citées.
 hors 15–25). C'est voulu : plusieurs maladies partagent des conditions, et c'est exactement
 ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 
-### Cladosporiose — `Leaf_Mold`
+### Cladosporiose, `Leaf_Mold`
 
 | Condition | Poids |
 |---|:-:|
@@ -105,7 +105,7 @@ ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 > seule (0,7) elle place déjà le risque en `MODERE`. Une bonne illustration du fait que le
 > moteur pondère au lieu de compter.
 
-### TYLCV — `Tomato_Yellow_Leaf_Curl_Virus`
+### TYLCV, `Tomato_Yellow_Leaf_Curl_Virus`
 
 | Condition | Poids |
 |---|:-:|
@@ -127,7 +127,7 @@ ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 
 ## 🥔 MANIOC
 
-### Bactériose — `bacterial_blight`
+### Bactériose, `bacterial_blight`
 
 | Condition | Poids |
 |---|:-:|
@@ -140,7 +140,7 @@ ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 ```
 → score **1,0** · `ELEVE`
 
-### Mosaïque africaine — `mosaic_disease`
+### Mosaïque africaine, `mosaic_disease`
 
 | Condition | Poids |
 |---|:-:|
@@ -153,7 +153,7 @@ ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 ```
 → score **1,0** · `ELEVE`
 
-### Striure brune — `brown_streak_disease`
+### Striure brune, `brown_streak_disease`
 
 | Condition | Poids |
 |---|:-:|
@@ -166,8 +166,8 @@ ce que `ComparativeExplainer` sert à départager sur la chaîne image.
 → score **1,0** · `ELEVE`
 
 > **Condition unique** : toute température supérieure à 27 °C place cette maladie en risque
-> élevé. C'est agronomiquement défendable — la striure brune est la menace majeure du manioc
-> en Afrique centrale — mais cela signifie qu'elle sera signalée **très souvent** au Congo.
+> élevé. C'est agronomiquement défendable, la striure brune est la menace majeure du manioc
+> en Afrique centrale, mais cela signifie qu'elle sera signalée **très souvent** au Congo.
 > Un jury peut le relever ; c'est un bon exemple de seuil à faire valider.
 
 ---
@@ -206,7 +206,7 @@ il produit un conseil de priorité `HAUTE`, donc une **alerte**, et sur une parc
 
 ## Le jeu de valeurs à retenir pour la soutenance
 
-Un seul relevé qui déclenche **plusieurs moteurs à la fois** — c'est ce qui donne une
+Un seul relevé qui déclenche **plusieurs moteurs à la fois** : c'est ce qui donne une
 réponse riche plutôt qu'un conseil isolé.
 
 ```json
@@ -230,10 +230,10 @@ Sur une **tomate**, ce relevé produit d'un coup :
 
 | Moteur | Ce qu'il signale |
 |---|---|
-| `AgronomicEngine` | `STRESS_HYDRIQUE` — 24 % contre 60 % attendus |
-| `AgronomicEngine` | `CARENCES_NUTRITIVES` — azote à 12 contre 35 |
-| `RiskEngine` | **mildiou à 1,0** — humidité 88 > 80, température 22 dans 15–25 |
-| `RiskEngine` | cladosporiose à 0,7 — humidité > 85 |
+| `AgronomicEngine` | `STRESS_HYDRIQUE` : 24 % contre 60 % attendus |
+| `AgronomicEngine` | `CARENCES_NUTRITIVES` : azote à 12 contre 35 |
+| `RiskEngine` | **mildiou à 1,0** : humidité 88 > 80, température 22 dans 15–25 |
+| `RiskEngine` | cladosporiose à 0,7, humidité > 85 |
 | `ConflictArbitrator` | une **synthèse** : « réduire l'humidité » vs « irriguer » |
 
 > **C'est l'arbitrage qui vaut la démonstration.** « Réduire l'humidité pour contenir une
@@ -254,7 +254,7 @@ valeurs**, ne rejouez pas le même relevé.
 enregistré, mais le moteur ne sait pas ce qui pousse, donc à quels seuils comparer.
 
 **3. Le manioc tolère la sécheresse.** `tolerance_secheresse: 0.6` atténue la sévérité
-calculée — un stress hydrique y sera signalé plus tard, et plus faiblement, que sur une
+calculée, un stress hydrique y sera signalé plus tard, et plus faiblement, que sur une
 tomate. C'est voulu, et c'est agronomiquement juste.
 
 **4. Six relevés identiques inhibent tout.** `sensorHealth: DEFAILLANTE` et le diagnostic
@@ -267,7 +267,7 @@ est suspendu. Si vous répétez un relevé pour insister, **variez la dernière 
 Elles déclenchent les moteurs, elles ne valident pas les seuils.
 
 Les valeurs de V3, V6, V7 et V10 sont **indicatives** et n'ont pas été validées par une
-source agronomique congolaise — le commentaire de la V10 le dit explicitement. Une
+source agronomique congolaise, le commentaire de la V10 le dit explicitement. Une
 démonstration réussie montre que la **mécanique** est juste : que le bon moteur se déclenche
 au bon moment, que les conseils contradictoires sont conciliés, que la traçabilité permet de
 justifier chaque conseil.

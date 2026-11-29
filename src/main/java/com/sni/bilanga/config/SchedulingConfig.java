@@ -15,7 +15,7 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 import java.time.Duration;
 
 /**
- * Active l'ordonnancement — et c'est le <strong>premier</strong> du projet.
+ * Active l'ordonnancement, et c'est le <strong>premier</strong> du projet.
  *
  * <h2>Ce que cela change, et ce que cela ne change pas</h2>
  *
@@ -28,7 +28,7 @@ import java.time.Duration;
  *
  * <p>Elles ne tenaient pas au dogme mais à un principe : un état dérivé qu'on persiste
  * diverge, et un ordonnanceur qui recalcule ce qu'on peut déduire à la lecture est du
- * travail pour rien. Le réveil du microservice d'inférence est d'une autre nature — il n'y
+ * travail pour rien. Le réveil du microservice d'inférence est d'une autre nature, il n'y
  * a <em>rien à déduire</em>, il faut réellement émettre un appel à intervalle régulier, et
  * aucun autre mécanisme du projet ne peut le faire.
  *
@@ -64,7 +64,7 @@ public class SchedulingConfig implements SchedulingConfigurer {
      *
      * <p>Sans bean explicite, Spring emploie un exécuteur à <strong>un seul fil</strong> :
      * une tâche lente y bloquerait toutes les autres. Le réveil de l'inférence attend
-     * jusqu'à soixante secondes qu'un service endormi réponde — c'est exactement le profil
+     * jusqu'à soixante secondes qu'un service endormi réponde, c'est exactement le profil
      * de tâche qui monopoliserait ce fil unique.
      */
     @Bean
@@ -95,7 +95,7 @@ public class SchedulingConfig implements SchedulingConfigurer {
         Duration interval = Duration.ofMinutes(ml.getWarmup().getIntervalMinutes());
 
         // Délai initial court : le premier réveil a lieu au démarrage, sans attendre un
-        // intervalle entier. C'est le cas qui compte le plus — au redéploiement, le
+        // intervalle entier. C'est le cas qui compte le plus, au redéploiement, le
         // service d'inférence dort presque toujours, et le premier appel métier arrive
         // dans les secondes qui suivent.
         //

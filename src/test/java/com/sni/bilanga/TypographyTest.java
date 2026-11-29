@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("Typographie : pas de tiret cadratin dans les textes émis")
 class TypographyTest {
 
-    private static final char EM_DASH = '—';
+    private static final char EM_DASH = '-';
 
     @Test
     @DisplayName("aucun tiret cadratin hors commentaire dans les sources Java")

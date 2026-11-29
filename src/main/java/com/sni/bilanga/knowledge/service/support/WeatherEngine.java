@@ -20,15 +20,15 @@ import java.util.Locale;
  * Sixième moteur : ce que le ciel annonce.
  *
  * <p><strong>Ce qu'il change.</strong> Les cinq autres moteurs raisonnent sur le
- * passé mesuré — {@code TrendAnalyzer} compris, qui extrapole les mesures
+ * passé mesuré, {@code TrendAnalyzer} compris, qui extrapole les mesures
  * internes sans rien savoir du temps qu'il fera. Cela produit les conseils les
  * plus décrédibilisants du système :
  *
  * <ul>
- *   <li>« Humidité du sol à 24 %, irriguez sans délai » — alors que 18 mm de
+ *   <li>« Humidité du sol à 24 %, irriguez sans délai », alors que 18 mm de
  *       pluie tombent dans six heures. L'exploitant se déplace, arrose, et la
  *       parcelle est saturée le soir.</li>
- *   <li>« Traitez contre le mildiou » — deux heures avant une averse qui
+ *   <li>« Traitez contre le mildiou », deux heures avant une averse qui
  *       lessivera le produit. Le traitement est perdu, et son échec sera mis au
  *       compte du produit.</li>
  *   <li>Le risque de maladie est calculé sur l'humidité mesurée, alors que trois
@@ -37,15 +37,15 @@ import java.util.Locale;
  * </ul>
  *
  * <p><strong>Aligné sur les cinq autres.</strong> Mêmes {@code RecommendationItem},
- * mêmes catégories — ce qui permet à {@code ConflictArbitrator} de concilier
- * {@code STRESS_HYDRIQUE} et {@code PLUIE_ANNONCEE} sans traitement particulier —
+ * mêmes catégories, ce qui permet à {@code ConflictArbitrator} de concilier
+ * {@code STRESS_HYDRIQUE} et {@code PLUIE_ANNONCEE} sans traitement particulier -
  * et même traçabilité {@code measureField}/{@code observedValue}/{@code thresholdValue},
  * pour que {@code DiagnosisExplainer} sache justifier ces conseils comme les
  * autres.
  *
  * <p><strong>Le silence est prévu.</strong> Liste vide si la météo est
  * désactivée, si la parcelle n'a pas de coordonnées, ou si le fournisseur ne
- * répond pas. Le système reste utilisable sans météo — c'est la règle appliquée
+ * répond pas. Le système reste utilisable sans météo, c'est la règle appliquée
  * au microservice d'inférence, et elle vaut ici.
  */
 @Slf4j
@@ -81,14 +81,14 @@ public class WeatherEngine {
     }
 
     // ============================================================
-    // Pluie annoncée — différer l'irrigation
+    // Pluie annoncée, différer l'irrigation
     // ============================================================
 
     /**
      * Ce conseil ne supprime pas le constat de déficit hydrique : le sol manque
      * bel et bien d'eau. Il ajoute l'information qui manquait pour décider
      * <em>quand</em> agir. C'est {@code ConflictArbitrator} qui réunit les deux,
-     * conformément à sa vocation — ajouter une synthèse, jamais retirer un
+     * conformément à sa vocation, ajouter une synthèse, jamais retirer un
      * conseil.
      */
     private void addRainAdvisory(List<RecommendationItem> items, List<WeatherForecast> forecasts) {

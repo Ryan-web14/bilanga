@@ -15,8 +15,8 @@ public enum SensorHealth {
     /**
      * Doute fondé, mais insuffisant pour écarter les mesures.
      *
-     * Le diagnostic continue de s'exécuter — renoncer sur un simple soupçon
-     * priverait l'exploitant de conseils probablement justes — mais le résultat
+     * Le diagnostic continue de s'exécuter, renoncer sur un simple soupçon
+     * priverait l'exploitant de conseils probablement justes, mais le résultat
      * porte une réserve explicite.
      */
     SUSPECTE("Suspecte", "Les mesures s'écartent de ce que relèvent les autres boîtiers."),

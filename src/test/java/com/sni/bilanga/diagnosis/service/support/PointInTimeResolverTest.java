@@ -19,7 +19,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 
 /**
- * Le choix du relevé et l'alignement du diagnostic — les deux seules décisions
+ * Le choix du relevé et l'alignement du diagnostic, les deux seules décisions
  * non triviales de la vue « instant T ».
  *
  * <p>Trois propriétés ne se lisent pas dans une signature : que l'égalité parfaite
@@ -27,7 +27,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
  * relevé), que la tolérance dépassée rende {@code AUCUN} plutôt qu'un relevé
  * lointain, et que l'ordre des deux recherches de diagnostic ne s'inverse jamais.
  */
-@DisplayName("PointInTimeResolver — quel relevé, et quelle conclusion d'alors")
+@DisplayName("PointInTimeResolver, quel relevé, et quelle conclusion d'alors")
 class PointInTimeResolverTest {
 
     private SensorReadingRepository readingRepository;
@@ -113,11 +113,11 @@ class PointInTimeResolverTest {
          * <strong>Le cas qui garantit le déterminisme.</strong> À écart identique on
          * retient le passé : on cherche l'état du sol <em>à</em> cet instant, et une
          * mesure postérieure décrit déjà autre chose. Surtout, deux appels identiques
-         * doivent rendre le même relevé — une préférence implicite ne le garantirait
+         * doivent rendre le même relevé, une préférence implicite ne le garantirait
          * pas.
          */
         @Test
-        @DisplayName("à écart ÉGAL, le passé gagne — et c'est déterministe")
+        @DisplayName("à écart ÉGAL, le passé gagne, et c'est déterministe")
         void tieGoesToThePast() {
             readingBefore(reading(1L, AT.minus(30, ChronoUnit.MINUTES)));
             readingAfter(reading(2L, AT.plus(30, ChronoUnit.MINUTES)));
@@ -239,7 +239,7 @@ class PointInTimeResolverTest {
         }
 
         /**
-         * Sans relevé, la recherche par identifiant est impossible — mais la
+         * Sans relevé, la recherche par identifiant est impossible, mais la
          * conclusion en vigueur reste une réponse légitime : elle ne dépend que de
          * l'instant.
          */

@@ -6,7 +6,7 @@ package com.sni.bilanga.enums;
  * <p><strong>Pourquoi seulement les notifications.</strong> Traduire toute
  * l'interface d'administration n'aurait guère de sens : elle est utilisée par des
  * agronomes et des techniciens, dont le français est la langue de travail. Les
- * <em>notifications</em> sont un cas à part — ce sont les seuls messages que
+ * <em>notifications</em> sont un cas à part, ce sont les seuls messages que
  * l'application adresse à quelqu'un qui n'a pas choisi de la consulter, sur un
  * téléphone simple, au champ. C'est là, et seulement là, que la langue décide si
  * le message est lu ou ignoré.
@@ -22,7 +22,7 @@ package com.sni.bilanga.enums;
  * français.</strong> C'est une décision, pas une paresse.
  *
  * <p>Le texte produit par les moteurs est une prose technique composée à la
- * volée — « l'humidité du sol vaut 24,00, soit en deçà du seuil de 35,00 ». La
+ * volée, « l'humidité du sol vaut 24,00, soit en deçà du seuil de 35,00 ». La
  * traduire supposerait de traduire chaque règle, chaque libellé de mesure et
  * chaque gabarit de phrase, à trois exemplaires, en les maintenant alignés à
  * chaque évolution du moteur. Une traduction qui dérive est pire qu'une absence
@@ -31,7 +31,7 @@ package com.sni.bilanga.enums;
  *
  * <p>Ce qui est traduit est ce qui décide de l'action : l'urgence, la parcelle
  * concernée, et l'appel à agir. Un exploitant qui lit « Likebisa ya mbangu :
- * elanga Parcelle Nord » sait en une seconde qu'il doit se déplacer — et le
+ * elanga Parcelle Nord » sait en une seconde qu'il doit se déplacer, et le
  * détail français en dessous lui dira quoi faire, ou sera lu par le conseiller
  * qu'il appellera. C'est le partage honnête entre ce qu'on sait traduire
  * fidèlement et ce qu'on ne sait pas.
@@ -45,10 +45,10 @@ public enum NotificationLanguage {
 
     FR("fr", "Français"),
 
-    /** Lingala — Brazzaville et le nord du pays. */
+    /** Lingala, Brazzaville et le nord du pays. */
     LN("ln", "Lingala"),
 
-    /** Kituba (munukutuba) — le Pool, le Niari, le sud. */
+    /** Kituba (munukutuba), le Pool, le Niari, le sud. */
     KG("kg", "Kituba");
 
     /** Code stocké dans {@code notification_preference.language}. */
@@ -83,7 +83,7 @@ public enum NotificationLanguage {
      * Tolérant à la casse et aux formes régionales : {@code fr}, {@code FR},
      * {@code fr-CG} et {@code fr_CG} désignent la même langue.
      *
-     * @return {@link #DEFAULT} pour une valeur absente ou inconnue — jamais
+     * @return {@link #DEFAULT} pour une valeur absente ou inconnue, jamais
      *         {@code null}. Une langue non reconnue ne doit pas empêcher
      *         l'envoi : mieux vaut un message en français qu'aucun message.
      */

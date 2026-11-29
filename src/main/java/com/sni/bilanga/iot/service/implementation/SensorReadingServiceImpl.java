@@ -103,7 +103,7 @@ public class SensorReadingServiceImpl implements SensorReadingService {
         return sensorReadingRepository.findFirstByPlot_IdOrderByRecordedAtDesc(plotId);
     }
 
-    /** Ordre des mesures dans la requête d'agrégation — à garder synchronisé avec elle. */
+    /** Ordre des mesures dans la requête d'agrégation, à garder synchronisé avec elle. */
     private static final List<String> AGGREGATED_MEASURES = List.of(
             "temperature", "humidite_sol", "humidite_air", "ph",
             "azote", "phosphore", "potassium", "luminosite");

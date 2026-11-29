@@ -48,7 +48,7 @@ public class PlotMapper {
     /**
      * Les deux niveaux supérieurs sont facultatifs et indépendants : une
      * parcelle peut n'avoir ni exploitation, ou une exploitation sans
-     * coopérative. Chaque étape se vérifie donc séparément — la chaîner d'un
+     * coopérative. Chaque étape se vérifie donc séparément, la chaîner d'un
      * trait produirait un {@code NullPointerException} sur le cas majoritaire.
      */
     private Long cooperativeIdOf(Plot plot) {

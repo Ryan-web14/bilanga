@@ -26,12 +26,12 @@ import java.util.function.Function;
  * Les autres moteurs raisonnent sur un instantané : ils constatent qu'un seuil
  * est franchi. Celui-ci lit la pente et projette. Une humidité qui décroît
  * régulièrement annonce un stress hydrique plusieurs heures avant que la mesure
- * ne devienne mauvaise — c'est le passage du diagnostic à l'anticipation, et la
+ * ne devienne mauvaise, c'est le passage du diagnostic à l'anticipation, et la
  * différence entre irriguer à temps et constater les dégâts.
  *
  * <p><strong>Une pente n'est publiée que si la droite explique réellement les
  * mesures</strong> (coefficient de détermination R²). Une série erratique
- * produit toujours une pente — la régression n'échoue jamais — et sans ce
+ * produit toujours une pente, la régression n'échoue jamais, et sans ce
  * contrôle elle donnait lieu à une projection présentée comme fiable. Annoncer
  * un stress hydrique dans quatre heures sur la foi du bruit de mesure fait
  * perdre la confiance de l'exploitant plus vite que ne rien annoncer.

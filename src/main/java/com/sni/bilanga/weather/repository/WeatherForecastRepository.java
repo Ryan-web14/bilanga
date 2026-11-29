@@ -23,7 +23,7 @@ public interface WeatherForecastRepository extends JpaRepository<WeatherForecast
     /**
      * Fraîcheur du cache : la plus récente obtention pour cette parcelle.
      *
-     * C'est elle qui décide s'il faut redemander, et non l'existence de lignes —
+     * C'est elle qui décide s'il faut redemander, et non l'existence de lignes -
      * une table pleine de prévisions périmées passerait sinon pour un cache
      * valide.
      */
@@ -45,7 +45,7 @@ public interface WeatherForecastRepository extends JpaRepository<WeatherForecast
      *
      * <p><strong>Le défaut corrigé.</strong> {@link #deleteExpired} ne s'exécute
      * qu'au rafraîchissement d'<em>une</em> parcelle. Une parcelle qui cesse d'être
-     * interrogée — culture terminée, boîtier retiré, exploitation archivée —
+     * interrogée, culture terminée, boîtier retiré, exploitation archivée -
      * conservait donc indéfiniment ses prévisions périmées : plus personne ne
      * déclenchait le nettoyage qui les concernait, précisément parce que plus
      * personne ne s'y intéressait.

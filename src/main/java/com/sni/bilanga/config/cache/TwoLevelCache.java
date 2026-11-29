@@ -11,7 +11,7 @@ import java.util.function.Consumer;
  * Cache à deux niveaux : un cache local devant un cache partagé.
  *
  * <p><strong>Pourquoi deux niveaux plutôt qu'un.</strong> Redis seul impose un
- * aller-retour réseau à chaque lecture — pour des tables de quelques dizaines de
+ * aller-retour réseau à chaque lecture, pour des tables de quelques dizaines de
  * lignes interrogées plusieurs fois par relevé ingéré, c'est cher payé. Un cache
  * local seul, lui, ne survit ni au redémarrage ni au partage entre instances.
  * Superposer les deux donne la vitesse du local et la persistance du partagé.
@@ -19,13 +19,13 @@ import java.util.function.Consumer;
  * <p><strong>Et surtout : Redis cesse d'être un point de panne.</strong> Toute
  * défaillance du niveau distant est journalisée puis ignorée, et le niveau local
  * prend le relais. Le pire cas devient une perte de performance, jamais une
- * perte de service — c'est la règle déjà appliquée au microservice d'inférence :
+ * perte de service, c'est la règle déjà appliquée au microservice d'inférence :
  * une dépendance absente dégrade, elle n'interrompt pas.
  *
  * <p><strong>La contrepartie, à connaître.</strong> Le niveau local n'est pas
  * joignable depuis l'extérieur : si une autre instance vide le cache, la copie
  * locale de celle-ci ne l'apprend pas. C'est la raison pour laquelle sa durée de
- * vie est délibérément plus courte que celle du niveau partagé — elle borne
+ * vie est délibérément plus courte que celle du niveau partagé, elle borne
  * l'écart possible entre deux instances.
  */
 @Slf4j

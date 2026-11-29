@@ -14,7 +14,7 @@ import java.util.List;
  * on juge si elle est physiquement possible. Un pH de 22 n'est pas un sol acide,
  * c'est une sonde en panne.
  *
- * Le relevé reste enregistré dans tous les cas — c'est justement la trace de la
+ * Le relevé reste enregistré dans tous les cas, c'est justement la trace de la
  * panne. Ce contrôle existait en double, à l'identique, dans
  * {@code IngestServiceImpl} et {@code SensorReadingServiceImpl} : deux copies
  * qui auraient fini par diverger.

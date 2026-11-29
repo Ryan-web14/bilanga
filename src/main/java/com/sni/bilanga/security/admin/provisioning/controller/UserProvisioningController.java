@@ -36,7 +36,7 @@ public class UserProvisioningController {
     /**
      * Crée le tout premier administrateur.
      *
-     * <p><strong>Volontairement sans autorisation</strong> — et c'est la seule
+     * <p><strong>Volontairement sans autorisation</strong>, et c'est la seule
      * route du système dans ce cas. Au premier démarrage aucun compte n'existe :
      * exiger une permission pour créer le compte qui les délivre serait un
      * cercle sans issue.
@@ -44,7 +44,7 @@ public class UserProvisioningController {
      * <p>Ce qui rend cette ouverture acceptable est le garde-fou du service :
      * la route <strong>refuse de s'exécuter dès qu'un administrateur existe</strong>
      * (409). Sa fenêtre d'exposition est donc l'intervalle entre le premier
-     * démarrage et le premier appel — après quoi elle est close définitivement.
+     * démarrage et le premier appel, après quoi elle est close définitivement.
      */
     @PostMapping("/bootstrap-admin")
     public ResponseEntity<ApiResponse<UserResponse>> bootstrapAdmin(@Valid @RequestBody UserRequest request) {

@@ -12,8 +12,8 @@ import java.time.Instant;
  * Vue de lecture d'un enregistrement d'idempotence.
  *
  * <p>Le corps de réponse mémorisé n'est <strong>pas</strong> exposé. C'est la
- * réponse complète d'une opération d'administration — création d'utilisateur,
- * réinitialisation de mot de passe — rejouée telle quelle en cas de doublon.
+ * réponse complète d'une opération d'administration, création d'utilisateur,
+ * réinitialisation de mot de passe, rejouée telle quelle en cas de doublon.
  * L'entité étant renvoyée nue jusqu'ici, une simple consultation du journal
  * d'idempotence divulguait ces contenus. Seul ce qui sert au diagnostic est
  * conservé : la présence d'une réponse et sa taille.

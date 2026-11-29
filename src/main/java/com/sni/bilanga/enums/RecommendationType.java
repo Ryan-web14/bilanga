@@ -9,13 +9,13 @@ package com.sni.bilanga.enums;
  * plus l'arbitrage :
  *
  * <ul>
- *   <li>{@code BASE} — règle de la base de connaissance liée à la maladie diagnostiquée</li>
- *   <li>{@code AGRONOMIQUE} — écart mesuré aux exigences de la culture</li>
- *   <li>{@code RISQUE} — conditions d'apparition d'une maladie réunies</li>
- *   <li>{@code TENDANCE} — franchissement de seuil projeté</li>
- *   <li>{@code CORRELATION} — croisement image / mesures</li>
- *   <li>{@code METEO} — prévision externe (sixième moteur, migration V20)</li>
- *   <li>{@code ARBITRAGE} — synthèse de deux conseils contradictoires</li>
+ *   <li>{@code BASE}, règle de la base de connaissance liée à la maladie diagnostiquée</li>
+ *   <li>{@code AGRONOMIQUE}, écart mesuré aux exigences de la culture</li>
+ *   <li>{@code RISQUE}, conditions d'apparition d'une maladie réunies</li>
+ *   <li>{@code TENDANCE}, franchissement de seuil projeté</li>
+ *   <li>{@code CORRELATION}, croisement image / mesures</li>
+ *   <li>{@code METEO}, prévision externe (sixième moteur, migration V20)</li>
+ *   <li>{@code ARBITRAGE}, synthèse de deux conseils contradictoires</li>
  * </ul>
  *
  * {@code ARBITRAGE} est à part : ce n'est pas un conseil de plus mais la
@@ -34,7 +34,7 @@ public enum RecommendationType {
      *
      * Le seul moteur qui regarde <em>devant</em> à partir d'une source externe :
      * les cinq autres raisonnent sur ce qui a été mesuré, {@code TENDANCE}
-     * compris — qui extrapole les mesures internes sans rien savoir du ciel.
+     * compris, qui extrapole les mesures internes sans rien savoir du ciel.
      */
     METEO("Prévision météo"),
 
@@ -44,12 +44,12 @@ public enum RecommendationType {
      * <p><strong>Pourquoi un type à part et non {@code RISQUE}.</strong> Les deux ne
      * se lisent pas de la même façon, et l'exploitant doit pouvoir les distinguer :
      * {@code RISQUE} dit que <em>ses</em> mesures réunissent les conditions
-     * d'apparition — c'est observable et vérifiable chez lui ; {@code VOISINAGE} dit
+     * d'apparition, c'est observable et vérifiable chez lui ; {@code VOISINAGE} dit
      * qu'une maladie a été détectée <em>ailleurs</em>, et rien n'est encore visible
      * sur sa parcelle. C'est précisément l'intérêt du conseil : il est préventif.
      *
-     * <p>Les confondre produirait un conseil incompréhensible — « conditions
-     * favorables au mildiou » alors que les mesures locales ne le disent pas — et
+     * <p>Les confondre produirait un conseil incompréhensible, « conditions
+     * favorables au mildiou » alors que les mesures locales ne le disent pas, et
      * l'exploitant chercherait l'erreur dans ses sondes.
      *
      * <p>⚠️ Toute nouvelle valeur ici exige d'étendre {@code chk_recommendations_type}

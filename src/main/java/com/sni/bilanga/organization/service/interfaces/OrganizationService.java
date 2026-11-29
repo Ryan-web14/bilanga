@@ -57,7 +57,7 @@ public interface OrganizationService {
      * Ajoute un membre, ou change son rôle s'il en est déjà un.
      *
      * Refuser un doublon obligerait l'appelant à savoir d'abord si la personne
-     * est membre, pour choisir entre créer et modifier — une distinction sans
+     * est membre, pour choisir entre créer et modifier, une distinction sans
      * intérêt de son point de vue.
      */
     FarmMembershipResponse addOrUpdateMember(Long farmId, FarmMembershipRequest request);

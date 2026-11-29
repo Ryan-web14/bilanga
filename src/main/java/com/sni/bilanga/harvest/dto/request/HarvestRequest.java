@@ -19,7 +19,7 @@ public class HarvestRequest {
 
     /**
      * Culture récoltée. Déduite de la plantation en cours si elle n'est pas
-     * transmise — mais obligatoire au final : une récolte qui ne se rattache à
+     * transmise, mais obligatoire au final : une récolte qui ne se rattache à
      * aucune campagne n'entre dans aucun calcul.
      */
     private Long cropId;

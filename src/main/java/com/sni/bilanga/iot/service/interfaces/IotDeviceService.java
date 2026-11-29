@@ -19,7 +19,7 @@ public interface IotDeviceService {
 
     /**
      * Recherche paginée. {@code maxBatteryLevel} isole le matériel dont la
-     * charge tombe sous un seuil — la tournée de remplacement des piles se
+     * charge tombe sous un seuil, la tournée de remplacement des piles se
      * prépare avec cette liste, pas en parcourant tout le parc.
      */
     Page<IotDeviceResponse> search(Long plotId, EquipmentStatus status, Integer maxBatteryLevel,

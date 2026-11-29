@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * État complet d'une parcelle en une seule réponse.
  *
- * Rassemble ce qui exigeait auparavant quatre appels distincts — dernier relevé,
+ * Rassemble ce qui exigeait auparavant quatre appels distincts, dernier relevé,
  * dernier diagnostic, alertes ouvertes, indicateurs. Une interface n'a plus à
  * orchestrer ces requêtes ni à en réconcilier les résultats.
  */

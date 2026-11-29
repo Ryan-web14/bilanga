@@ -25,7 +25,7 @@ import java.util.Map;
  * <p><strong>Pourquoi aucun SDK d'opérateur.</strong> Africa's Talking, Twilio
  * et les passerelles locales exposent toutes la même chose : une URL, un corps
  * portant un numéro et un texte, un en-tête d'autorisation. Un client par
- * opérateur reviendrait à réécrire trois fois le même appel HTTP — et à devoir
+ * opérateur reviendrait à réécrire trois fois le même appel HTTP, et à devoir
  * livrer du code pour changer de fournisseur, au moment précis où l'ancien ne
  * marche plus. Ici, changer d'opérateur est une modification de fichier de
  * configuration.
@@ -80,7 +80,7 @@ public class HttpSmsChannel implements NotificationChannel {
         if (recipient == null || recipient.isBlank()) {
             // Ce n'est pas une panne de la passerelle : réessayer n'y changerait
             // rien. L'exception fait basculer la ligne en échec, et le motif dit
-            // où corriger — sur la fiche de l'utilisateur, pas sur le serveur.
+            // où corriger, sur la fiche de l'utilisateur, pas sur le serveur.
             throw new IllegalStateException(
                     "Aucun numéro de téléphone pour cette notification. "
                     + "Renseignez le téléphone du propriétaire de la parcelle.");
@@ -149,7 +149,7 @@ public class HttpSmsChannel implements NotificationChannel {
      *
      * <p>Sujet et corps sont réunis en un seul message : un SMS n'a pas d'objet.
      * Le tout est tronqué, car un message long est facturé plusieurs fois et
-     * arrive parfois découpé dans le désordre — mieux vaut un texte écourté et
+     * arrive parfois découpé dans le désordre, mieux vaut un texte écourté et
      * lisible qu'un texte complet reçu en trois morceaux mélangés.
      */
     private String compose(NotificationOutbox notification) {
@@ -166,7 +166,7 @@ public class HttpSmsChannel implements NotificationChannel {
     /**
      * Met le numéro en forme internationale.
      *
-     * <p>Les numéros sont saisis comme on les dicte — {@code 06 123 45 67} — et
+     * <p>Les numéros sont saisis comme on les dicte, {@code 06 123 45 67}, et
      * aucune passerelle n'accepte cette forme. La conversion est faite ici
      * plutôt qu'à la saisie : imposer le format international au moment de créer
      * un compte ferait échouer des saisies parfaitement valides du point de vue

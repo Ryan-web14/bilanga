@@ -1,19 +1,19 @@
 -- ============================================================
--- V24 — Amorçage des rôles et permissions
+-- V24, Amorçage des rôles et permissions
 --
 -- POURQUOI. Les tables `role`, `permission`, `role_permission` et `role_user`
 -- existent depuis la V1 mais sont restées VIDES. Vérifié en base le 2026-07-30 :
 -- 0 rôle, 0 permission, 0 utilisateur. Conséquences concrètes :
 --
 --   · aucune route @PreAuthorize('SYSTEM:…') ne pouvait réussir ;
---   · `/admin/provisioning/bootstrap-admin` échouait — il attribue ADMIN, et ce
+--   · `/admin/provisioning/bootstrap-admin` échouait, il attribue ADMIN, et ce
 --     rôle n'existait pas ;
 --   · tout compte créé recevait un rôle inexistant.
 --
 -- Le contrôle d'accès était entièrement écrit et entièrement inopérant.
 --
 -- ============================================================
--- CE QUI EST SEMÉ — ET CE QUI A ÉTÉ RETIRÉ
+-- CE QUI EST SEMÉ, ET CE QUI A ÉTÉ RETIRÉ
 -- ============================================================
 --
 -- Le vocabulaire est repris tel quel de `AppPermission` et `SecurityRole`
@@ -23,11 +23,11 @@
 --
 -- ⚠️ RENOMMAGES. Les rôles `STAFF` et `USER`, hérités d'un projet de finance,
 -- ne voulaient rien dire pour une plateforme agricole. Ils deviennent
--- `AGRONOME` et `EXPLOITANT` — des métiers réels, dont les droits découlent.
+-- `AGRONOME` et `EXPLOITANT` : des métiers réels, dont les droits découlent.
 --
 -- ⚠️ SUPPRESSIONS. L'ancien `AdminApiAuthorizationManager` dérivait des
 -- permissions BILLING, PAYMENT, KYC, CASH, BOOKING, DOCUMENT, SUBSCRIPTION,
--- INVENTORY, RESOURCE, REPORT, VISITOR, CRM, SUPPORT, TASK — une trentaine de
+-- INVENTORY, RESOURCE, REPORT, VISITOR, CRM, SUPPORT, TASK, une trentaine de
 -- modules dont AUCUN n'a de route dans Bilanga. Ils ne sont pas semés : semer
 -- une permission sans route derrière donne à lire un modèle de droits qui
 -- n'existe pas, et masque l'absence de celui qui manque vraiment.
@@ -38,13 +38,13 @@
 -- composent : une permission ouvre la route, AccessGuard filtre ce qu'on y voit.
 --
 -- IDEMPOTENCE : tout est en INSERT … WHERE NOT EXISTS. La migration ne remplace
--- jamais un rôle ou une permission qu'un administrateur aurait ajusté depuis —
+-- jamais un rôle ou une permission qu'un administrateur aurait ajusté depuis -
 -- ce serait le meilleur moyen de défaire en silence une décision réfléchie.
 -- ============================================================
 
 
 -- ------------------------------------------------------------
--- 1. Permissions — 36, une par couple (module, action) réellement contrôlé
+-- 1. Permissions, 36, une par couple (module, action) réellement contrôlé
 --
 -- `name` et `module:action` sont volontairement identiques : UserPrincipal
 -- accorde les DEUX comme autorités distinctes. Les faire diverger doublerait le
@@ -105,7 +105,7 @@ WHERE NOT EXISTS (
 
 
 -- ------------------------------------------------------------
--- 2. Rôles — cinq métiers, pas des étiquettes
+-- 2. Rôles, cinq métiers, pas des étiquettes
 -- ------------------------------------------------------------
 INSERT INTO role (name, display_name, description, is_system_role, is_active, version, created_at)
 SELECT v.name, v.display_name, v.description, true, true, 0, now()
@@ -125,7 +125,7 @@ WHERE NOT EXISTS (SELECT 1 FROM role r WHERE r.name = v.name);
 
 
 -- ------------------------------------------------------------
--- 3. SUPER_ADMIN et ADMIN — toutes les permissions
+-- 3. SUPER_ADMIN et ADMIN, toutes les permissions
 --
 -- SUPER_ADMIN les reçoit bien qu'AdminApiAuthorizationManager le laisse passer
 -- sans les vérifier : l'écran d'administration doit pouvoir afficher ses droits,
@@ -142,7 +142,7 @@ WHERE r.name IN ('SUPER_ADMIN', 'ADMIN')
 -- ------------------------------------------------------------
 -- 4. AGRONOME
 --
--- Pilote la base de connaissance — c'est lui qui ajuste les seuils dont dépend
+-- Pilote la base de connaissance, c'est lui qui ajuste les seuils dont dépend
 -- CHAQUE diagnostic, d'où le droit de suppression sur KNOWLEDGE.
 -- Lit les récoltes (le rendement est une donnée agronomique) mais le bilan
 -- économique reste filtré en second par AccessGuard.requireScope(ECONOMIQUE).
@@ -186,7 +186,7 @@ WHERE r.name = 'TECHNICIEN'
 
 
 -- ------------------------------------------------------------
--- 6. EXPLOITANT — rôle par défaut de tout compte créé sans rôle explicite
+-- 6. EXPLOITANT, rôle par défaut de tout compte créé sans rôle explicite
 --
 -- Tout le métier sur SES parcelles, le cloisonnement étant assuré par
 -- AccessGuard. Il LIT la base de connaissance sans pouvoir la modifier : un

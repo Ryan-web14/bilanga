@@ -28,7 +28,7 @@ import java.util.List;
  *
  * <p><strong>Le piège que {@link #id} corrige.</strong> Cette réponse ne portait que
  * {@code userId}, dont le nom laissait croire qu'il allait dans un champ {@code userId} de
- * requête. Il n'y va pas — et comme <em>tous</em> les identifiants sortent en chaînes, rien
+ * requête. Il n'y va pas, et comme <em>tous</em> les identifiants sortent en chaînes, rien
  * ne distinguait visuellement les deux. Le résultat était un 400 « Request body is missing
  * or malformed » qui ne nommait même pas le champ fautif.
  *
@@ -49,7 +49,7 @@ public class CurrentUserResponse {
     private Long id;
 
     /**
-     * Référence lisible — {@code USR-300726-82U3GVS3}.
+     * Référence lisible, {@code USR-300726-82U3GVS3}.
      *
      * <p>Employée dans les <strong>chemins</strong> d'administration. Nom conservé tel
      * quel : le renommer casserait les clients existants.

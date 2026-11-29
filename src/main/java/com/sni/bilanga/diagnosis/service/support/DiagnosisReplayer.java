@@ -30,12 +30,12 @@ import java.util.Objects;
  *
  * <p>La base de connaissance est pilotable par API : un agronome ajuste un seuil
  * d'humidité de 35 à 32 %. Mais rien ne lui disait <em>ce que cela change</em>. Il
- * modifiait, puis attendait le prochain relevé pour voir — sur des conditions
+ * modifiait, puis attendait le prochain relevé pour voir, sur des conditions
  * différentes de celles qui l'avaient interrogé, donc sans réponse à sa question.
  *
  * <p>Le rejeu rend la connaissance <strong>expérimentable</strong> : « qu'aurait
  * dit le système, sur ce relevé précis, si ce seuil avait été à 32 % ? ». Rien n'a
- * eu besoin d'être ajouté — le relevé est en base, le diagnostic aussi, et les
+ * eu besoin d'être ajouté, le relevé est en base, le diagnostic aussi, et les
  * recommandations portent leurs colonnes de traçabilité depuis la V9.
  *
  * <h2>Trois limites, toutes assumées et dites</h2>
@@ -43,12 +43,12 @@ import java.util.Objects;
  * <p><strong>1. Rien n'est écrit.</strong> Aucun diagnostic, aucune
  * recommandation, aucune alerte. Une simulation qui laisserait des traces
  * polluerait l'historique de la parcelle avec des situations qui n'ont pas eu lieu
- * — puis les compterait dans le taux de suivi des conseils, faussant précisément
+ * puis les compterait dans le taux de suivi des conseils, faussant précisément
  * l'indicateur qui sert à réviser les règles.
  *
  * <p><strong>2. Le modèle d'image n'est pas rappelé.</strong> Sur un diagnostic
  * {@code IMAGE}, la photo n'est pas conservée. Le rejeu part donc du résultat
- * retenu à l'époque et rejoue les <em>moteurs</em> sur le relevé — c'est la moitié
+ * retenu à l'époque et rejoue les <em>moteurs</em> sur le relevé, c'est la moitié
  * du pipeline qui dépend de la base de connaissance, donc exactement celle qu'on
  * cherche à éprouver. Rappeler le modèle donnerait de surcroît la réponse
  * d'aujourd'hui d'un réseau qui a peut-être été réentraîné, ce qui mêlerait deux
@@ -87,7 +87,7 @@ public class DiagnosisReplayer {
      * @param diagnostic      diagnostic d'origine, relu en base
      * @param original        recommandations telles qu'elles ont été émises
      * @param irrigationPlot  parcelle, pour que l'adaptation à l'irrigation
-     *                        s'applique aussi au rejeu — sans quoi la comparaison
+     *                        s'applique aussi au rejeu, sans quoi la comparaison
      *                        opposerait un conseil adapté à un conseil brut, et
      *                        l'écart mesurerait l'adaptation plutôt que la
      *                        connaissance
@@ -138,12 +138,12 @@ public class DiagnosisReplayer {
      * près, chacune motivée :
      *
      * <ul>
-     *   <li><strong>pas de météo</strong> — elle interrogerait le fournisseur pour
+     *   <li><strong>pas de météo</strong>, elle interrogerait le fournisseur pour
      *       les prévisions d'<em>aujourd'hui</em>, sans rapport avec le relevé
      *       rejoué. L'écart mesurerait le ciel, pas la connaissance ;</li>
-     *   <li><strong>pas de voisinage</strong> — même raison : l'état des parcelles
+     *   <li><strong>pas de voisinage</strong>, même raison : l'état des parcelles
      *       voisines a changé depuis ;</li>
-     *   <li><strong>pas d'alerte</strong> — un rejeu ne notifie personne.</li>
+     *   <li><strong>pas d'alerte</strong>, un rejeu ne notifie personne.</li>
      * </ul>
      *
      * <p>Ne restent que les moteurs déterministes sur le relevé enregistré : ceux
@@ -172,7 +172,7 @@ public class DiagnosisReplayer {
      * On ne rappelle pas le microservice d'inférence pour la reconstituer, et ce n'est
      * pas une facilité :
      * <ul>
-     *   <li>ce serait un appel réseau sur un chemin de <em>lecture</em> — la seule
+     *   <li>ce serait un appel réseau sur un chemin de <em>lecture</em>, la seule
      *       route en lecture seule du projet capable de rendre 503 parce qu'un service
      *       tiers est tombé ;</li>
      *   <li>le modèle a pu être réentraîné depuis, ce qui mêlerait deux variables à
@@ -183,7 +183,7 @@ public class DiagnosisReplayer {
      * Restent les cinq moteurs agronomiques déterministes, et l'appelant le dit dans
      * sa {@code limitation}.
      *
-     * @param plot     parcelle, nécessaire à {@code adaptToPlot} — un conseil
+     * @param plot     parcelle, nécessaire à {@code adaptToPlot}, un conseil
      *                 d'irrigation sur parcelle pluviale doit être reformulé des deux
      *                 côtés de la comparaison, sinon l'écart mesure l'adaptation et
      *                 non la connaissance
@@ -202,7 +202,7 @@ public class DiagnosisReplayer {
         // Le stade n'est PAS recalculé pour aujourd'hui : ce serait comparer un
         // diagnostic pris en floraison à des seuils de maturation, et l'écart
         // mesurerait le temps écoulé plutôt que la connaissance. Faute de stade
-        // historisé, on laisse null — CropRequirementResolver retombe alors sur les
+        // historisé, on laisse null, CropRequirementResolver retombe alors sur les
         // seuils généraux de la culture, identiques des deux côtés de la comparaison.
         String growthStage = null;
 
@@ -213,7 +213,7 @@ public class DiagnosisReplayer {
 
         // La voie « maladie » ou la voie « catégorie », selon la chaîne d'origine :
         // rejouer l'autre comparerait deux pipelines différents. Sans conclusion
-        // d'époque, aucune des deux n'est jouable — voir la javadoc.
+        // d'époque, aucune des deux n'est jouable, voir la javadoc.
         if (result != null) {
             if ("IMAGE".equalsIgnoreCase(source)) {
                 items.addAll(knowledgeService.recommendForDisease(result, cropName, reading));
@@ -368,8 +368,8 @@ public class DiagnosisReplayer {
     }
 
     /**
-     * Clé d'identité d'un conseil. {@code type} seul ne suffit pas — un diagnostic
-     * porte plusieurs conseils agronomiques — et le champ de mesure les départage.
+     * Clé d'identité d'un conseil. {@code type} seul ne suffit pas, un diagnostic
+     * porte plusieurs conseils agronomiques, et le champ de mesure les départage.
      */
     private Map<String, DiagnosisReplay.Snapshot.Line> index(
             List<DiagnosisReplay.Snapshot.Line> lines) {

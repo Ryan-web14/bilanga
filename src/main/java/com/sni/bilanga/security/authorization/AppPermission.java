@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Vocabulaire des permissions de Bilanga — source unique de vérité.
+ * Vocabulaire des permissions de Bilanga, source unique de vérité.
  *
  * <p><strong>Pourquoi cette énumération existe.</strong> Les permissions étaient
  * des chaînes libres, répétées dans trois endroits sans lien : les
  * {@code @PreAuthorize} des contrôleurs, la table de correspondance de
  * {@link AdminApiAuthorizationManager}, et les lignes semées en base. Rien ne
- * garantissait qu'elles coïncident — et de fait, la base était vide pendant que
+ * garantissait qu'elles coïncident, et de fait, la base était vide pendant que
  * le code exigeait {@code SYSTEM:USERS}. Le contrôle d'accès était écrit et
  * entièrement inopérant.
  *
@@ -20,7 +20,7 @@ import java.util.Locale;
  *
  * <p><strong>Ce qui a disparu.</strong> {@code BILLING}, {@code PAYMENT},
  * {@code KYC}, {@code CASH}, {@code BOOKING}, {@code DOCUMENT},
- * {@code SUBSCRIPTION}, {@code INVENTORY}, {@code VISITOR}, {@code CRM} — une
+ * {@code SUBSCRIPTION}, {@code INVENTORY}, {@code VISITOR}, {@code CRM}, une
  * trentaine de permissions héritées d'un projet de finance. Aucune route de
  * Bilanga ne leur correspondait. Les conserver donnait à lire un modèle de
  * droits qui n'existait pas, et masquait l'absence de celui qui manquait

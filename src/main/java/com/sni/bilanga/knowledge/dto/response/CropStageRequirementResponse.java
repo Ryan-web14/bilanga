@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
  * Infléchissement des exigences pour un stade donné.
  *
  * Les bornes nulles ne sont pas des oublis : elles signifient « pas d'écart au
- * seuil général de la culture » — c'est le principe de la table, qui ne porte
+ * seuil général de la culture », c'est le principe de la table, qui ne porte
  * que les différences.
  */
 @AllArgsConstructor
