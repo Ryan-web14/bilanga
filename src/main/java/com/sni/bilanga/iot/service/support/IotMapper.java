@@ -43,7 +43,7 @@ public class IotMapper {
 
     /**
      * Âge du dernier contact, calculé ici pour que chaque client n'ait pas à
-     * refaire la soustraction — et à se tromper de fuseau en la faisant.
+     * refaire la soustraction, et à se tromper de fuseau en la faisant.
      */
     private Long minutesSince(Instant lastSeenAt) {
         return lastSeenAt == null

@@ -14,7 +14,7 @@ import tools.jackson.databind.ser.std.StdSerializer;
  * <p>Mais elle attrapait aussi les compteurs, qui n'ont rien à craindre de la
  * précision : le client recevait {@code "totalElements": "42"} et devait convertir
  * avant tout calcul. Cette annotation rétablit le type naturel là où c'est
- * pertinent, sans affaiblir la protection des identifiants — se tromper ici
+ * pertinent, sans affaiblir la protection des identifiants, se tromper ici
  * donne une chaîne inutile, jamais une valeur fausse.
  */
 public class CounterSerializer extends StdSerializer<Long> {

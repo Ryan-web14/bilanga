@@ -14,7 +14,7 @@ import java.util.List;
  * <h2>Pourquoi cela n'existait pas, alors que tout était calculé</h2>
  *
  * <p>{@code GrowthStageResolver.stageTimeline} reconstitue depuis toujours la date
- * de début de <strong>chaque</strong> stade, passés comme à venir — c'est une
+ * de début de <strong>chaque</strong> stade, passés comme à venir, c'est une
  * fonction déterministe de la date de plantation et de la durée du cycle. Mais
  * deux consommateurs seulement s'en servaient, et tous deux ne regardaient que le
  * passé : la chronologie de la parcelle, qui écarte explicitement les stades
@@ -24,7 +24,7 @@ import java.util.List;
  * dans neuf jours et ne le disait à personne. Or c'est précisément l'information
  * qui permet d'agir <strong>avant</strong> : un traitement préventif se pose à
  * l'entrée en floraison, pas quand la maladie est détectée. Le reste du système est
- * réactif par construction — il constate une mesure, un symptôme, un écart. Cette
+ * réactif par construction, il constate une mesure, un symptôme, un écart. Cette
  * vue est la seule qui annonce.
  *
  * <p>C'est donc du travail de restitution, non de moteur : aucun calcul nouveau,
@@ -35,7 +35,7 @@ import java.util.List;
  * <p>Ces dates sont des <strong>projections</strong>, issues de proportions de
  * cycle indicatives. Une levée lente, une sécheresse, une variété mal identifiée
  * les décalent toutes. Affichées sans réserve, elles seraient lues comme un
- * calendrier agronomique établi — et un exploitant qui prépare un traitement pour
+ * calendrier agronomique établi, et un exploitant qui prépare un traitement pour
  * une date fausse perd le produit et la fenêtre.
  */
 @AllArgsConstructor
@@ -64,7 +64,7 @@ public class CropCalendar {
 
     /**
      * Jours restants avant la récolte attendue. <strong>Négatif si le terme est
-     * dépassé</strong> — c'est le cas à mettre en avant, pas à masquer.
+     * dépassé</strong>, c'est le cas à mettre en avant, pas à masquer.
      */
     private Integer daysToHarvest;
 

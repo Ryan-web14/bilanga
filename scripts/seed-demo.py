@@ -2,7 +2,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Peuplement de démonstration — Bilanga.
+Peuplement de démonstration, Bilanga.
 
     python scripts/seed-demo.py --host https://bilanga-c65c6649bf37.herokuapp.com
 
@@ -11,7 +11,7 @@ Pourquoi un script d'API et non un script SQL
 La moitié de ce qui donne vie au logiciel n'est PAS saisissable : diagnostics,
 recommandations, alertes, verdicts de santé de sonde, stades recalculés, codes
 de parcelle. Ce sont des produits du pipeline. Des `INSERT` directs donneraient
-des courbes et un système muet — le contraire d'une démonstration.
+des courbes et un système muet, le contraire d'une démonstration.
 
 Tout passe donc par l'API, dans l'ordre où le système l'attend, et c'est
 l'ingestion des relevés qui fabrique le reste.
@@ -19,7 +19,7 @@ l'ingestion des relevés qui fabrique le reste.
 Rejouable
 ---------
 Chaque objet est cherché par son nom (ou son identifiant technique) avant d'être
-créé. Relancer le script ne duplique rien — sauf les relevés, qui sont des faits
+créé. Relancer le script ne duplique rien, sauf les relevés, qui sont des faits
 horodatés et non des entités nommées : passez --skip-readings pour les éviter.
 """
 
@@ -107,11 +107,11 @@ def login():
     if not d or not d.get("accessToken"):
         sys.exit("Connexion impossible. Le compte d'amorçage existe-t-il ?")
     TOKEN = d["accessToken"]
-    print(f"  ✓ connecté — {ADMIN_EMAIL}")
+    print(f"  ✓ connecté, {ADMIN_EMAIL}")
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 1 — comptes
+#  Phase 1, comptes
 # ══════════════════════════════════════════════════════════════════════════
 
 PEOPLE = [
@@ -129,7 +129,7 @@ def seed_users():
     for email, first, last, phone, role in PEOPLE:
         if email in existing:
             out[email] = existing[email]
-            print(f"  · {email} — déjà présent")
+            print(f"  · {email}, déjà présent")
             continue
         created = call("POST", "/admin/users", {
             "email": email, "firstname": first, "lastname": last, "phone": phone,
@@ -138,12 +138,12 @@ def seed_users():
         })
         if created:
             out[email] = created
-            print(f"  ✓ {email} ({role}) — mot de passe Bilanga@Demo2026")
+            print(f"  ✓ {email} ({role}), mot de passe Bilanga@Demo2026")
     return out
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 2 — organisation
+#  Phase 2, organisation
 # ══════════════════════════════════════════════════════════════════════════
 
 def seed_organization(users):
@@ -158,7 +158,7 @@ def seed_organization(users):
             "location": "Makotipoko, Plateaux",
             "contactPhone": "066998877",
         })
-    print(f"  ✓ coopérative {coop['id'] if coop else '—'}")
+    print(f"  ✓ coopérative {coop['id'] if coop else '-'}")
 
     farms = page("/admin/farms?size=50")
     farm = next((f for f in farms if f["name"] == "Exploitation Bilanga Nord"), None)
@@ -170,7 +170,7 @@ def seed_organization(users):
             "location": "Makotipoko",
             "contactPhone": "066334455",
         })
-    print(f"  ✓ exploitation {farm['id'] if farm else '—'}")
+    print(f"  ✓ exploitation {farm['id'] if farm else '-'}")
 
     if farm:
         for email, role in [("agronome@bilanga.cg", "CONSEILLER"),
@@ -185,7 +185,7 @@ def seed_organization(users):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 3 — parcelles
+#  Phase 3, parcelles
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Chaque parcelle a une raison d'être. Sans ces quatre profils, la moitié des
@@ -195,13 +195,13 @@ def seed_organization(users):
 #   · une parcelle sans coordonnées                 → dégradation propre (ni météo, ni voisinage)
 
 PLOTS = [
-    dict(key="nordest", name="Parcelle Nord-Est", location="Makotipoko — plateau",
+    dict(key="nordest", name="Parcelle Nord-Est", location="Makotipoko, plateau",
          latitude=-2.7832, longitude=15.4211, altitude=320.0,
          soilType="ARGILEUX", irrigationType="GOUTTE_A_GOUTTE", area=1.5),
-    dict(key="nord", name="Parcelle Nord", location="Makotipoko — bas-fond",
+    dict(key="nord", name="Parcelle Nord", location="Makotipoko, bas-fond",
          latitude=-2.7901, longitude=15.4180, altitude=305.0,
          soilType="LIMONEUX", irrigationType="PLUVIAL", area=1.2),
-    dict(key="sud", name="Parcelle Sud", location="Makotipoko — versant sud",
+    dict(key="sud", name="Parcelle Sud", location="Makotipoko, versant sud",
          latitude=-2.7935, longitude=15.4260, altitude=298.0,
          soilType="LIMONEUX", irrigationType="ASPERSION", area=0.9),
     dict(key="est", name="Parcelle Est", location="Piste de Ngabé",
@@ -224,17 +224,17 @@ def seed_plots(users, farm):
         if found:
             # PUT partiel : les champs omis sont préservés depuis la correction.
             plot = call("PUT", f"/plots/{found['id']}", body) or found
-            print(f"  · {spec['name']} — mise à jour ({plot.get('plotCode')})")
+            print(f"  · {spec['name']}, mise à jour ({plot.get('plotCode')})")
         else:
             plot = call("POST", "/plots", body)
-            print(f"  ✓ {spec['name']} — {plot.get('plotCode') if plot else 'échec'}")
+            print(f"  ✓ {spec['name']}, {plot.get('plotCode') if plot else 'échec'}")
         if plot:
             out[spec["key"]] = plot
     return out
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 4 — cultures
+#  Phase 4, cultures
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Deux générations par parcelle là où c'est utile : une campagne CLOSE (avec son
@@ -302,7 +302,7 @@ def seed_past_campaigns(plots):
         done = [c for c in existing
                 if c.get("status") == "TERMINEE" and c.get("closureReason")]
         if done:
-            print(f"  · {plot['name']} — campagne {spec['variety']} déjà close")
+            print(f"  · {plot['name']}, campagne {spec['variety']} déjà close")
             continue
 
         body = {
@@ -324,7 +324,7 @@ def seed_past_campaigns(plots):
                 "plotId": plot["id"], "cropId": crop["id"], "type": typ,
                 "product": product, "dose": dose, "unit": unit,
                 "cost": cost, "performedAt": _instant(when),
-                "note": "Campagne précédente — saisie rétrospective.",
+                "note": "Campagne précédente, saisie rétrospective.",
             }, quiet=True)
 
         for qty, unit, quality, when, price in spec["harvests"]:
@@ -339,10 +339,10 @@ def seed_past_campaigns(plots):
             "note": spec["note"],
         })
         if closed:
-            print(f"  ✓ {plot['name']} — {spec['variety']} close "
+            print(f"  ✓ {plot['name']}, {spec['variety']} close "
                   f"({spec['reason']}) · bilan figé")
         else:
-            print(f"  ✗ {plot['name']} — clôture refusée. La campagne reste EN_COURS "
+            print(f"  ✗ {plot['name']}, clôture refusée. La campagne reste EN_COURS "
                   f"et sera recyclée en campagne courante ; relancez après correction.")
 
 
@@ -363,11 +363,11 @@ def seed_current_crops(plots):
                   if c.get("status") == "EN_COURS"]
         if active:
             crop = call("PUT", f"/crops/{active[0]['id']}", body) or active[0]
-            print(f"  · {plot['name']} — {crop.get('cropName')} recalée "
+            print(f"  · {plot['name']}, {crop.get('cropName')} recalée "
                   f"({crop.get('growthStage')})")
         else:
             crop = call("POST", "/crops", body)
-            print(f"  ✓ {plot['name']} — {spec['cropName']} "
+            print(f"  ✓ {plot['name']}, {spec['cropName']} "
                   f"({crop.get('growthStage') if crop else 'échec'})")
         if crop:
             out[spec["plot"]] = crop
@@ -375,7 +375,7 @@ def seed_current_crops(plots):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 5 — boîtiers et sondes
+#  Phase 5, boîtiers et sondes
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Deux boîtiers sur une même parcelle ne sont pas un luxe : sans voisin,
@@ -417,12 +417,12 @@ def seed_devices(plots):
             call("POST", "/sensors",
                  {"deviceId": device["id"], "sensorType": t, "status": "ACTIVE"},
                  quiet=True)
-        print(f"  ✓ {tech} sur {plot['name']} — {len(SENSOR_TYPES)} sondes")
+        print(f"  ✓ {tech} sur {plot['name']}, {len(SENSOR_TYPES)} sondes")
     return out
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 6 — la série historique  (le levier n°1)
+#  Phase 6, la série historique  (le levier n°1)
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Sans profondeur temporelle, six fonctions sont vides : courbes, projection de
@@ -434,7 +434,7 @@ def seed_devices(plots):
 # à régresser.
 
 def daylight(hour):
-    """Luminosité en lux — cloche diurne, nulle la nuit."""
+    """Luminosité en lux, cloche diurne, nulle la nuit."""
     if hour < 6 or hour > 18:
         return 0.0
     return round(26000 * math.sin(math.pi * (hour - 6) / 12), 0)
@@ -470,7 +470,7 @@ def jitter(v, amp):
 
 
 # ── Nord-Est : la parcelle vedette. Assèchement progressif jusqu'au stress
-#    hydrique, puis remontée de l'humidité de l'air en fin de série — les deux
+#    hydrique, puis remontée de l'humidité de l'air en fin de série, les deux
 #    conditions du mildiou. C'est elle qui porte la démonstration.
 def shape_nordest(p, hour):
     hum_sol = 58 - 36 * (p ** 2.1)                       # 58 % → 22 %
@@ -502,7 +502,7 @@ def shape_nordest_peer(p, hour):
 
 
 # ── Nord : parcelle PLUVIAL en stress hydrique. On ne peut pas lui dire
-#    « irriguez » — c'est là que l'IrrigationAdapter reformule.
+#    « irriguez », c'est là que l'IrrigationAdapter reformule.
 def shape_nord(p, hour):
     return {
         "temperature": air_temp(hour, 23.0, 10.0),
@@ -538,7 +538,7 @@ def shape_sud(p, hour):
 
 
 # ── Est : manioc, sol sableux, carence azotée franche. Aucune coordonnée : ni
-#    météo ni voisinage — et le système doit le dire plutôt que de le taire.
+#    météo ni voisinage, et le système doit le dire plutôt que de le taire.
 def shape_est(p, hour):
     return {
         "temperature": air_temp(hour, 24.0, 8.0),
@@ -569,7 +569,7 @@ def send_readings(readings, label, batch=25):
                     print(f"      ! {f.get('errorCode')} : {f.get('message')}")
         print(f"    … {label} {min(i + batch, len(readings))}/{len(readings)}",
               end="\r", flush=True)
-    print(f"  ✓ {label} — {ok} relevés, {diagnosed} diagnostics" + " " * 20)
+    print(f"  ✓ {label}, {ok} relevés, {diagnosed} diagnostics" + " " * 20)
     return diagnosed
 
 
@@ -614,7 +614,7 @@ def seed_readings():
 
     # ── La sonde figée. Six relevés strictement identiques : une mesure physique
     #    varie toujours au moins sur sa dernière décimale, six fois de suite n'est
-    #    plus un phénomène naturel. La valeur choisie est PLAUSIBLE — c'est
+    #    plus un phénomène naturel. La valeur choisie est PLAUSIBLE, c'est
     #    précisément le cas dangereux, et la raison d'être de cette règle.
     #    ⚠️ Les relevés figés doivent tenir dans la FENÊTRE d'analyse (12 h par
     #    défaut) : six valeurs identiques étalées sur quatre jours n'en laissent que
@@ -634,7 +634,7 @@ def seed_readings():
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 7 — interventions, récoltes, observations
+#  Phase 7, interventions, récoltes, observations
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Les dates sont choisies pour que /interventions/{id}/effect ait 48 h de
@@ -675,7 +675,7 @@ def seed_interventions(plots, crops, users):
 
         created = call("POST", "/interventions", body, quiet=True)
         if created:
-            print(f"  ✓ {plot['name']} — {typ}"
+            print(f"  ✓ {plot['name']}, {typ}"
                   + (" · conseil marqué APPLIQUEE" if body.get("recommendationId") else ""))
 
 
@@ -695,7 +695,7 @@ def seed_harvests(plots, crops):
             "note": "Pesée au champ.",
         }, quiet=True)
         if r:
-            print(f"  ✓ {plot['name']} — {qty} {unit} à {price} XAF")
+            print(f"  ✓ {plot['name']}, {qty} {unit} à {price} XAF")
 
 
 def seed_observations(plots, users):
@@ -715,11 +715,11 @@ def seed_observations(plots, users):
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 8 — itinéraire technique
+#  Phase 8, itinéraire technique
 # ══════════════════════════════════════════════════════════════════════════
 #
 # Le terme qui manquait : le système savait ce qui a été FAIT et ce qu'il
-# CONSEILLE, jamais ce qui était PRÉVU. Les opérations sont datées en J+n —
+# CONSEILLE, jamais ce qui était PRÉVU. Les opérations sont datées en J+n -
 # la seule forme qui survive au clonage.
 
 ITINERARY = [
@@ -739,7 +739,7 @@ def seed_itinerary(crops):
         return
     print("\n▸ Itinéraire technique (Parcelle Nord-Est)")
     if page(f"/crops/{crop['id']}/itinerary"):
-        pass  # la route rend un objet, pas une liste — on tente et on ignore les doublons
+        pass  # la route rend un objet, pas une liste, on tente et on ignore les doublons
     made = 0
     for typ, label, jn, stage, product, dose, unit, cost in ITINERARY:
         body = {"type": typ, "label": label, "daysAfterPlanting": jn,
@@ -747,12 +747,12 @@ def seed_itinerary(crops):
                 "unit": unit, "estimatedCost": cost}
         if call("POST", f"/crops/{crop['id']}/itinerary", body, quiet=True):
             made += 1
-    print(f"  ✓ {made} opérations planifiées — le rapprochement avec les "
+    print(f"  ✓ {made} opérations planifiées, le rapprochement avec les "
           f"interventions réelles se calcule à la lecture")
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  Phase 9 — acheminement des notifications
+#  Phase 9, acheminement des notifications
 # ══════════════════════════════════════════════════════════════════════════
 
 def seed_preferences():
@@ -762,7 +762,7 @@ def seed_preferences():
         "quietFromHour": 22, "quietToHour": 6,
     }, quiet=True)
     if r:
-        print(f"  ✓ canaux {r.get('channels')} — disponibles : {r.get('availableChannels')}")
+        print(f"  ✓ canaux {r.get('channels')}, disponibles : {r.get('availableChannels')}")
 
 
 # ══════════════════════════════════════════════════════════════════════════

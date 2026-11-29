@@ -15,7 +15,7 @@ import java.time.LocalDate;
  * Relancer une campagne sur le modèle d'une précédente.
  *
  * <p><strong>Le geste que cela remplace.</strong> Ressaisir une campagne identique à
- * celle de l'an dernier — même culture, même variété, même densité, même itinéraire —
+ * celle de l'an dernier, même culture, même variété, même densité, même itinéraire -
  * demandait de retrouver l'ancienne fiche et de recopier une dizaine de champs, plus
  * autant de lignes d'itinéraire. Chaque recopie est une occasion de se tromper, et une
  * densité mal reportée fausse le rendement à l'hectare pour toute la campagne.
@@ -33,7 +33,7 @@ public class CropCloneRequest {
      * Parcelle d'accueil. Omise, la campagne est relancée sur <strong>la même</strong>.
      *
      * <p>La renseigner permet de reporter un itinéraire éprouvé d'une parcelle à une
-     * autre — le cas le plus utile après la reconduction à l'identique.
+     * autre, le cas le plus utile après la reconduction à l'identique.
      */
     private Long plotId;
 
@@ -48,7 +48,7 @@ public class CropCloneRequest {
      * Lot de semence de la <strong>nouvelle</strong> campagne.
      *
      * <p>Jamais repris de la source : un lot est consommé, et le reporter serait un
-     * mensonge de traçabilité — exactement le champ dont on a besoin le jour où l'on
+     * mensonge de traçabilité, exactement le champ dont on a besoin le jour où l'on
      * cherche l'origine d'un problème de levée.
      */
     @Size(max = 100)

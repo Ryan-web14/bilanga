@@ -53,7 +53,7 @@ public class Crop {
      * <p>C'est ce qui permet de <strong>déduire</strong> le stade courant depuis
      * la date de plantation, au lieu d'attendre qu'on le saisisse. Sans elle,
      * {@code growthStage} se périme en silence et l'ensemble du moteur
-     * agronomique raisonne sur un stade faux — en croyant l'inverse.
+     * agronomique raisonne sur un stade faux, en croyant l'inverse.
      */
     @Column(name = "cycle_duration_days")
     private Integer cycleDurationDays;
@@ -101,7 +101,7 @@ public class Crop {
      *
      * <p>À ne pas confondre avec {@code expectedHarvestDate}, qui est un
      * <em>objectif</em> calculé par {@code GrowthStageResolver}. Les mêler ferait
-     * passer une prévision pour un constat — et c'est précisément l'écart entre les
+     * passer une prévision pour un constat, et c'est précisément l'écart entre les
      * deux qui dit si la campagne a tenu son calendrier.
      *
      * <p>{@code null} sur les cycles clos avant la V28 : l'information n'a jamais
@@ -129,8 +129,8 @@ public class Crop {
      *
      * <p><strong>Ceci amende le contrat « rien n'est stocké » de
      * {@code MarginCalculator}, il ne le viole pas.</strong> Le raisonnement de ce
-     * contrat — « un total en cache diverge dès la première correction de saisie, et
-     * personne ne sait plus lequel croire » — reste vrai, et c'est pourquoi trois
+     * contrat, « un total en cache diverge dès la première correction de saisie, et
+     * personne ne sait plus lequel croire », reste vrai, et c'est pourquoi trois
      * conditions le préservent : ce champ n'est jamais rafraîchi (aucune route ne le
      * permet), il est daté par {@code closedAt}, et la route vivante subsiste.
      *

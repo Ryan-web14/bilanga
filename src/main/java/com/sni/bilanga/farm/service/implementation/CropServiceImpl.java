@@ -141,7 +141,7 @@ public class CropServiceImpl implements CropService {
         //
         // Ce service écrasait auparavant tous les champs inconditionnellement. Un
         // client qui n'envoyait que la variété effaçait donc la surface plantée, la
-        // densité, le lot de semence et la date de plantation — silencieusement.
+        // densité, le lot de semence et la date de plantation, silencieusement.
         //
         // La conséquence n'était pas cosmétique : plantedArea conditionne
         // yieldPerHectare et marginPerHectare, les deux seuls chiffres comparables
@@ -149,7 +149,7 @@ public class CropServiceImpl implements CropService {
         // de la cause.
         //
         // Effacer reste possible, mais se demande désormais explicitement par
-        // clearFields — sans quoi on aurait troqué une perte silencieuse contre une
+        // clearFields, sans quoi on aurait troqué une perte silencieuse contre une
         // donnée indélébile.
         updateMerger.apply(crop, request);
 
@@ -168,7 +168,7 @@ public class CropServiceImpl implements CropService {
      * Calendrier cultural : les stades franchis et ceux <strong>à venir</strong>.
      *
      * <p><strong>Aucun calcul nouveau.</strong> {@code stageTimeline} reconstitue
-     * depuis toujours la date de début de chaque phase, futures comprises — c'est
+     * depuis toujours la date de début de chaque phase, futures comprises, c'est
      * une fonction déterministe de la plantation et de la durée du cycle. Mais ses
      * deux seuls consommateurs ne regardaient que le passé : la chronologie de la
      * parcelle, qui écarte explicitement les stades à venir pour ne pas mêler le
@@ -178,7 +178,7 @@ public class CropServiceImpl implements CropService {
      * jours et ne le disait à personne. Or c'est l'information qui permet d'agir
      * <strong>avant</strong> : un traitement préventif se pose à l'entrée en
      * floraison, pas quand la maladie est détectée. Tout le reste du système est
-     * réactif par construction — il constate une mesure, un symptôme, un écart.
+     * réactif par construction, il constate une mesure, un symptôme, un écart.
      * Cette vue est la seule qui annonce.
      */
     @Override
@@ -259,7 +259,7 @@ public class CropServiceImpl implements CropService {
      * <p>Ces dates sont des projections issues de proportions de cycle
      * <em>indicatives</em>. Une levée lente, une sécheresse ou une variété mal
      * identifiée les décalent toutes. Affichées sans réserve, elles seraient lues
-     * comme un calendrier agronomique établi — et un exploitant qui prépare un
+     * comme un calendrier agronomique établi, et un exploitant qui prépare un
      * traitement pour une date fausse perd le produit et la fenêtre.
      */
     private static final String CALENDAR_LIMITATION =
@@ -294,8 +294,8 @@ public class CropServiceImpl implements CropService {
      * continuer de fonctionner. La clôture riche s'ajoute à côté, elle ne remplace pas.
      *
      * <p>Conséquence assumée : une campagne fermée par ici n'a ni date de fin réelle, ni
-     * motif, ni bilan figé. Ces {@code null} <em>sont</em> l'information — « close avant
-     * que le système ne demande un motif » — et c'est pourquoi la V28 ne pose aucune
+     * motif, ni bilan figé. Ces {@code null} <em>sont</em> l'information, « close avant
+     * que le système ne demande un motif », et c'est pourquoi la V28 ne pose aucune
      * contrainte les rendant obligatoires.
      */
     @Override
@@ -319,7 +319,7 @@ public class CropServiceImpl implements CropService {
      * accompagné du bilan recalculé et de leur écart expliqué. L'écart devient le signal
      * d'audit, au lieu d'être une ambiguïté sur « lequel croire ».
      *
-     * <p>Les bornes du bilan sont naturelles ici — de la plantation à la fin réelle — là
+     * <p>Les bornes du bilan sont naturelles ici, de la plantation à la fin réelle, là
      * où la route économique générique applique des bornes par défaut.
      */
     @Override
@@ -340,7 +340,7 @@ public class CropServiceImpl implements CropService {
         crop.setClosedBy(currentUserOrNull());
 
         // Figé AVANT le save : le bilan porte sur la campagne telle qu'elle s'achève,
-        // et MarginCalculator est pur — il ne dépend pas de l'état persisté du cycle.
+        // et MarginCalculator est pur, il ne dépend pas de l'état persisté du cycle.
         PlotEconomics economics = marginCalculator.compute(
                 crop.getPlot(), crop, startOf(crop), endDate);
         crop.setEconomicsSnapshot(economicsFreezer.freeze(economics));
@@ -408,7 +408,7 @@ public class CropServiceImpl implements CropService {
      * L'histoire agronomique d'une parcelle : les campagnes qui s'y sont succédé.
      *
      * <p><strong>Aucune migration.</strong> {@code idx_crops_plot_status_date} existe
-     * depuis la V5, et tout — intervalles de sol nu, monoculture, précédent cultural —
+     * depuis la V5, et tout, intervalles de sol nu, monoculture, précédent cultural -
      * se dérive de l'ordre des dates de plantation. C'est aussi pourquoi aucune colonne
      * {@code previous_crop_id} n'est stockée : un pointeur se périme dès qu'on corrige
      * une date, le tri non.
@@ -486,7 +486,7 @@ public class CropServiceImpl implements CropService {
     }
 
     // ============================================================
-    // Clôture — interne
+    // Clôture, interne
     // ============================================================
 
     private static final String CLOSURE_LIMITATION =
@@ -508,7 +508,7 @@ public class CropServiceImpl implements CropService {
 
     /**
      * Écart entre la fin réelle et la fin prévue, en jours. Négatif si la campagne
-     * s'est achevée en avance — le cas d'une récolte anticipée.
+     * s'est achevée en avance, le cas d'une récolte anticipée.
      */
     private Integer daysVersusExpected(Crop crop) {
         if (crop.getActualEndDate() == null || crop.getExpectedHarvestDate() == null) {
@@ -528,7 +528,7 @@ public class CropServiceImpl implements CropService {
         try {
             return actorProvider.principal() == null ? null : actorProvider.principal().getUser();
         } catch (RuntimeException noPrincipal) {
-            // Une clôture depuis un contexte non authentifié — script, tâche — ne doit
+            // Une clôture depuis un contexte non authentifié, script, tâche, ne doit
             // pas échouer faute d'auteur : le journal portera l'acteur SYSTEM.
             return null;
         }
@@ -567,7 +567,7 @@ public class CropServiceImpl implements CropService {
      *
      * <p>La durée du cycle et la date de récolte se calculent depuis la culture
      * et la date de plantation ; le stade initial aussi. Les faire saisir
-     * reviendrait à demander à l'exploitant ce que la machine sait déjà — et
+     * reviendrait à demander à l'exploitant ce que la machine sait déjà, et
      * chaque champ saisi est un champ qui peut être faux.
      */
     private Crop deriveCycle(Crop crop) {
@@ -617,7 +617,7 @@ public class CropServiceImpl implements CropService {
         // utilisateur un changement qui n'est pas le sien.
         //
         // Volume borné : isStale compare le stade calculé au stade stocké, et le calcul
-        // est déterministe — la bascule a lieu au plus une fois par stade, soit quatre
+        // est déterministe, la bascule a lieu au plus une fois par stade, soit quatre
         // ou cinq entrées par campagne, non une par diagnostic.
         journalWriter.recordStageRefresh(saved, previousStage);
 
@@ -672,7 +672,7 @@ public class CropServiceImpl implements CropService {
     /**
      * Mise à jour d'une opération prévue.
      *
-     * <p>Remplacement complet, et non fusion partielle — à l'inverse de
+     * <p>Remplacement complet, et non fusion partielle, à l'inverse de
      * {@link #update(Long, CropRequest)}. La raison est le volume : une ligne
      * d'itinéraire porte huit champs facultatifs qu'un formulaire rend d'un bloc, et une
      * sémantique partielle y rendrait l'effacement d'une dose impossible sans un
@@ -708,7 +708,7 @@ public class CropServiceImpl implements CropService {
      * Suppression <strong>réelle</strong>, comme pour les interventions et les récoltes.
      *
      * <p>Une opération planifiée par erreur fausse le coût prévisionnel et le taux de
-     * réalisation — les deux chiffres qui sont la raison d'être de l'itinéraire.
+     * réalisation, les deux chiffres qui sont la raison d'être de l'itinéraire.
      * L'archiver reviendrait à conserver une erreur dans un calcul.
      */
     @Override
@@ -722,7 +722,7 @@ public class CropServiceImpl implements CropService {
      * Confirme à la main qu'une intervention satisfait une opération prévue.
      *
      * <p>Seul chemin par lequel un rapprochement s'écrit. {@code interventionId} nul
-     * défait la confirmation et rend l'opération à l'inférence — sans quoi une erreur de
+     * défait la confirmation et rend l'opération à l'inférence, sans quoi une erreur de
      * saisie serait définitive.
      */
     @Override
@@ -747,7 +747,7 @@ public class CropServiceImpl implements CropService {
                         "Intervention introuvable : " + interventionId));
 
         // Rapprocher une intervention d'une autre campagne fausserait le coût constaté
-        // des deux — celle qui la perd comme celle qui la gagne.
+        // des deux, celle qui la perd comme celle qui la gagne.
         if (intervention.getCrop() == null || !cropId.equals(intervention.getCrop().getId())) {
             throw new BusinessRuleException(
                     "Cette intervention n'appartient pas à la campagne : elle ne peut pas "
@@ -805,21 +805,21 @@ public class CropServiceImpl implements CropService {
      * <p><strong>Ce qui n'est délibérément PAS copié</strong>, et pourquoi :
      *
      * <ul>
-     *   <li>{@code seedLot} — un lot est consommé. Le reporter serait un mensonge de
+     *   <li>{@code seedLot}, un lot est consommé. Le reporter serait un mensonge de
      *       traçabilité, sur le champ précisément dont on a besoin le jour où l'on
      *       cherche l'origine d'un problème de levée.</li>
-     *   <li>{@code growthStage} — redérivé de la nouvelle date de plantation par
+     *   <li>{@code growthStage}, redérivé de la nouvelle date de plantation par
      *       {@code deriveCycle}. Copié, il ferait démarrer la campagne au stade où
      *       finissait l'ancienne.</li>
-     *   <li>Tout champ de clôture — la nouvelle campagne n'est close ni ne l'a jamais
+     *   <li>Tout champ de clôture, la nouvelle campagne n'est close ni ne l'a jamais
      *       été. Copier un {@code economicsSnapshot} lui attribuerait le bilan d'une
      *       autre.</li>
-     *   <li>Le journal — il appartient à la campagne d'origine. Une seule entrée
+     *   <li>Le journal, il appartient à la campagne d'origine. Une seule entrée
      *       {@code CLONAGE} est écrite, qui nomme la source.</li>
      * </ul>
      *
      * <p><strong>L'itinéraire, lui, est décalé.</strong> Les opérations en {@code J+n} se
-     * reportent telles quelles — c'est ce qui fait la valeur de cette datation ; les
+     * reportent telles quelles, c'est ce qui fait la valeur de cette datation ; les
      * dates fermes glissent du même nombre de jours que la plantation. Rapprochements,
      * coûts constatés et statuts sont remis à zéro : ils décrivaient l'autre campagne.
      */
@@ -866,8 +866,8 @@ public class CropServiceImpl implements CropService {
      *
      * <p>Le décalage ne s'applique qu'aux dates fermes. Une opération en {@code J+n}
      * décrit une position dans le cycle, pas un jour : la décaler la déplacerait deux
-     * fois. C'est exactement l'avantage de cette datation, et le perdre au clonage — le
-     * seul moment où elle sert — la viderait de son sens.
+     * fois. C'est exactement l'avantage de cette datation, et le perdre au clonage, le
+     * seul moment où elle sert, la viderait de son sens.
      */
     private void copyItinerary(Crop source, Crop target) {
         List<CropPlannedOperation> template =
@@ -904,7 +904,7 @@ public class CropServiceImpl implements CropService {
         }
 
         // Une opération que le décalage a rendue indatable violerait chk_planned_op_when.
-        // Le cas est marginal — il suppose une source sans date de plantation — mais
+        // Le cas est marginal, il suppose une source sans date de plantation, mais
         // l'erreur de contrainte qui en résulterait serait illisible.
         copies.removeIf(copy -> copy.getPlannedOn() == null && copy.getDaysAfterPlanting() == null);
 
@@ -922,7 +922,7 @@ public class CropServiceImpl implements CropService {
      * La ligne d'une opération, reconstruite depuis l'itinéraire complet.
      *
      * <p>Réassembler l'ensemble pour rendre une ligne n'est pas un détour : le retard et
-     * le rapprochement d'une opération dépendent des autres — une intervention prise par
+     * le rapprochement d'une opération dépendent des autres, une intervention prise par
      * sa voisine ne lui est plus disponible. Une ligne calculée isolément serait fausse.
      */
     private PlannedOperationResponse lineOf(Crop crop, Long operationId) {
@@ -939,7 +939,7 @@ public class CropServiceImpl implements CropService {
                         "Opération planifiée introuvable : " + operationId));
 
         // Sans ce contrôle, l'identifiant d'une opération suffirait à la modifier depuis
-        // n'importe quelle campagne — y compris une à laquelle on n'a pas accès.
+        // n'importe quelle campagne, y compris une à laquelle on n'a pas accès.
         if (operation.getCrop() == null || !cropId.equals(operation.getCrop().getId())) {
             throw new ResourceNotFoundException(
                     "Opération planifiée introuvable sur cette campagne : " + operationId);

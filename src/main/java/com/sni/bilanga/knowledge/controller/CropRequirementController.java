@@ -20,7 +20,7 @@ import java.util.List;
  * Seuils agronomiques de référence.
  *
  * Les listes ne sont volontairement pas paginées : ce sont des tables de
- * configuration bornées — une ligne par culture, une poignée par stade. Les
+ * configuration bornées, une ligne par culture, une poignée par stade. Les
  * paginer compliquerait la console d'administration sans rien protéger.
  */
 @RestController

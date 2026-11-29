@@ -28,21 +28,21 @@ import java.util.Map;
  *
  * <p><strong>Ce que cela apporte.</strong> Le système disait ce qu'il fallait
  * faire, sans jamais dire si cela avait rapporté. C'est ce qui le fait passer
- * d'un assistant technique à un outil de gestion — et, pour le mémoire, ce qui
+ * d'un assistant technique à un outil de gestion, et, pour le mémoire, ce qui
  * permet de <em>quantifier</em> l'apport de la plateforme plutôt que de le
  * postuler. Une évaluation chiffrée vaut mieux qu'une démonstration
  * fonctionnelle.
  *
  * <p><strong>Tout est recalculé, rien n'est stocké.</strong> Un total mis en
  * cache diverge dès la première correction de saisie, et personne ne sait plus
- * lequel des deux chiffres croire. Les sources — récoltes, interventions,
- * surface de la culture — sont peu volumineuses à l'échelle d'une campagne.
+ * lequel des deux chiffres croire. Les sources, récoltes, interventions,
+ * surface de la culture, sont peu volumineuses à l'échelle d'une campagne.
  *
  * <p><strong>La réserve fait partie du résultat.</strong> Le taux de suivi des
  * conseils est mis en regard du rendement ; cette mise en regard est
  * descriptive, jamais causale. Le sol, la variété, la météo et l'attention
  * générale portée à la parcelle varient ensemble. Le dire est plus solide que de
- * le taire — un jury le demanderait de toute façon.
+ * le taire, un jury le demanderait de toute façon.
  */
 @Component
 @RequiredArgsConstructor
@@ -159,7 +159,7 @@ public class MarginCalculator {
      *
      * <p>Une récolte sans prix est comptée pour zéro et signalée : l'ignorer
      * silencieusement donnerait une marge fausse que rien ne distinguerait d'une
-     * marge juste — c'est le pire des deux cas.
+     * marge juste, c'est le pire des deux cas.
      */
     private BigDecimal grossRevenueOf(List<Harvest> harvests, List<String> missing) {
         BigDecimal total = BigDecimal.ZERO;

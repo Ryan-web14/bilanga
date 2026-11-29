@@ -27,7 +27,7 @@ import java.util.Map;
  *
  * <p>Jusqu'ici le système diagnostiquait une parcelle ; il raisonne désormais sur
  * un territoire. Une maladie détectée chez un voisin proche élève le risque chez
- * soi — la propagation est un fait agronomique élémentaire, et le système
+ * soi, la propagation est un fait agronomique élémentaire, et le système
  * l'ignorait alors qu'il disposait de <em>tout</em> pour le voir : les coordonnées
  * et l'index géographique depuis la V16, et l'ensemble des diagnostics en base
  * depuis l'origine. Il ne manquait que la requête.
@@ -44,7 +44,7 @@ import java.util.Map;
  * incompréhensible : « conditions favorables au mildiou » alors que les mesures
  * locales ne le disent pas. L'exploitant chercherait l'erreur dans ses sondes. Un
  * risque local est <em>observable chez soi</em> ; un risque de voisinage est
- * <em>préventif</em>, et rien n'est encore visible — c'est justement son intérêt.
+ * <em>préventif</em>, et rien n'est encore visible, c'est justement son intérêt.
  *
  * <p><strong>2. La catégorie, elle, est réutilisée</strong>
  * ({@code RISQUE_MALADIE}). C'est elle que {@code ConflictArbitrator} et la
@@ -70,7 +70,7 @@ import java.util.Map;
  * parcelle n'a pas de coordonnées, ou aucun voisin n'a de diagnostic anormal
  * récent. Une capacité indisponible retire une capacité, elle ne casse rien.
  *
- * <p>Sans état ni transaction, comme les sept autres — donc directement
+ * <p>Sans état ni transaction, comme les sept autres, donc directement
  * instanciable et testable sans base.
  */
 @Slf4j
@@ -93,7 +93,7 @@ public class NeighbourhoodEngine {
      *
      * <p>0,60 place la bascule autour d'un foyer à mi-rayon détecté à mi-fenêtre :
      * plus bas, tout deviendrait urgent et l'urgence perdrait son sens ; plus haut,
-     * seul un foyer mitoyen de la veille alerterait — cas où l'exploitant est déjà
+     * seul un foyer mitoyen de la veille alerterait, cas où l'exploitant est déjà
      * au courant par son voisin.
      */
     private static final double HIGH_PRIORITY_WEIGHT = 0.60;
@@ -141,8 +141,8 @@ public class NeighbourhoodEngine {
      *
      * <p>Trois voisins touchés par le même mildiou constituent <em>un</em> foyer et
      * doivent produire un conseil, pas trois. En revanche le nombre de parcelles
-     * concernées est une information — c'est ce qui distingue un cas isolé d'une
-     * progression — et elle est donc portée par le texte.
+     * concernées est une information, c'est ce qui distingue un cas isolé d'une
+     * progression, et elle est donc portée par le texte.
      *
      * <p>Le foyer le plus proche décide de la distance annoncée : c'est celui qui
      * menace.
@@ -196,7 +196,7 @@ public class NeighbourhoodEngine {
      * négligeable <em>même s'il est mitoyen</em>, et un foyer très lointain
      * négligeable même s'il est d'hier. Une moyenne laisserait chacun des deux
      * facteurs compenser l'autre, et un foyer éteint de la parcelle voisine
-     * continuerait d'alerter — c'est précisément ce qui apprend à l'exploitant que
+     * continuerait d'alerter, c'est précisément ce qui apprend à l'exploitant que
      * ces conseils ne valent rien.
      */
     private double weightOf(double distanceKm, Instant diagnosedAt) {
@@ -223,7 +223,7 @@ public class NeighbourhoodEngine {
      * « détecté à proximité » ne dit rien d'actionnable.
      *
      * <p><strong>La réserve fait partie du conseil.</strong> Rien n'a été observé
-     * sur cette parcelle — le dire évite que l'exploitant conclue à une détection
+     * sur cette parcelle, le dire évite que l'exploitant conclue à une détection
      * chez lui, aille chercher des symptômes qui n'existent pas, et cesse de croire
      * au système quand il n'en trouve pas.
      */
@@ -265,7 +265,7 @@ public class NeighbourhoodEngine {
      * En mètres sous le kilomètre, en kilomètres au-delà.
      *
      * « 0,8 km » se lit moins bien que « 800 m », et c'est sous le kilomètre que
-     * la précision compte — au-delà, l'ordre de grandeur suffit.
+     * la précision compte, au-delà, l'ordre de grandeur suffit.
      */
     private String formatDistance(double km) {
         if (km < 1d) {
@@ -277,7 +277,7 @@ public class NeighbourhoodEngine {
     /**
      * Le code de maladie est normalisé pour l'affichage : les codes du modèle
      * portent des soulignés ({@code Late_blight}), illisibles dans une phrase.
-     * Le libellé français exact viendrait de {@code disease_knowledge} — non
+     * Le libellé français exact viendrait de {@code disease_knowledge}, non
      * interrogé ici pour ne pas ajouter une requête par foyer sur un chemin
      * déclenché à chaque relevé.
      */
@@ -288,7 +288,7 @@ public class NeighbourhoodEngine {
     /**
      * Nom de la culture voisine.
      *
-     * <p>Une valeur hors vocabulaire est <strong>conservée telle quelle</strong> —
+     * <p>Une valeur hors vocabulaire est <strong>conservée telle quelle</strong> -
      * {@code Culture.canonical} le fait délibérément, pour qu'une donnée historique
      * ne disparaisse pas d'une réponse au motif qu'elle ne correspond à aucune
      * constante. « détecté sur haricot » est plus informatif que « détecté sur une

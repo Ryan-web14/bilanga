@@ -19,7 +19,7 @@ import java.time.Instant;
  *
  * <p><strong>Facultative à tous égards.</strong> Une exploitation indépendante
  * n'en a aucune, et le système n'en exige jamais une. Aucun chemin de code
- * n'échoue faute de coopérative — c'est le niveau le plus haut et le plus
+ * n'échoue faute de coopérative, c'est le niveau le plus haut et le plus
  * optionnel de la hiérarchie.
  */
 @AllArgsConstructor

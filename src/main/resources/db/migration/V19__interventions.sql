@@ -1,5 +1,5 @@
 -- ============================================================
--- V19 — Journal d'interventions
+-- V19, Journal d'interventions
 --
 -- Le chaînon manquant. Le système conseille, et ne sait pas ce qui a été fait.
 -- `observations` ne porte qu'une note libre ; `recommendations.status =
@@ -71,7 +71,7 @@ CREATE INDEX IF NOT EXISTS idx_interventions_plot_date
 CREATE INDEX IF NOT EXISTS idx_interventions_crop
     ON interventions (crop_id) WHERE crop_id IS NOT NULL;
 
--- « Ce conseil a-t-il été suivi, et comment ? » — jointure du retour d'usage.
+-- « Ce conseil a-t-il été suivi, et comment ? », jointure du retour d'usage.
 CREATE INDEX IF NOT EXISTS idx_interventions_recommendation
     ON interventions (recommendation_id) WHERE recommendation_id IS NOT NULL;
 

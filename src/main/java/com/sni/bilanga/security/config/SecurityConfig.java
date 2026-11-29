@@ -49,7 +49,7 @@ public class SecurityConfig {
     /**
      * Les mêmes réglages que ceux lus par le reste de l'application. Le motif
      * CORS et l'ouverture des routes métier étaient codés en dur : les modifier
-     * demandait de recompiler, et rien ne les rendait visibles au démarrage —
+     * demandait de recompiler, et rien ne les rendait visibles au démarrage -
      * {@code ConfigurationGuard} peut désormais les énoncer.
      */
     private final AppProperties.Security security;
@@ -93,7 +93,7 @@ public class SecurityConfig {
                         // en même temps : DefaultAdminSeeder porte @Profile("dev"),
                         // bootstrap-admin.enabled est false et non surchargeable en
                         // prod, et cette route tombait sur AdminApiAuthorizationManager
-                        // qui exige SYSTEM:USERS — donc 403 pour un appelant anonyme.
+                        // qui exige SYSTEM:USERS, donc 403 pour un appelant anonyme.
                         //
                         // Chaque décision était juste isolément ; leur conjonction
                         // donnait un déploiement où PERSONNE ne peut jamais entrer, avec
@@ -119,7 +119,7 @@ public class SecurityConfig {
 
                         // Ingestion : authentifiée par clé partagée (X-Device-Key),
                         // vérifiée dans le contrôleur. Un microcontrôleur ne gère
-                        // pas de cycle de vie de jeton — c'est une authentification
+                        // pas de cycle de vie de jeton, c'est une authentification
                         // distincte, pas une absence d'authentification.
                         auth.requestMatchers(ApiPath.V1 + "/ingest/**").permitAll();
 
@@ -128,7 +128,7 @@ public class SecurityConfig {
                         // supprimée du pom.xml.
                         // Les SOUS-CHEMINS de santé sont ouverts aussi : /health seul
                         // ne couvrait ni /health/liveness ni /health/readiness, qui
-                        // répondaient donc 401 — précisément quand on cherche à savoir
+                        // répondaient donc 401, précisément quand on cherche à savoir
                         // pourquoi le service est déclaré DOWN.
                         auth.requestMatchers("/actuator/health", "/actuator/health/**",
                                 "/actuator/info").permitAll();
@@ -154,7 +154,7 @@ public class SecurityConfig {
                         // (app.security.open-business-routes.enabled) plutôt que
                         // codé en dur. Motif : le fermer n'est tenable qu'une fois
                         // un compte administrateur amorcé et le jeton émis par le
-                        // frontend — sinon plus personne n'entre, y compris pour
+                        // frontend, sinon plus personne n'entre, y compris pour
                         // amorcer ce compte. Voir AppProperties.Security.OpenBusinessRoutes.
                         if (security.getOpenBusinessRoutes().isEnabled()) {
                                 auth.requestMatchers(ApiPath.V1 + "/**").permitAll();
@@ -167,7 +167,7 @@ public class SecurityConfig {
                 // mais ne l'écrivaient jamais : le client recevait un 401 ou un
                 // 403 au corps vide, là où toutes les autres erreurs de l'API
                 // portent errorCode, message et traceId. Un refus muet se
-                // diagnostique mal — rien ne distingue « jeton absent » de
+                // diagnostique mal, rien ne distingue « jeton absent » de
                 // « permission manquante ».
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) ->
@@ -193,7 +193,7 @@ public class SecurityConfig {
      * <p>Rédigé à la main, sans {@code ObjectMapper} : ces deux gestionnaires
      * s'exécutent en amont de la couche MVC, donc hors de portée de
      * {@code GlobalExceptionHandler}. Le corps est fixe et ne contient que
-     * l'URI demandée — il n'y a donc rien à sérialiser dynamiquement, et faire
+     * l'URI demandée, il n'y a donc rien à sérialiser dynamiquement, et faire
      * dépendre un chemin d'erreur du sérialiseur ajouterait une façon d'échouer
      * là où l'on est déjà en train de signaler un échec.
      */
@@ -213,7 +213,7 @@ public class SecurityConfig {
     /**
      * Origines autorisées, lues depuis la configuration plutôt que codées en dur.
      *
-     * <p>Le motif {@code "*"} reste le défaut du profil {@code dev} — le frontend
+     * <p>Le motif {@code "*"} reste le défaut du profil {@code dev}, le frontend
      * y tourne sur un port arbitraire, et l'énumérer n'apporterait rien. En
      * {@code prod}, la liste est explicite.
      *
@@ -221,7 +221,7 @@ public class SecurityConfig {
      * {@code "*"} tolérable en développement : l'authentification passe par un
      * en-tête {@code Authorization}, jamais par un cookie. Le navigateur n'a donc
      * rien d'implicite à joindre, et une page tierce ne peut pas rejouer la
-     * session de l'utilisateur — ce qui serait exactement le risque si des
+     * session de l'utilisateur, ce qui serait exactement le risque si des
      * cookies portaient l'identité.
      */
     @Bean

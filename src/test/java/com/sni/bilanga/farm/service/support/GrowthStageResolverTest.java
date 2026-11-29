@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * assurance</em> qu'un diagnostic juste. C'est ce qui rend ces bornes dignes
  * d'un test plutôt que d'une relecture.
  */
-@DisplayName("GrowthStageResolver — le stade se déduit de la plantation")
+@DisplayName("GrowthStageResolver, le stade se déduit de la plantation")
 class GrowthStageResolverTest {
 
     private final GrowthStageResolver resolver = new GrowthStageResolver();
@@ -36,7 +36,7 @@ class GrowthStageResolverTest {
     // ============================================================
 
     @Nested
-    @DisplayName("Tomate — cycle de 120 jours")
+    @DisplayName("Tomate, cycle de 120 jours")
     class Tomato {
 
         /**
@@ -68,7 +68,7 @@ class GrowthStageResolverTest {
 
         /**
          * Un cycle déclaré plus court doit décaler toutes les bornes
-         * proportionnellement — c'est tout l'intérêt d'exprimer les phases en
+         * proportionnellement, c'est tout l'intérêt d'exprimer les phases en
          * fraction plutôt qu'en jours. À 60 jours, la floraison commence à J+25
          * au lieu de J+49.
          */
@@ -85,7 +85,7 @@ class GrowthStageResolverTest {
     }
 
     @Nested
-    @DisplayName("Manioc — cycle de 330 jours, et il tubérise au lieu de fructifier")
+    @DisplayName("Manioc, cycle de 330 jours, et il tubérise au lieu de fructifier")
     class Cassava {
 
         /** Fractions 0,08 / 0,35 / 0,75 / 1,00 → 26, 115, 247 jours sur 330. */
@@ -196,7 +196,7 @@ class GrowthStageResolverTest {
 
         /**
          * Cycle dépassé : la culture est mûre, voire en retard de récolte. Le
-         * dernier stade reste le plus proche de la réalité — c'est le
+         * dernier stade reste le plus proche de la réalité, c'est le
          * <em>statut</em> de la culture qui doit alors passer à TERMINEE, pas son
          * stade qui doit devenir indéfini.
          */
@@ -254,13 +254,13 @@ class GrowthStageResolverTest {
     // ============================================================
 
     @Nested
-    @DisplayName("stageTimeline — les dates de changement, reconstituées")
+    @DisplayName("stageTimeline, les dates de changement, reconstituées")
     class Timeline {
 
         /**
          * Les changements de stade ne sont enregistrés nulle part. Comme le stade
          * est une fonction déterministe de la date de plantation, ces dates se
-         * reconstituent — et c'est ce qui permet à la chronologie de la parcelle
+         * reconstituent, et c'est ce qui permet à la chronologie de la parcelle
          * de les montrer sans qu'il ait fallu les stocker.
          */
         @Test
@@ -383,7 +383,7 @@ class GrowthStageResolverTest {
     // ============================================================
 
     @Nested
-    @DisplayName("isStale — le stade enregistré est-il périmé ?")
+    @DisplayName("isStale, le stade enregistré est-il périmé ?")
     class Staleness {
 
         @Test
@@ -416,7 +416,7 @@ class GrowthStageResolverTest {
         }
 
         /**
-         * Faux — et non vrai — quand le calcul n'est pas fondé. Le contraire
+         * Faux, et non vrai, quand le calcul n'est pas fondé. Le contraire
          * effacerait un stade correctement saisi à la main pour une culture que
          * la base de connaissance ne couvre pas.
          */

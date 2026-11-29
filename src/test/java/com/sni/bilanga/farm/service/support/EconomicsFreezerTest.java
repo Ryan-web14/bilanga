@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * une liste vide ; et la comparaison est numérique, faute de quoi
  * {@code "412000.00"} contre {@code 412000.0} signalerait un écart qui n'existe pas.
  */
-@DisplayName("EconomicsFreezer — figer un bilan sans mentir sur ce qu'il est")
+@DisplayName("EconomicsFreezer, figer un bilan sans mentir sur ce qu'il est")
 class EconomicsFreezerTest {
 
     private ObjectMapper objectMapper;
@@ -60,7 +60,7 @@ class EconomicsFreezerTest {
         /**
          * <strong>La décision qu'aucune migration future ne pourrait rattraper.</strong>
          * Le jour où une parcelle sera divisée en zones, il y aura des bilans figés de
-         * parcelle et des bilans figés de zone — et rien dans la charge utile ne les
+         * parcelle et des bilans figés de zone, et rien dans la charge utile ne les
          * distinguera si le discriminant n'a pas été écrit dès le premier jour. On ne
          * déduit pas après coup une portée qui n'a jamais été enregistrée.
          */
@@ -167,7 +167,7 @@ class EconomicsFreezerTest {
          * <strong>Le piège du faux positif.</strong> Le côté figé a fait un aller-retour
          * par {@code jsonb} et peut porter {@code "412000.00"} là où le vivant porte
          * {@code 412000.0}. Une comparaison de chaînes signalerait alors une divergence
-         * inexistante — et un faux positif sur un écran d'audit apprend à ignorer le
+         * inexistante, et un faux positif sur un écran d'audit apprend à ignorer le
          * signal, ce qui est pire qu'un silence.
          */
         @Test

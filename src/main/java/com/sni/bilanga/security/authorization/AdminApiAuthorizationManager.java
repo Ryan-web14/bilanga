@@ -27,7 +27,7 @@ import java.util.function.Supplier;
  *
  * <p><strong>Deux défauts corrigés dans cette réécriture</strong>, l'un et
  * l'autre invisibles tant que le {@code permitAll("/**")} de
- * {@code SecurityConfig} court-circuite cette classe — mais fatals le jour où il
+ * {@code SecurityConfig} court-circuite cette classe, mais fatals le jour où il
  * sautera :
  *
  * <ol>
@@ -39,15 +39,15 @@ import java.util.function.Supplier;
  *       son utilisateur principal.</li>
  *   <li><strong>{@code /ingest/**} aurait été refusé.</strong> Les boîtiers
  *       s'authentifient par clé partagée dans l'en-tête {@code X-Device-Key},
- *       jamais par jeton : le premier test — « la requête est-elle
- *       authentifiée ? » — les écartait tous. Toute l'ingestion de terrain se
+ *       jamais par jeton : le premier test, « la requête est-elle
+ *       authentifiée ? », les écartait tous. Toute l'ingestion de terrain se
  *       serait arrêtée.</li>
  * </ol>
  *
  * <p><strong>La cartographie a été refaite pour Bilanga.</strong> L'ancienne
  * dérivait des permissions {@code BILLING}, {@code PAYMENT}, {@code KYC},
  * {@code CASH}, {@code BOOKING}, {@code SUBSCRIPTION}, {@code INVENTORY},
- * {@code VISITOR}… — une trentaine de modules d'un projet de finance dont
+ * {@code VISITOR}…, une trentaine de modules d'un projet de finance dont
  * <em>aucun</em> n'a de route ici. Elle décrivait un système qui n'existe pas,
  * et taisait celui qui existe.
  *
@@ -147,13 +147,13 @@ public class AdminApiAuthorizationManager implements AuthorizationManager<Reques
         // Ces deux lignes doivent donc précéder les préfixes généraux. Sans
         // elles, la couche URL était PLUS STRICTE que le contrat documenté : un
         // compte porteur de SYSTEM:PERMISSIONS mais non de SYSTEM:ROLES se
-        // voyait refuser l'écran d'attribution des permissions — avant même que
+        // voyait refuser l'écran d'attribution des permissions, avant même que
         // @PreAuthorize, qui l'aurait accepté, ne soit consulté.
         //
         // Invisible aujourd'hui, parce que ADMIN et SUPER_ADMIN portent les deux
         // permissions et que le permitAll fourre-tout court-circuite cette
-        // classe. Fatal pour tout rôle sur mesure — un « gestionnaire de droits »
-        // par exemple — le jour du durcissement.
+        // classe. Fatal pour tout rôle sur mesure, un « gestionnaire de droits »
+        // par exemple, le jour du durcissement.
         if (path.startsWith("/admin/users/") && path.contains("/roles")) {
             return AppPermission.SYSTEM_ROLES;
         }
@@ -191,8 +191,8 @@ public class AdminApiAuthorizationManager implements AuthorizationManager<Reques
         //
         // Le bilan économique est rattaché à HARVEST et non à FARM : il expose
         // des marges et des prix de vente, que le rôle chargé du parc ou du
-        // suivi agronomique n'a pas à consulter. Le second verrou — par rôle
-        // d'exploitation — est posé par AccessGuard.requireScope(ECONOMIQUE).
+        // suivi agronomique n'a pas à consulter. Le second verrou, par rôle
+        // d'exploitation, est posé par AccessGuard.requireScope(ECONOMIQUE).
         if (path.startsWith("/plots") && path.contains("/economics")) {
             return AppPermission.HARVEST_READ;
         }

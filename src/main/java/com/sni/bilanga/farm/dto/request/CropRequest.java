@@ -77,12 +77,12 @@ public class CropRequest {
      * <h2>Le défaut corrigé</h2>
      *
      * <p>La mise à jour écrasait <em>inconditionnellement</em> tous les champs de cette
-     * requête. Un {@code PUT} partiel — un client qui n'envoie que la variété — effaçait
+     * requête. Un {@code PUT} partiel, un client qui n'envoie que la variété, effaçait
      * donc silencieusement la surface plantée, la densité, le lot de semence et la date
      * de plantation. Aucune erreur, aucune trace : la donnée disparaissait.
      *
      * <p>La conséquence n'était pas cosmétique. {@code plantedArea} conditionne
-     * {@code yieldPerHectare} et {@code marginPerHectare} — les deux seuls chiffres
+     * {@code yieldPerHectare} et {@code marginPerHectare}, les deux seuls chiffres
      * comparables entre parcelles. Un {@code PUT} partiel rendait donc la campagne
      * incomparable, sans que personne ne sache pourquoi.
      *
@@ -90,7 +90,7 @@ public class CropRequest {
      *
      * <p>La mise à jour est désormais <strong>partielle</strong> : un champ absent ou
      * {@code null} n'est pas touché. Mais en JSON, « absent » et « null » sont
-     * indiscernables — sans quoi il deviendrait impossible d'effacer une variété saisie
+     * indiscernables, sans quoi il deviendrait impossible d'effacer une variété saisie
      * par erreur.
      *
      * <p>D'où cette liste : elle rend l'effacement <strong>explicite et
@@ -103,13 +103,13 @@ public class CropRequest {
      * <p>Noms acceptés : {@code variety}, {@code plantingDate}, {@code cycleDurationDays},
      * {@code expectedHarvestDate}, {@code plantedArea}, {@code plantDensity},
      * {@code seedLot}, {@code growthStage}. Un nom inconnu est refusé en 400 plutôt
-     * qu'ignoré — un effacement qui n'a pas lieu et ne le dit pas serait le défaut
+     * qu'ignoré, un effacement qui n'a pas lieu et ne le dit pas serait le défaut
      * qu'on vient de corriger, en sens inverse.
      *
      * <p>⚠️ {@code cycleDurationDays}, {@code expectedHarvestDate} et
      * {@code growthStage} sont <strong>redérivés</strong> après effacement par
      * {@code deriveCycle} : les vider revient à demander leur recalcul, non à les
-     * laisser vides. C'est d'ailleurs l'usage principal — forcer un recalcul après
+     * laisser vides. C'est d'ailleurs l'usage principal, forcer un recalcul après
      * correction de la date de plantation.
      *
      * <p>Sans effet à la création.

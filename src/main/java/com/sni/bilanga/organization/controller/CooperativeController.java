@@ -51,7 +51,7 @@ public class CooperativeController {
 
     /**
      * Modification d'une coopérative, avec l'écart consigné dans
-     * {@code diff_json} — voir {@code AdminUserController.update} pour le raisonnement.
+     * {@code diff_json}, voir {@code AdminUserController.update} pour le raisonnement.
      *
      * <p>Instrumentée ici plutôt qu'ailleurs parce qu'une coopérative regroupe
      * plusieurs exploitations : un changement de nom ou de statut se répercute sur

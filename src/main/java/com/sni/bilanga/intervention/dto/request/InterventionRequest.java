@@ -27,7 +27,7 @@ public class InterventionRequest {
 
     /**
      * Culture concernée. Déduite de la culture en cours sur la parcelle si elle
-     * n'est pas transmise — l'exploitant n'a pas à répéter ce que le système sait.
+     * n'est pas transmise, l'exploitant n'a pas à répéter ce que le système sait.
      */
     private Long cropId;
 
@@ -55,7 +55,7 @@ public class InterventionRequest {
     private BigDecimal cost;
 
     /**
-     * Date d'exécution. Par défaut l'instant de la saisie — mais une saisie
+     * Date d'exécution. Par défaut l'instant de la saisie, mais une saisie
      * différée doit pouvoir porter la vraie date, sans quoi l'analyse d'effet
      * comparerait les mauvaises fenêtres.
      */

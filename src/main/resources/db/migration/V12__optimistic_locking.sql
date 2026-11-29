@@ -1,5 +1,5 @@
 -- ============================================================
--- V12 — Verrouillage optimiste
+-- V12, Verrouillage optimiste
 --
 -- Aucune entité ne portait de colonne de version. Deux écritures concurrentes
 -- sur le même enregistrement s'écrasaient donc en silence, la dernière gagnant
@@ -13,8 +13,8 @@
 -- Avec @Version, la seconde écriture échoue proprement et remonte en 409
 -- CONCURRENT_MODIFICATION (voir GlobalExceptionHandler).
 --
--- Les tables purement historiques — diagnostics, sensor_readings, observations,
--- audit_log — en sont exemptées : elles ne sont jamais mises à jour, seulement
+-- Les tables purement historiques, diagnostics, sensor_readings, observations,
+-- audit_log, en sont exemptées : elles ne sont jamais mises à jour, seulement
 -- insérées puis lues.
 -- ============================================================
 
@@ -26,11 +26,11 @@ ALTER TABLE crops                    ADD COLUMN IF NOT EXISTS version BIGINT NOT
 ALTER TABLE iot_devices              ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE sensors                  ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 
--- Domaine DIAGNOSIS — cycle de vie
+-- Domaine DIAGNOSIS, cycle de vie
 ALTER TABLE alerts                   ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE recommendations          ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 
--- Domaine KNOWLEDGE — édité depuis la console d'administration
+-- Domaine KNOWLEDGE, édité depuis la console d'administration
 ALTER TABLE crop_requirement         ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE crop_stage_requirement   ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE knowledge_rules          ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;

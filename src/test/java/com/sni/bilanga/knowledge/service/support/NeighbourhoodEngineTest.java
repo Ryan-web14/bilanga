@@ -29,7 +29,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
  * déjà signalée localement, et qu'il rende une liste vide dans chacun des cas où
  * il ne sait rien.
  */
-@DisplayName("NeighbourhoodEngine — le risque venu d'à côté")
+@DisplayName("NeighbourhoodEngine, le risque venu d'à côté")
 class NeighbourhoodEngineTest {
 
     private DiagnosticRepository repository;
@@ -65,7 +65,7 @@ class NeighbourhoodEngineTest {
         }
 
         /**
-         * Une parcelle sans coordonnées ne peut avoir de voisins — c'est la même
+         * Une parcelle sans coordonnées ne peut avoir de voisins, c'est la même
          * limite que pour la météo, et elle se règle en renseignant la fiche.
          */
         @Test
@@ -120,7 +120,7 @@ class NeighbourhoodEngineTest {
         /**
          * Si les conditions locales signalent déjà le risque, le voisinage ne fait
          * que le renforcer. Émettre un second conseil sur la même maladie ferait
-         * douter du système plutôt que de la maladie — et l'exploitant lirait deux
+         * douter du système plutôt que de la maladie, et l'exploitant lirait deux
          * fois la même chose sous deux étiquettes.
          */
         @Test
@@ -166,7 +166,7 @@ class NeighbourhoodEngineTest {
 
         /**
          * <strong>Le cas qui justifie le produit plutôt que la moyenne.</strong> Un
-         * foyer mitoyen — donc de proximité maximale — mais détecté il y a douze
+         * foyer mitoyen, donc de proximité maximale, mais détecté il y a douze
          * jours sur une fenêtre de quatorze doit être <em>négligeable</em>. Une
          * moyenne des deux facteurs le placerait à mi-hauteur et il resterait de
          * priorité haute, alertant sur un foyer très probablement éteint.
@@ -389,7 +389,7 @@ class NeighbourhoodEngineTest {
 
         /**
          * « 0,8 km » se lit moins bien que « 800 m », et c'est sous le kilomètre que
-         * la précision compte — au-delà, l'ordre de grandeur suffit.
+         * la précision compte, au-delà, l'ordre de grandeur suffit.
          */
         @Test
         @DisplayName("la distance est en mètres sous le kilomètre, en kilomètres au-delà")

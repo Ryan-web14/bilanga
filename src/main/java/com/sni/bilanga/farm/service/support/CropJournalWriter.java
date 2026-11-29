@@ -28,17 +28,17 @@ import java.util.Map;
  * défaut est journalisé côté serveur, pas remonté à l'appelant.
  *
  * <p><strong>2. Il ne reçoit jamais l'entité.</strong> Le diff porte sur un
- * {@link CropSnapshot} plat — voir sa javadoc pour les trois raisons (proxys JPA
+ * {@link CropSnapshot} plat, voir sa javadoc pour les trois raisons (proxys JPA
  * initialisés, bruit du verrou optimiste, identifiants Snowflake sortis en nombres).
  *
  * <p><strong>3. Il enregistre la version LUE AVANT la modification.</strong> Hibernate
  * incrémente le verrou optimiste au flush ; chercher la valeur d'après demanderait un
- * {@code flush()} explicite, et n'apporterait rien — ce qui intéresse un lecteur de
+ * {@code flush()} explicite, et n'apporterait rien, ce qui intéresse un lecteur de
  * journal est l'état de départ.
  *
  * <p>Sans état, comme les autres classes de {@code service/support}. La transaction
  * est celle de l'appelant : l'entrée est écrite <em>avec</em> l'opération, ou pas du
- * tout — un journal qui survivrait à une transaction annulée décrirait un changement
+ * tout, un journal qui survivrait à une transaction annulée décrirait un changement
  * qui n'a pas eu lieu.
  */
 @Slf4j
@@ -66,7 +66,7 @@ public class CropJournalWriter {
      *
      * <p>Ne écrit <strong>rien</strong> si le diff est vide : un {@code PUT} qui
      * renvoie exactement l'état courant n'est pas un événement, et le consigner
-     * remplirait le journal de lignes sans information — exactement le bruit qui fait
+     * remplirait le journal de lignes sans information, exactement le bruit qui fait
      * qu'on cesse de lire un journal.
      *
      * @param before état capturé <em>avant</em> l'application de la requête
@@ -88,7 +88,7 @@ public class CropJournalWriter {
      * recalculs.
      *
      * <p>Volume borné : {@code isStale} compare le stade calculé au stade stocké, et le
-     * calcul est déterministe — la bascule a lieu au plus une fois par stade, soit
+     * calcul est déterministe, la bascule a lieu au plus une fois par stade, soit
      * quatre ou cinq entrées par campagne.
      */
     public void recordStageRefresh(Crop crop, String previousStage) {
@@ -102,7 +102,7 @@ public class CropJournalWriter {
                 "Stade réaligné sur la date de plantation et la durée du cycle.");
     }
 
-    /** Consigne la clôture, avec son motif — celui-ci n'est jamais facultatif. */
+    /** Consigne la clôture, avec son motif, celui-ci n'est jamais facultatif. */
     public void recordClosure(Crop crop, CropSnapshot before, String reason) {
         Map<String, Object> changes = AuditDiffUtil.diff(before, CropSnapshot.of(crop));
         write(crop, CropJournalEvent.CLOTURE, changes, reason);

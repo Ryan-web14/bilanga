@@ -96,7 +96,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Dépendance externe momentanément hors service — en pratique le
+     * Dépendance externe momentanément hors service, en pratique le
      * microservice d'inférence. Rien n'est cassé côté backend : l'appelant a
      * intérêt à réessayer, ce qu'un 500 ne lui disait pas.
      */
@@ -133,7 +133,7 @@ public class GlobalExceptionHandler {
      * fourre-tout final et ressortait en <strong>500</strong> : un utilisateur
      * authentifié mais dépourvu de la permission recevait une erreur serveur au
      * lieu d'un refus. La classe maison {@code AccesDeniedException} (sans le
-     * second « s ») ne l'interceptait pas — c'est une classe différente.
+     * second « s ») ne l'interceptait pas, c'est une classe différente.
      */
     @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
     public ResponseEntity<Object> handleSpringAccessDenied(
@@ -166,7 +166,7 @@ public class GlobalExceptionHandler {
     /**
      * Contrainte de base violée : clé étrangère, unicité, ou l'un des
      * {@code CHECK} qui verrouillent le vocabulaire du domaine. Le détail SQL
-     * n'est pas exposé — il nomme des colonnes et des index.
+     * n'est pas exposé, il nomme des colonnes et des index.
      */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Object> handleDataIntegrity(DataIntegrityViolationException ex, HttpServletRequest request) {
@@ -338,11 +338,11 @@ public class GlobalExceptionHandler {
      * <h2>Le défaut corrigé</h2>
      *
      * <p>Ce gestionnaire ne traitait que le cas de l'énumération et renvoyait sinon
-     * « Request body is missing or malformed. » — techniquement exact, et sans aucune
+     * « Request body is missing or malformed. », techniquement exact, et sans aucune
      * valeur pour l'appelant : ni le champ fautif, ni la valeur reçue, ni le type attendu.
      *
      * <p>C'est le message que reçoit quiconque met un identifiant lisible là où le champ
-     * attend un identifiant numérique — {@code "userId": "USR-300726-82U3GVS3"} au lieu de
+     * attend un identifiant numérique, {@code "userId": "USR-300726-82U3GVS3"} au lieu de
      * {@code "userId": "1934…"}. Or c'est une confusion prévisible : l'API expose les deux,
      * les routes d'administration s'adressent par {@code userCode}, et tous les
      * identifiants sortent en <em>chaînes</em>, ce qui efface le seul indice visuel.
@@ -386,7 +386,7 @@ public class GlobalExceptionHandler {
         return "Request body is missing or malformed.";
     }
 
-    /** Chemin pointé du champ fautif — {@code plot.userId} plutôt que {@code userId}. */
+    /** Chemin pointé du champ fautif, {@code plot.userId} plutôt que {@code userId}. */
     private String pathOf(MismatchedInputException ex) {
         if (ex.getPath() == null || ex.getPath().isEmpty()) {
             return null;
@@ -404,7 +404,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * {@code Long} plutôt que {@code java.lang.Long} — et « nombre entier » plutôt que
+     * {@code Long} plutôt que {@code java.lang.Long}, et « nombre entier » plutôt que
      * {@code Long}, parce que le message s'adresse à quelqu'un qui écrit du JSON, pas du
      * Java.
      */

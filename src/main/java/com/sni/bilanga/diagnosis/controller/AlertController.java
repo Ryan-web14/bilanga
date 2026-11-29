@@ -71,7 +71,7 @@ public class AlertController {
      * Désigne un responsable et, éventuellement, un terme.
      *
      * Une alerte que personne ne s'est vu confier reste dans la liste de tout le
-     * monde — donc dans celle de personne.
+     * monde, donc dans celle de personne.
      */
     @PatchMapping("/{id}/assign")
     public ResponseEntity<ApiResponse<AlertResponse>> assign(

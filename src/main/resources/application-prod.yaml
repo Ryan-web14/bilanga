@@ -3,7 +3,7 @@
 #
 # Aucune valeur par défaut pour ce qui est sensible : tout vient de
 # l'environnement. Une variable oubliée doit empêcher le démarrage, pas
-# faire tourner le service avec un secret de développement — c'est
+# faire tourner le service avec un secret de développement, c'est
 # précisément le risque que créait l'absence de profils, où le secret JWT
 # codé en dur s'appliquait partout sans que rien ne le signale.
 #
@@ -23,7 +23,7 @@ spring:
       # ⚠️ DÉLAIS COURTS EN PRODUCTION, et ce n'est pas un réglage de confort.
       #
       # Sans module Redis provisionné, REDIS_URL est absente et le repli vise
-      # localhost:6379 — où rien n'écoute. Chaque lecture de connaissance paierait
+      # localhost:6379, où rien n'écoute. Chaque lecture de connaissance paierait
       # alors le délai de connexion AVANT de se rabattre sur Caffeine, et cette
       # lecture est sur le chemin critique de CHAQUE diagnostic. À deux secondes,
       # une démonstration paraîtrait en panne ; à deux cents millisecondes, l'échec
@@ -36,11 +36,11 @@ spring:
       connect-timeout: ${SPRING_DATA_REDIS_CONNECT_TIMEOUT:200ms}
 
 app:
-  # ⚠️ SURCHARGEABLES DEPUIS L'ENVIRONNEMENT — et c'est ce qui permet de
+  # ⚠️ SURCHARGEABLES DEPUIS L'ENVIRONNEMENT, et c'est ce qui permet de
   # diagnostiquer un 500 en production SANS redéployer.
   #
   # Ces deux drapeaux étaient codés en dur. Conséquence : une 500 rendait
-  # « An unexpected error occurred », sans nom d'exception ni message — donc rien
+  # « An unexpected error occurred », sans nom d'exception ni message, donc rien
   # à chercher. Il fallait `heroku logs` (l'incident peut avoir défilé) ou un
   # redéploiement pour ajouter une trace, ce qui prend plusieurs minutes et
   # relance le dyno, effaçant l'état qu'on voulait observer.
@@ -66,7 +66,7 @@ app:
     # revers : aucun moyen de débloquer une démonstration où le frontend n'émet
     # pas encore de jeton, sinon un redéploiement.
     #
-    # Le défaut reste FERMÉ — rien ne change sans geste explicite. Mais si tout
+    # Le défaut reste FERMÉ, rien ne change sans geste explicite. Mais si tout
     # répond 403 le jour de la soutenance, c'est le levier :
     #   heroku config:set APP_SECURITY_OPEN_BUSINESS_ROUTES=true
     #
@@ -81,7 +81,7 @@ app:
     auto-admin:
       enabled: false
 
-    # Redondant — DefaultAdminSeeder porte @Profile("dev") et n'existe donc pas
+    # Redondant, DefaultAdminSeeder porte @Profile("dev") et n'existe donc pas
     # ici. Posé quand même à false, et NON surchargeable par l'environnement :
     # l'intention doit se lire dans le fichier, pas se déduire d'une annotation
     # qu'on pourrait élargir un jour sans mesurer ce qu'on ouvre.
@@ -100,11 +100,11 @@ app:
     ownership:
       enabled: ${APP_SECURITY_OWNERSHIP_ENABLED:true}
 
-    # ⚠️ OUVERT À TOUTE ORIGINE — décision du 2026-07-30, pour la soutenance.
+    # ⚠️ OUVERT À TOUTE ORIGINE, décision du 2026-07-30, pour la soutenance.
     #
     # Cette clé n'avait AUCUNE valeur par défaut : un placeholder non résolu
     # faisait échouer Spring sur « Could not resolve placeholder », avant même
-    # que ConfigurationGuard ne s'exécute — donc sans le message qui aurait
+    # que ConfigurationGuard ne s'exécute, donc sans le message qui aurait
     # expliqué quoi faire. C'était le premier blocage au démarrage, et le plus
     # déroutant.
     #
@@ -116,7 +116,7 @@ app:
     cors:
       allowed-origin-patterns: ${APP_CORS_ALLOWED_ORIGINS:*}
 
-    # ⚠️⚠️ SECRETS DE DÉMONSTRATION — LISEZ CECI AVANT DE VOUS EN SERVIR.
+    # ⚠️⚠️ SECRETS DE DÉMONSTRATION, LISEZ CECI AVANT DE VOUS EN SERVIR.
     #
     # Ces valeurs par défaut existent pour qu'un déploiement démarre sans
     # configuration préalable. Elles sont dans un dépôt PUBLIC.
@@ -129,7 +129,7 @@ app:
     # Elles conviennent à une soutenance sur des données de démonstration.
     # Elles ne conviennent à RIEN d'autre.
     #
-    # Pour fermer — deux commandes, aucun changement de code :
+    # Pour fermer, deux commandes, aucun changement de code :
     #   heroku config:set APP_JWT_SECRET="$(openssl rand -base64 48)"
     #   heroku config:set TOKEN_HASH_SECRET="$(openssl rand -base64 48)"
     jwt:
@@ -139,16 +139,16 @@ app:
 
 bilanga:
 
-  # Microservice d'inférence — l'instance déployée, et non localhost.
+  # Microservice d'inférence, l'instance déployée, et non localhost.
   #
   # Le défaut commun (http://localhost:8000) vaut pour le développement, où
   # FastAPI tourne à côté du backend. Sur un dyno, chaque conteneur est isolé :
   # localhost n'y désigne que lui-même, et rien n'écoute sur ce port. Le
-  # diagnostic se dégraderait proprement en ML_INDISPONIBLE — donc silencieusement
+  # diagnostic se dégraderait proprement en ML_INDISPONIBLE, donc silencieusement
   # vide, ce qui est le pire cas pour une démonstration.
   #
   # ⚠️ SANS BARRE FINALE. MlHttpExchange concatène « baseUrl + /predict/soil » :
-  # une barre produirait //predict/soil, que Starlette ne normalise pas — 404 sur
+  # une barre produirait //predict/soil, que Starlette ne normalise pas, 404 sur
   # chaque appel, vérifié.
   ml:
     base-url: ${BILANGA_ML_BASE_URL:https://bilanga-ml-587151bad5cb.herokuapp.com}
@@ -156,20 +156,20 @@ bilanga:
   ingest:
     # ⚠️ Clé de démonstration, même réserve que les secrets ci-dessus : elle est
     # publique. Quiconque la lit peut déposer des relevés fabriqués sur
-    # n'importe quelle parcelle — et chaque relevé déclenche un diagnostic, donc
+    # n'importe quelle parcelle, et chaque relevé déclenche un diagnostic, donc
     # potentiellement une alerte.
     #
     # Sans valeur par défaut, le démarrage était refusé en production.
     #   heroku config:set BILANGA_INGEST_DEVICE_KEY="$(openssl rand -hex 24)"
     device-key: ${BILANGA_INGEST_DEVICE_KEY:bilanga-demo-device-key-soutenance-2026}
 
-    # Pilotable, comme demandé — mais ConfigurationGuard journalise un
+    # Pilotable, comme demandé, mais ConfigurationGuard journalise un
     # avertissement appuyé si l'authentification est levée ici.
     require-device-key: ${BILANGA_INGEST_REQUIRE_DEVICE_KEY:true}
 
 # La documentation décrit l'intégralité de la surface d'API, y compris les
 # routes d'administration. Utile en développement, inutile à exposer en
-# production — où elle sert surtout à qui cherche par où entrer.
+# production, où elle sert surtout à qui cherche par où entrer.
 springdoc:
   api-docs:
     enabled: ${SPRINGDOC_ENABLED:false}
@@ -181,18 +181,18 @@ springdoc:
 # ============================================================
 management:
   health:
-    # ⚠️ REDIS EST FACULTATIF PAR CONCEPTION — son indicateur ne doit pas
+    # ⚠️ REDIS EST FACULTATIF PAR CONCEPTION, son indicateur ne doit pas
     # faire mentir /actuator/health.
     #
     # Sans module Redis provisionné, RedisHealthIndicator échoue, l'agrégat
     # bascule à DOWN et /actuator/health répond 503. Or l'application est
     # parfaitement saine : le cache à deux niveaux est écrit pour se rabattre
-    # sur Caffeine, et c'est un invariant du projet — « une capacité
+    # sur Caffeine, et c'est un invariant du projet, « une capacité
     # indisponible retire une capacité, elle ne casse rien ».
     #
     # Un service qui se déclare en panne alors qu'il fonctionne est pire qu'une
     # absence de supervision : on apprend à ignorer le voyant. À REMETTRE À
-    # `true` le jour où un module Redis est provisionné — là, son absence
+    # `true` le jour où un module Redis est provisionné, là, son absence
     # deviendrait une vraie anomalie.
     redis:
       enabled: ${MANAGEMENT_HEALTH_REDIS_ENABLED:false}

@@ -14,7 +14,7 @@ import java.time.LocalDate;
  *
  * <p>Trois champs sont <strong>calculés à la lecture</strong> et n'existent nulle part
  * en base : {@link #resolvedDate}, {@link #late} et l'ensemble du bloc de rapprochement
- * quand il est automatique. Les persister les rendrait faux — le retard dès le
+ * quand il est automatique. Les persister les rendrait faux, le retard dès le
  * lendemain, la date résolue dès qu'on corrige la date de plantation.
  */
 @AllArgsConstructor
@@ -40,7 +40,7 @@ public class PlannedOperationResponse {
      * {@code plantingDate + daysAfterPlanting}.
      *
      * <p>{@code null} si l'opération est en {@code J+n} et que la campagne n'a pas de
-     * date de plantation — cas signalé dans {@code missingData} de l'itinéraire, jamais
+     * date de plantation, cas signalé dans {@code missingData} de l'itinéraire, jamais
      * silencieux.
      */
     private LocalDate resolvedDate;
@@ -65,7 +65,7 @@ public class PlannedOperationResponse {
      * de fond : un statut {@code EN_RETARD} persisté serait faux dès le lendemain de son
      * écriture.
      *
-     * <p>{@code null} quand la question ne se pose pas — opération non datable, ou
+     * <p>{@code null} quand la question ne se pose pas, opération non datable, ou
      * statut déjà tranché ({@code ABANDONNEE}, {@code REALISEE}).
      */
     private Boolean late;

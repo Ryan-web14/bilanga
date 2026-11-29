@@ -1,4 +1,4 @@
-# Peupler Bilanga — ce qu'on saisit, ce que le système fabrique
+# Peupler Bilanga, ce qu'on saisit, ce que le système fabrique
 
 > Un système d'agriculture vide se démontre mal : les courbes sont plates, les
 > chronologies tiennent en trois lignes, et la moitié des écrans annoncent honnêtement
@@ -24,7 +24,7 @@ saisissable : c'est le pipeline qui la produit.
 
 > **Conséquence pratique** : pour obtenir des diagnostics, il faut **envoyer des relevés**.
 > Insérer des lignes directement en base donnerait des courbes, mais aucun diagnostic,
-> aucune recommandation, aucune alerte — donc un système qui paraît muet.
+> aucune recommandation, aucune alerte, donc un système qui paraît muet.
 
 ---
 
@@ -55,7 +55,7 @@ atomique** : un relevé corrompu ne fait pas perdre les autres.
 
 > ⚠️ **Renseignez `recordedAt` sur chaque relevé du lot.** Sans lui, toute la série
 > s'écrase sur l'instant d'envoi : la courbe devient un point, et l'analyse de tendance
-> — qui régresse sur le temps — n'a plus rien à régresser.
+> qui régresse sur le temps, n'a plus rien à régresser.
 
 ### Ce qu'il faut faire varier
 
@@ -90,15 +90,15 @@ Chaque étape dépend de la précédente.
 
 ## Le jeu minimal qui rend tout démontrable
 
-### Utilisateurs — 4
+### Utilisateurs, 4
 
 L'administrateur, plus un par rôle : **agronome**, **technicien**, **exploitant**. Le rôle
 par défaut est `EXPLOITANT` si `roleNames` est omis.
 
-> Sans eux, impossible de montrer le cloisonnement — ni qu'un technicien ne voit pas les
+> Sans eux, impossible de montrer le cloisonnement, ni qu'un technicien ne voit pas les
 > marges.
 
-### Parcelles — 3, et chacune a une raison d'être
+### Parcelles, 3, et chacune a une raison d'être
 
 | Parcelle | Particularité | Ce qu'elle permet de montrer |
 |---|---|---|
@@ -109,9 +109,9 @@ par défaut est `EXPLOITANT` si `roleNames` est omis.
 > ⚠️ **Deux parcelles géolocalisées à moins de 2 km** sont la seule condition pour que le
 > huitième moteur produise quoi que ce soit.
 
-### Cultures — 3 plantées à des dates **différentes**
+### Cultures, 3 plantées à des dates **différentes**
 
-C'est ce qui fait que les stades calculés diffèrent — et donc que les seuils appliqués
+C'est ce qui fait que les stades calculés diffèrent, et donc que les seuils appliqués
 diffèrent.
 
 | Culture | Plantée | Stade obtenu |
@@ -123,39 +123,39 @@ diffèrent.
 **Renseignez `plantedArea`** : sans elle, `yieldPerHectare` et `marginPerHectare` sont
 `null`, et ce sont les **seuls chiffres comparables entre parcelles**.
 
-### Boîtiers — 4, dont **deux sur la même parcelle**
+### Boîtiers, 4, dont **deux sur la même parcelle**
 
 > ⚠️ **Sans voisin, `SensorHealthAnalyzer` ne peut détecter ni dérive ni décrochage.** Il
 > compare chaque boîtier à la **médiane** de ses voisins. Deux boîtiers sur la parcelle
 > Nord sont la condition du scénario « la sonde qui ment » dans sa version complète.
 
-### Campagnes closes — au moins 2 sur la même parcelle
+### Campagnes closes, au moins 2 sur la même parcelle
 
 C'est ce qui active trois vues d'un coup :
 
-- `/plots/{id}/succession` — la suite des campagnes, les jachères ;
-- **les avertissements de monoculture** — deux tomates de suite sur la même parcelle ;
-- `/crops/{id}/compare-previous` — « mieux ou moins bien que l'an dernier ? ».
+- `/plots/{id}/succession` : la suite des campagnes, les jachères ;
+- **les avertissements de monoculture** : deux tomates de suite sur la même parcelle ;
+- `/crops/{id}/compare-previous` : « mieux ou moins bien que l'an dernier ? ».
 
 > ⚠️ Clôturez par **`POST /crops/{id}/close`** et non par `DELETE`. Seule la clôture riche
-> fige un bilan économique — sans lui, la comparaison N vs N−1 rend `metrics: []` et dit
+> fige un bilan économique, sans lui, la comparaison N vs N−1 rend `metrics: []` et dit
 > pourquoi dans `missingData`.
 >
 > Variez les **motifs** : une `RECOLTE_NORMALE` et une `PERTE_CLIMATIQUE` rendent
 > l'historique interprétable. Un rendement nul ne se lit pas de la même façon selon le
 > motif.
 
-### Récoltes — 2, **avec `unitPrice`**
+### Récoltes, 2, **avec `unitPrice`**
 
 Sans prix unitaire, la récolte est comptée pour zéro et signalée dans `missingData`. Avec,
 tout le bilan économique s'anime : produit brut, marge, marge/ha, taux de charges.
 
-### Interventions — 4, dont **une liée à une recommandation**
+### Interventions, 4, dont **une liée à une recommandation**
 
 Le `recommendationId` bascule le conseil en `APPLIQUEE` : c'est ce qui ferme la boucle et
 alimente le **taux de suivi** du bilan économique.
 
-⚠️ Renseignez `cost` — sans charges, la marge est surestimée, et `missingData` le dit.
+⚠️ Renseignez `cost` : sans charges, la marge est surestimée, et `missingData` le dit.
 
 ⚠️ Datez-en une **48 h après le début de votre série de relevés**, sinon
 `/interventions/{id}/effect` rendra `INDETERMINE` faute de fenêtre.
@@ -184,7 +184,7 @@ alimente le **taux de suivi** du bilan économique.
 
 **1. Le régulateur écarte la plupart des diagnostics.** Intervalle minimal de 5 min **et**
 aucune variation notable ⇒ `CONDITIONS_STABLES`. Sur une série dense, la plupart des
-relevés ne produiront pas de diagnostic — c'est normal. Pour en obtenir davantage, **faites
+relevés ne produiront pas de diagnostic, c'est normal. Pour en obtenir davantage, **faites
 varier les mesures** entre deux relevés.
 
 **2. Une culture `EN_COURS` est obligatoire** pour qu'un relevé produise un diagnostic.
@@ -205,7 +205,7 @@ créer un historique, **clôturez la précédente** avant d'ouvrir la suivante.
 | Vitesse | ~200 relevés/appel | instantané |
 | Cache de connaissance | évincé correctement | ⚠️ **jusqu'à 30 min de décalage** |
 
-> **Passez par l'API.** Le SQL direct donne des courbes et rien d'autre — et c'est
+> **Passez par l'API.** Le SQL direct donne des courbes et rien d'autre, et c'est
 > précisément ce qui manque à un système qui doit paraître vivant. Il ne se justifie que
 > pour des volumes que l'API ne peut pas absorber, ce qui n'est pas le cas ici.
 
@@ -234,7 +234,7 @@ Pour un jeu complet et démontrable :
 
 **Les prix.** `estimatedCost` sur les règles de connaissance est resté vide
 délibérément : les seuils agronomiques sont déjà « indicatifs et à valider », et y ajouter
-des prix inventés franchirait une ligne — un seuil approximatif oriente une *observation*,
+des prix inventés franchirait une ligne, un seuil approximatif oriente une *observation*,
 un prix approximatif oriente une *décision d'achat*.
 
 Si vous voulez montrer ce champ, saisissez un prix **sourcé** auprès d'un fournisseur

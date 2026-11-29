@@ -14,14 +14,14 @@ import java.util.Map;
  * Justification détaillée d'un diagnostic déjà produit.
  *
  * La migration V9 avait ajouté aux recommandations les colonnes qui disent
- * <em>pourquoi</em> chacune a été émise — règle d'origine, mesure concernée,
+ * <em>pourquoi</em> chacune a été émise, règle d'origine, mesure concernée,
  * valeur observée, seuil franchi. Elles étaient écrites à chaque diagnostic et
  * n'étaient exposées nulle part : l'exploitant recevait un conseil sans jamais
  * pouvoir savoir sur quoi il reposait.
  *
  * <p>C'est ce que cette réponse restitue. Un système qui conseille sans se
  * justifier demande qu'on lui fasse confiance ; un système qui montre la mesure,
- * le seuil et l'écart laisse l'agriculteur juger par lui-même — et repérer une
+ * le seuil et l'écart laisse l'agriculteur juger par lui-même, et repérer une
  * sonde qui dérive avant de suivre un conseil fondé sur elle.
  */
 @AllArgsConstructor
@@ -40,7 +40,7 @@ public class DiagnosisExplanation {
 
     private String result;
 
-    /** Nom français du résultat — voir {@code DiseaseLabeller}. */
+    /** Nom français du résultat, voir {@code DiseaseLabeller}. */
     private String resultLabel;
     private Double confidenceScore;
     private String confidenceLevel;
@@ -71,7 +71,7 @@ public class DiagnosisExplanation {
      * relançant l'inférence : les probabilités du classifieur ne sont pas
      * conservées, et les recalculer donnerait la réponse d'aujourd'hui, pas
      * celle du moment où le conseil a été émis. La comparaison porte donc sur
-     * les conditions d'apparition mesurées — exactement reproductibles, ce qui
+     * les conditions d'apparition mesurées, exactement reproductibles, ce qui
      * est précisément ce qu'on attend d'une justification a posteriori.
      *
      * <p>Vide sur un diagnostic capteur, ou produit sans relevé.

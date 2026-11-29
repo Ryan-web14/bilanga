@@ -1,5 +1,5 @@
 -- ============================================================
--- V29 — itinéraire technique : ce qui était PRÉVU sur une campagne
+-- V29, itinéraire technique : ce qui était PRÉVU sur une campagne
 --
 -- LE MANQUE COMBLÉ
 --
@@ -13,12 +13,12 @@
 --     l'exploitant, et disparaît avec lui.
 --
 -- ------------------------------------------------------------
--- LE VOCABULAIRE EST CELUI DE InterventionType — délibérément
+-- LE VOCABULAIRE EST CELUI DE InterventionType, délibérément
 --
 -- `type` reprend EXACTEMENT les valeurs de interventions.type. Le rapprochement
 -- prévu ↔ réalisé se fait sur (crop_id, type) : deux vocabulaires distincts
 -- rendraient l'appariement impossible, et il n'y aurait aucun moyen de s'en
--- apercevoir — les listes seraient simplement toujours vides.
+-- apercevoir, les listes seraient simplement toujours vides.
 --
 -- ⚠️ Ajouter une valeur à InterventionType impose donc de reprendre LES DEUX
 -- contraintes CHECK, ici et sur `interventions` (V19).
@@ -41,14 +41,14 @@ CREATE TABLE IF NOT EXISTS crop_planned_operations (
     -- La seconde est celle d'un itinéraire réutilisable : elle survit au
     -- clonage vers une campagne plantée un autre jour, là où une date ferme
     -- devrait être ressaisie ligne par ligne. Le mapper résout J+n en date
-    -- réelle à la LECTURE, depuis crops.planting_date — un calcul persisté
+    -- réelle à la LECTURE, depuis crops.planting_date, un calcul persisté
     -- deviendrait faux dès qu'on corrige la date de plantation.
     -- ------------------------------------------------------------
     planned_on          DATE,
     days_after_planting INT,
 
     -- Indicatif : à quel stade l'opération est censée tomber. Non contraint au
-    -- vocabulaire des stades — un itinéraire peut viser un stade qu'aucune
+    -- vocabulaire des stades, un itinéraire peut viser un stade qu'aucune
     -- table de seuils ne connaît, et le refuser n'apporterait rien.
     growth_stage        VARCHAR(30),
 
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS crop_planned_operations (
     CONSTRAINT chk_planned_op_when CHECK (
         planned_on IS NOT NULL OR days_after_planting IS NOT NULL),
 
-    -- Miroir exact de InterventionType — voir l'avertissement en tête.
+    -- Miroir exact de InterventionType, voir l'avertissement en tête.
     CONSTRAINT chk_planned_op_type CHECK (type IN
         ('IRRIGATION', 'FERTILISATION', 'TRAITEMENT', 'DESHERBAGE',
          'SEMIS', 'RECOLTE', 'AUTRE')),
@@ -103,8 +103,8 @@ CREATE TABLE IF NOT EXISTS crop_planned_operations (
 -- ⚠️ AUCUN statut 'EN_RETARD'.
 --
 -- C'est un état DÉRIVÉ : planned_on < aujourd'hui ET aucune intervention
--- rapprochée. Le persister obligerait à le rafraîchir — ce que rien ne fait
--- dans ce projet, qui n'a ni ordonnanceur ni tâche de fond — et il serait donc
+-- rapprochée. Le persister obligerait à le rafraîchir, ce que rien ne fait
+-- dans ce projet, qui n'a ni ordonnanceur ni tâche de fond, et il serait donc
 -- faux dès le lendemain de son écriture. Il est calculé dans le mapper.
 
 -- L'itinéraire d'une campagne, dans l'ordre chronologique.
@@ -121,7 +121,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_planned_op_intervention
 COMMENT ON TABLE crop_planned_operations IS
     'Itinéraire technique : les opérations PRÉVUES d''une campagne, à confronter '
     'aux interventions réellement menées. Le vocabulaire de `type` est celui de '
-    'InterventionType — les faire diverger rendrait le rapprochement impossible.';
+    'InterventionType, les faire diverger rendrait le rapprochement impossible.';
 
 COMMENT ON COLUMN crop_planned_operations.intervention_id IS
     'Rapprochement CONFIRMÉ uniquement. Les rapprochements automatiques sont '

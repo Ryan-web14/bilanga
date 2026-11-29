@@ -57,7 +57,7 @@ public class KnowledgeRule {
      *
      * <p><strong>Le défaut corrigé.</strong>
      * {@code recommendations.estimated_cost} existait depuis la V16 et
-     * {@code RecommendationResponse} l'exposait déjà au frontend — mais aucune
+     * {@code RecommendationResponse} l'exposait déjà au frontend, mais aucune
      * source ne le renseignait, et le champ sortait donc systématiquement à
      * {@code null}. Une capacité annoncée mais inerte coûte plus cher qu'une
      * capacité absente : le client prévoit une colonne qui reste vide, puis en
@@ -69,8 +69,8 @@ public class KnowledgeRule {
      * {@code plantedArea}.
      *
      * <p><strong>{@code null} signifie « non renseigné », jamais « gratuit ».</strong>
-     * Zéro est une valeur licite et distincte — un binage manuel ne coûte que du
-     * temps — et la contrainte {@code CHECK} de la V26 accepte donc zéro tout en
+     * Zéro est une valeur licite et distincte, un binage manuel ne coûte que du
+     * temps, et la contrainte {@code CHECK} de la V26 accepte donc zéro tout en
      * refusant le négatif.
      */
     @Column(name = "estimated_cost", precision = 14, scale = 2)

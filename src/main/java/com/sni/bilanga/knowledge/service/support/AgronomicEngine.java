@@ -202,7 +202,7 @@ public class AgronomicEngine {
      * On rapporte l'écart à l'amplitude de la plage optimale plutôt qu'au seuil
      * lui-même : une culture à exigences étroites voit ses dépassements pesés
      * plus lourdement qu'une culture tolérante, ce qui est agronomiquement juste.
-     * À défaut d'amplitude — cas des seuils nutritifs, sans maximum — on retombe
+     * À défaut d'amplitude, cas des seuils nutritifs, sans maximum, on retombe
      * sur le seuil.
      */
     private double amplitude(Double min, Double max) {

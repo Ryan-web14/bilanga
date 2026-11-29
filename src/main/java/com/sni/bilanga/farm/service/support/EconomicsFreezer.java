@@ -18,7 +18,7 @@ import java.util.Map;
  * <h2>Pourquoi cela ne viole pas le contrat « rien n'est stocké »</h2>
  *
  * <p>{@code MarginCalculator} et l'en-tête de {@code V21__harvest.sql} posent que les
- * totaux se recalculent toujours, au motif — juste — qu'« un total mis en cache diverge
+ * totaux se recalculent toujours, au motif, juste, qu'« un total mis en cache diverge
  * dès la première correction de saisie, et personne ne sait plus lequel des deux
  * chiffres croire ».
  *
@@ -27,7 +27,7 @@ import java.util.Map;
  *
  * <ol>
  *   <li>l'instantané est écrit <strong>une seule fois</strong>, à la clôture, et jamais
- *       rafraîchi — aucune route ne le permet ;</li>
+ *       rafraîchi, aucune route ne le permet ;</li>
  *   <li>il est daté et attribué, donc étiqueté « arrêté au JJ/MM » et non « le
  *       bilan » ;</li>
  *   <li><strong>la divergence est calculée et rendue avec lui.</strong> Le client voit
@@ -36,12 +36,12 @@ import java.util.Map;
  *
  * <p>Personne ne se demande donc lequel croire : les deux sont là, datés, et l'écart
  * <em>devient</em> le signal d'audit. « Le bilan arrêté le 14/03 indiquait 412 000 XAF.
- * Recalculé aujourd'hui : 388 500 XAF. » — c'est cette phrase qui transforme la tension
+ * Recalculé aujourd'hui : 388 500 XAF. », c'est cette phrase qui transforme la tension
  * du contrat en information utile.
  *
  * <p>Le cas concret qu'elle attrape : {@code harvestRepository.delete()} est une
  * suppression <strong>réelle</strong> (assumée, javadoc explicite). Une récolte
- * supprimée après clôture rend le bilan figé faux — et la ligne de divergence est
+ * supprimée après clôture rend le bilan figé faux, et la ligne de divergence est
  * exactement ce qui le rend visible.
  *
  * <p>Sans état ni transaction.
@@ -84,7 +84,7 @@ public class EconomicsFreezer {
      * chaîne.</strong> La colonne est un {@code jsonb} : Hibernate en attend une
      * structure, pas du texte. Le passage par l'{@code ObjectMapper} du projet garantit
      * en outre que les identifiants Snowflake sortent en <strong>chaînes</strong>, comme
-     * partout ailleurs dans l'API — {@code JacksonConfig} enregistre
+     * partout ailleurs dans l'API, {@code JacksonConfig} enregistre
      * {@code ToStringSerializer} pour {@code Long}.
      *
      * <p>⚠️ <strong>Ne jamais re-désérialiser cette carte en {@code PlotEconomics}.</strong>
@@ -96,7 +96,7 @@ public class EconomicsFreezer {
      *
      * <p>C'est la seule décision de cette classe qu'aucune migration future ne pourrait
      * rattraper. Le jour où une parcelle sera divisée en zones, il y aura des bilans
-     * figés de parcelle et des bilans figés de zone — et <strong>rien dans la charge
+     * figés de parcelle et des bilans figés de zone, et <strong>rien dans la charge
      * utile ne les distinguera</strong> si le discriminant n'a pas été écrit dès le
      * premier jour. On ne peut pas déduire après coup une portée qui n'a jamais été
      * enregistrée. Coût aujourd'hui : deux clés.
@@ -120,7 +120,7 @@ public class EconomicsFreezer {
      *
      * <p>Rend une <strong>phrase explicite</strong> quand rien n'a bougé, jamais une
      * liste vide : « identique » est une information rassurante, et un tableau vide
-     * obligerait le client à l'interpréter — au risque d'afficher un blanc là où il faut
+     * obligerait le client à l'interpréter, au risque d'afficher un blanc là où il faut
      * lire « rien n'a été modifié depuis la clôture ».
      */
     public Divergence divergence(Map<String, Object> frozen, PlotEconomics current) {
@@ -171,7 +171,7 @@ public class EconomicsFreezer {
     /**
      * @param diverged  vrai si au moins un montant ou volume a changé
      * @param changes   les écarts, un par ligne, rédigés
-     * @param statement formulation complète, prête à afficher — <strong>jamais nulle</strong>
+     * @param statement formulation complète, prête à afficher, <strong>jamais nulle</strong>
      */
     public record Divergence(boolean diverged, List<String> changes, String statement) {
     }
@@ -190,7 +190,7 @@ public class EconomicsFreezer {
      * <p>Nécessaire parce que les deux côtés ne viennent pas du même chemin : le figé a
      * fait un aller-retour par {@code jsonb} et peut porter {@code "412000.00"} là où le
      * vivant porte {@code 412000.0}. Une comparaison de chaînes signalerait alors une
-     * divergence qui n'existe pas — et un faux positif sur un écran d'audit est pire
+     * divergence qui n'existe pas, et un faux positif sur un écran d'audit est pire
      * qu'un silence : il apprend à ignorer le signal.
      */
     private boolean numericallyEqual(String before, String after) {

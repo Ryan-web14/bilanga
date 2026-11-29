@@ -20,11 +20,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * Les quatre refus, et le repli de date.
  *
  * <p>Le refus qui compte le plus est celui de la <strong>seconde clôture</strong> :
- * sans lui, réécrire le bilan figé en ferait un total mis en cache — exactement ce que
+ * sans lui, réécrire le bilan figé en ferait un total mis en cache, exactement ce que
  * le contrat de {@code MarginCalculator} interdit, et ce que la clôture prétend
  * respecter.
  */
-@DisplayName("CropClosureValidator — ce qu'une clôture doit satisfaire")
+@DisplayName("CropClosureValidator, ce qu'une clôture doit satisfaire")
 class CropClosureValidatorTest {
 
     private final CropClosureValidator validator = new CropClosureValidator();
@@ -64,7 +64,7 @@ class CropClosureValidatorTest {
          * {@code closedAt}, le motif et surtout le <em>bilan figé</em>. Tout l'intérêt
          * d'un instantané est qu'il ne bouge plus : le réécrire en ferait un total mis en
          * cache, c'est-à-dire précisément ce que le contrat de {@code MarginCalculator}
-         * interdit — et que la clôture prétend respecter.
+         * interdit, et que la clôture prétend respecter.
          */
         @Test
         @DisplayName("une campagne DÉJÀ terminée ne se referme pas")
@@ -92,7 +92,7 @@ class CropClosureValidatorTest {
 
         /**
          * Le motif est ce qui rend l'historique interprétable. Sans lui, un rendement nul
-         * après une récolte normale — problème agronomique à chercher — se confond avec un
+         * après une récolte normale, problème agronomique à chercher, se confond avec un
          * rendement nul après une perte climatique, qui ne signale que la météo.
          */
         @Test
@@ -106,7 +106,7 @@ class CropClosureValidatorTest {
 
         /**
          * Insidieux : une date future passerait les contrôles de base, puis ferait
-         * apparaître la campagne comme close alors qu'elle pousse encore — et le bilan
+         * apparaître la campagne comme close alors qu'elle pousse encore, et le bilan
          * figé compterait des récoltes qui n'ont pas eu lieu.
          */
         @Test
@@ -119,7 +119,7 @@ class CropClosureValidatorTest {
         }
 
         @Test
-        @DisplayName("aujourd'hui est accepté — c'est la borne, pas au-delà")
+        @DisplayName("aujourd'hui est accepté, c'est la borne, pas au-delà")
         void todayIsAccepted() {
             assertThatCode(() -> validator.validate(
                     openCrop(), LocalDate.now(), CropClosureReason.RECOLTE_NORMALE))
@@ -136,7 +136,7 @@ class CropClosureValidatorTest {
         }
 
         @Test
-        @DisplayName("le jour même de la plantation est accepté — une campagne peut échouer d'emblée")
+        @DisplayName("le jour même de la plantation est accepté, une campagne peut échouer d'emblée")
         void endOnPlantingDayIsAccepted() {
             assertThatCode(() -> validator.validate(
                     openCrop(), PLANTED, CropClosureReason.ERREUR_DE_SAISIE))
@@ -144,7 +144,7 @@ class CropClosureValidatorTest {
         }
 
         /**
-         * Sans date de plantation, on ne peut rien vérifier — mais on ne refuse pas :
+         * Sans date de plantation, on ne peut rien vérifier, mais on ne refuse pas :
          * la campagne existe, et l'empêcher de se clore pour une donnée manquante à la
          * création serait la laisser ouverte indéfiniment.
          */
@@ -192,7 +192,7 @@ class CropClosureValidatorTest {
          * fausse.
          */
         @Test
-        @DisplayName("à défaut, le jour de la saisie — et non la date de récolte prévue")
+        @DisplayName("à défaut, le jour de la saisie, et non la date de récolte prévue")
         void fallsBackToTodayNotToExpectedHarvest() {
             assertThat(validator.effectiveEndDate(null)).isEqualTo(LocalDate.now());
         }

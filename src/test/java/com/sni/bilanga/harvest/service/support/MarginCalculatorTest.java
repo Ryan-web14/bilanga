@@ -28,11 +28,11 @@ import static org.mockito.ArgumentMatchers.anyLong;
  *
  * <p>Ce calcul est celui qui <em>quantifie</em> l'apport de la plateforme. Un
  * chiffre faux y est plus dommageable qu'ailleurs : il n'est pas visiblement
- * absurde, il est simplement optimiste — et rien ne le distingue d'un chiffre
+ * absurde, il est simplement optimiste, et rien ne le distingue d'un chiffre
  * juste. D'où {@code missingData}, qui doit toujours dire pourquoi un total est
  * bas.
  */
-@DisplayName("MarginCalculator — un total sans réserve serait lu comme un résultat")
+@DisplayName("MarginCalculator, un total sans réserve serait lu comme un résultat")
 class MarginCalculatorTest {
 
     private HarvestRepository harvestRepository;
@@ -133,7 +133,7 @@ class MarginCalculatorTest {
     // ============================================================
 
     @Nested
-    @DisplayName("missingData — pourquoi un chiffre est bas")
+    @DisplayName("missingData, pourquoi un chiffre est bas")
     class MissingData {
 
         /**
@@ -208,7 +208,7 @@ class MarginCalculatorTest {
 
         /**
          * <strong>La réserve n'est pas conditionnelle.</strong> Le rapprochement
-         * « conseils suivis / rendement » est descriptif, jamais causal — et un jury
+         * « conseils suivis / rendement » est descriptif, jamais causal, et un jury
          * le demanderait de toute façon.
          */
         @Test
@@ -416,7 +416,7 @@ class MarginCalculatorTest {
     // ============================================================
 
     @Test
-    @DisplayName("sans culture, le bilan reste calculable — la parcelle existe indépendamment")
+    @DisplayName("sans culture, le bilan reste calculable, la parcelle existe indépendamment")
     void worksWithoutCrop() {
         harvests(List.of(harvest(1000d, "kg", new BigDecimal("500"), "XAF")));
 

@@ -32,19 +32,19 @@ import java.util.Set;
  *
  * <p><strong>La règle appliquée.</strong>
  * <ul>
- *   <li>utilisateur privilégié ({@code ADMIN}, {@code SUPER_ADMIN}) — aucune restriction ;</li>
- *   <li><strong>propriétaire direct</strong> de la parcelle — accès complet, inconditionnel ;</li>
- *   <li><strong>membre de l'exploitation</strong> à laquelle la parcelle est rattachée —
+ *   <li>utilisateur privilégié ({@code ADMIN}, {@code SUPER_ADMIN}), aucune restriction ;</li>
+ *   <li><strong>propriétaire direct</strong> de la parcelle, accès complet, inconditionnel ;</li>
+ *   <li><strong>membre de l'exploitation</strong> à laquelle la parcelle est rattachée -
  *       accès modulé par son rôle ({@link AccessScope}) ;</li>
- *   <li>utilisateur ordinaire sans lien — refusé ;</li>
- *   <li>appelant non authentifié — refusé.</li>
+ *   <li>utilisateur ordinaire sans lien, refusé ;</li>
+ *   <li>appelant non authentifié, refusé.</li>
  * </ul>
  *
  * <p><strong>L'organisation n'est jamais bloquante.</strong> C'est la propriété
  * la plus importante de cette classe, et elle est intentionnelle :
  * <ul>
  *   <li>une parcelle <em>sans</em> exploitation se comporte exactement comme
- *       avant la V22 — la seule question posée est celle de la propriété
+ *       avant la V22, la seule question posée est celle de la propriété
  *       directe, et aucune requête supplémentaire n'est même émise ;</li>
  *   <li>l'appartenance à une exploitation <em>ajoute</em> un accès, elle n'en
  *       retire aucun : le propriétaire direct garde le sien même s'il n'est pas
@@ -72,7 +72,7 @@ public class AccessGuard {
     /**
      * Identifiant du propriétaire à retenir pour une recherche.
      *
-     * @param requestedUserId ce que l'appelant a demandé — ignoré s'il n'a pas
+     * @param requestedUserId ce que l'appelant a demandé, ignoré s'il n'a pas
      *                        le droit de consulter les données d'autrui
      * @return le filtre à appliquer, ou {@code null} pour « sans restriction »
      */
@@ -90,7 +90,7 @@ public class AccessGuard {
      * conseiller doit voir les parcelles de l'exploitation qu'il suit, dont il
      * n'est pourtant propriétaire d'aucune. Vide si le cloisonnement est
      * inactif, si l'appelant est privilégié, ou s'il n'appartient à aucune
-     * exploitation — le cas majoritaire, qui retombe alors sur la seule
+     * exploitation, le cas majoritaire, qui retombe alors sur la seule
      * propriété directe.
      */
     public List<Long> visibleFarmIds() {
@@ -105,7 +105,7 @@ public class AccessGuard {
      * Vérifie que l'appelant a le droit de voir cette parcelle.
      *
      * <p>Appelée depuis {@code PlotService.require(id)}, par où passe l'accès à
-     * une parcelle dans tous les domaines — cultures, boîtiers, relevés,
+     * une parcelle dans tous les domaines, cultures, boîtiers, relevés,
      * diagnostics, observations, interventions, récoltes. Un seul contrôle
      * couvre donc l'ensemble.
      */
@@ -113,10 +113,10 @@ public class AccessGuard {
         // Un appareil authentifié par clé partagée n'a PAS d'utilisateur, et ne peut
         // pas en avoir : un microcontrôleur ne gère pas de cycle de vie de jeton.
         // Sans cette exception, la chaîne capteur entière était refusée en production
-        // — le relevé arrivait, et le diagnostic échouait en ForbiddenException.
+        //, le relevé arrivait, et le diagnostic échouait en ForbiddenException.
         //
         // Ce que cela n'ouvre pas : la clé reste exigée en amont, et l'appareil ne
-        // choisit pas sa parcelle — elle se déduit de son identité matérielle.
+        // choisit pas sa parcelle, elle se déduit de son identité matérielle.
         if (!isEnabled() || MachineContext.isDevice() || isPrivileged() || plot == null) {
             return;
         }
@@ -133,7 +133,7 @@ public class AccessGuard {
     /**
      * Vérifie l'accès à un domaine <em>précis</em> des données de la parcelle.
      *
-     * <p>Employée là où le domaine importe — typiquement le bilan économique,
+     * <p>Employée là où le domaine importe, typiquement le bilan économique,
      * qu'un technicien ou un ouvrier n'a pas à consulter. Le propriétaire direct
      * n'est jamais concerné par cette distinction : elle ne s'applique qu'aux
      * membres d'une exploitation, dont le rôle dit ce qu'ils sont venus faire.

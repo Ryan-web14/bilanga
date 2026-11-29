@@ -4,7 +4,7 @@ package com.sni.bilanga.enums;
  * Famille de modèle enregistrée dans {@code ai_models}.
  *
  * {@code VISION} est décliné par culture (un modèle tomate, un modèle manioc) ;
- * {@code TABULAR} est unique et transverse — sa colonne {@code crop_name} reste nulle.
+ * {@code TABULAR} est unique et transverse, sa colonne {@code crop_name} reste nulle.
  */
 public enum ModelType {
 

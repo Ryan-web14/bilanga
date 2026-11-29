@@ -35,10 +35,10 @@ import java.util.Set;
  * <ul>
  *   <li><strong>La date résolue.</strong> Une opération datée en {@code J+n} n'a pas de
  *       date en base. La calculer à l'écriture la rendrait fausse dès qu'on corrige la
- *       date de plantation — et c'est justement la correction la plus fréquente.</li>
+ *       date de plantation, et c'est justement la correction la plus fréquente.</li>
  *   <li><strong>Le retard.</strong> Le projet n'a ni ordonnanceur ni tâche de fond : un
  *       statut {@code EN_RETARD} persisté serait faux dès le lendemain.</li>
- *   <li><strong>Le rapprochement automatique.</strong> Voir {@link ItineraryMatcher} —
+ *   <li><strong>Le rapprochement automatique.</strong> Voir {@link ItineraryMatcher} -
  *       un mauvais appariement qui se recalcule disparaît, celui qui s'écrit doit être
  *       défait à la main.</li>
  * </ul>
@@ -81,7 +81,7 @@ public class ItineraryAssembler {
 
         // ------------------------------------------------------------
         // 1. Résoudre les dates. Une opération en J+n sur une campagne sans date de
-        //    plantation reste non datable — et on le dit, plutôt que de la faire
+        //    plantation reste non datable, et on le dit, plutôt que de la faire
         //    disparaître de la séquence sans explication.
         // ------------------------------------------------------------
         Map<Long, LocalDate> resolved = new LinkedHashMap<>();
@@ -325,7 +325,7 @@ public class ItineraryAssembler {
         BigDecimal spent = sum(lines, PlannedOperationResponse::getInterventionCost);
 
         // Un écart calculé contre zéro ferait passer une absence de saisie pour une
-        // économie — c'est la lecture la plus flatteuse, et la plus fausse.
+        // économie, c'est la lecture la plus flatteuse, et la plus fausse.
         BigDecimal variance = estimated == null || spent == null
                 ? null : spent.subtract(estimated);
 

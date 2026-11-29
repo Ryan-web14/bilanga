@@ -103,7 +103,7 @@ public class OrganizationServiceImpl implements OrganizationService {
      * <p>Les exploitations rattachées <strong>survivent</strong> : la clé
      * étrangère est en {@code ON DELETE SET NULL}, mais on ne l'exerce même pas.
      * Archiver signale que la coopérative n'est plus active, sans rien retirer à
-     * personne — supprimer ferait disparaître le rattachement historique de
+     * personne, supprimer ferait disparaître le rattachement historique de
      * quarante exploitations pour une décision administrative.
      */
     @Override
@@ -191,7 +191,7 @@ public class OrganizationServiceImpl implements OrganizationService {
      * <p>Les parcelles rattachées <strong>survivent et redeviennent
      * indépendantes</strong> : leur propriétaire garde son accès, puisqu'il ne
      * l'a jamais tenu de l'exploitation. C'est la propriété qui rend cette
-     * hiérarchie non bloquante — dissoudre une exploitation ne peut pas priver
+     * hiérarchie non bloquante, dissoudre une exploitation ne peut pas priver
      * quelqu'un de ses propres parcelles.
      */
     @Override
@@ -338,7 +338,7 @@ public class OrganizationServiceImpl implements OrganizationService {
     }
 
     /**
-     * Motif LIKE déjà en minuscules — même raison que dans {@code PlotServiceImpl} :
+     * Motif LIKE déjà en minuscules, même raison que dans {@code PlotServiceImpl} :
      * appliquer {@code lower()} au paramètre côté SQL empêche PostgreSQL d'en
      * inférer le type lorsqu'il est nul.
      */

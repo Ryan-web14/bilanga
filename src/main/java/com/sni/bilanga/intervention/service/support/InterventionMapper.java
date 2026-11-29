@@ -48,8 +48,8 @@ public class InterventionMapper {
     /**
      * Dose et unité réunies en une chaîne lisible.
      *
-     * Les deux champs restent séparés en base — on doit pouvoir sommer les
-     * doses — mais les recomposer côté client conduit chacun à formater
+     * Les deux champs restent séparés en base, on doit pouvoir sommer les
+     * doses, mais les recomposer côté client conduit chacun à formater
      * différemment, et à afficher « 12.5 » sans unité quand elle manque.
      */
     private String dosage(Intervention i) {
@@ -64,7 +64,7 @@ public class InterventionMapper {
      * Extrait du conseil suivi.
      *
      * Le contenu intégral d'une recommandation fait plusieurs phrases ; le
-     * charger entier dans chaque ligne de liste noierait l'information utile —
+     * charger entier dans chaque ligne de liste noierait l'information utile -
      * qui est simplement « cette action répondait à tel conseil ».
      */
     private String excerpt(Intervention i) {

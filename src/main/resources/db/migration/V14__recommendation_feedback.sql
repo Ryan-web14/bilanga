@@ -1,10 +1,10 @@
 -- ============================================================
--- V14 — Retour de l'exploitant sur les conseils
+-- V14, Retour de l'exploitant sur les conseils
 --
 -- La colonne `status` existait depuis la V2 avec la valeur ACTIVE, et rien ne
 -- la faisait jamais changer : tous les conseils naissaient à traiter et y
 -- restaient. Impossible, dans ces conditions, de répondre à la seule question
--- qui valide un système expert — « ses conseils sont-ils suivis ? ».
+-- qui valide un système expert, « ses conseils sont-ils suivis ? ».
 --
 -- La V11 a ouvert le vocabulaire (ACTIVE | APPLIQUEE | IGNOREE). Deux colonnes
 -- de plus suffisent à rendre le retour exploitable :
@@ -12,7 +12,7 @@
 --   · feedback_at   : quand la réponse a été donnée. Un conseil appliqué trois
 --                     jours après son émission n'a pas la même portée qu'un
 --                     conseil appliqué dans l'heure.
---   · feedback_note : le motif. C'est sur les conseils écartés qu'il compte —
+--   · feedback_note : le motif. C'est sur les conseils écartés qu'il compte -
 --                     c'est là que se trouve ce qui permettra d'amender la règle.
 -- ============================================================
 

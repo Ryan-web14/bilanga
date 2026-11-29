@@ -83,7 +83,7 @@ public class PlotController {
      * Série temporelle agrégée de la parcelle : min, moyenne et max par intervalle.
      *
      * Tracer une courbe sur un mois demandait jusqu'ici de rapatrier tous les
-     * relevés bruts — plusieurs milliers pour une parcelle instrumentée — et de
+     * relevés bruts, plusieurs milliers pour une parcelle instrumentée, et de
      * les regrouper côté client. L'agrégation revient à la base.
      */
     @GetMapping("/{id}/history")
@@ -101,7 +101,7 @@ public class PlotController {
      * Chronologie unifiée : ce qui est arrivé à la parcelle, dans l'ordre.
      *
      * <p>Relevés marquants, diagnostics, alertes et leurs résolutions,
-     * observations, changements de stade — en un seul flux trié. Composer cette
+     * observations, changements de stade, en un seul flux trié. Composer cette
      * vue demandait jusqu'ici quatre appels et un tri côté client, refait
      * différemment par chacun.
      *
@@ -126,7 +126,7 @@ public class PlotController {
      * <p><strong>Ce que cela met au jour.</strong> Une parcelle n'est pas une suite de
      * campagnes indépendantes : ce qui y a poussé l'an dernier conditionne ce qui y
      * pousse cette année. Le système stockait toutes les campagnes sans jamais les
-     * présenter dans l'ordre — trois informations agronomiques réelles restaient donc
+     * présenter dans l'ordre, trois informations agronomiques réelles restaient donc
      * invisibles : les intervalles de sol nu, la monoculture, et le précédent cultural.
      *
      * <p>{@code monocultureWarnings} signale une même espèce cultivée deux campagnes de
@@ -174,7 +174,7 @@ public class PlotController {
      * Bilan économique : produit, charges, marge, rendement.
      *
      * <p>Tout est recalculé depuis les récoltes, les interventions et la surface
-     * plantée — rien n'est ressaisi, ce qui est précisément ce qui fait la
+     * plantée, rien n'est ressaisi, ce qui est précisément ce qui fait la
      * valeur de l'agrégat : un total tenu à la main diverge dès la deuxième
      * campagne.
      *
@@ -197,7 +197,7 @@ public class PlotController {
      * Série agrégée au format CSV.
      *
      * <p>Même agrégation que {@code /history}, sous une forme qu'un tableur
-     * ouvre directement. Utile à l'exploitant, à l'agronome — et aux annexes du
+     * ouvre directement. Utile à l'exploitant, à l'agronome, et aux annexes du
      * mémoire, où une courbe se justifie par ses données.
      *
      * <p>Point-virgule et non virgule : c'est le séparateur qu'attend un tableur

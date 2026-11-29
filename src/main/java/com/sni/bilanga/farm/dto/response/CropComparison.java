@@ -13,7 +13,7 @@ import java.util.List;
  *
  * <p><strong>Pourquoi la même culture.</strong> Opposer une tomate à un manioc ne dit
  * rien : ni les rendements, ni les cycles, ni les charges ne sont commensurables. La
- * comparaison n'a de sens qu'à espèce constante — c'est ce qui permet de lire « 2 300
+ * comparaison n'a de sens qu'à espèce constante, c'est ce qui permet de lire « 2 300
  * kg/ha contre 1 900 l'an dernier » comme une information et non comme un artefact.
  *
  * <p><strong>Ce que la comparaison n'établit pas.</strong> Un écart de rendement entre
@@ -38,7 +38,7 @@ public class CropComparison {
     /**
      * La campagne précédente de la même culture.
      *
-     * <p>{@code null} s'il n'y en a pas — premier passage de cette culture sur cette
+     * <p>{@code null} s'il n'y en a pas, premier passage de cette culture sur cette
      * parcelle. {@link #summary} l'énonce alors explicitement plutôt que de rendre une
      * comparaison vide.
      */
@@ -62,7 +62,7 @@ public class CropComparison {
      * Réserve, <strong>toujours renseignée</strong>.
      *
      * <p>Un écart constate, il n'explique pas. L'afficher sans réserve ferait lire une
-     * corrélation comme une cause — et c'est exactement l'erreur qu'un exploitant
+     * corrélation comme une cause, et c'est exactement l'erreur qu'un exploitant
      * commettra s'il a suivi les conseils cette année et pas l'an dernier.
      */
     private String limitation;
@@ -76,7 +76,7 @@ public class CropComparison {
      * L'écart sur un indicateur.
      *
      * @param changePercent variation relative ; {@code null} si la valeur antérieure est
-     *                      nulle — diviser par zéro afficherait « +∞ », ce qui ne se lit
+     *                      nulle, diviser par zéro afficherait « +∞ », ce qui ne se lit
      *                      pas
      * @param better        {@code true} si l'évolution va dans le sens souhaitable,
      *                      {@code false} sinon, {@code null} quand la direction n'a pas

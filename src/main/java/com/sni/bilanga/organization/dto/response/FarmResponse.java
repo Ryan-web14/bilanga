@@ -32,8 +32,8 @@ public class FarmResponse {
     private String statusLabel;
 
     /**
-     * Parcelles rattachées. Zéro n'est pas une anomalie — l'exploitation vient
-     * d'être créée — mais c'est une information que la liste doit montrer, sans
+     * Parcelles rattachées. Zéro n'est pas une anomalie, l'exploitation vient
+     * d'être créée, mais c'est une information que la liste doit montrer, sans
      * quoi on ne comprend pas pourquoi elle n'apparaît nulle part ailleurs.
      */
     @JsonSerialize(using = CounterSerializer.class)

@@ -25,7 +25,7 @@ public class KnowledgeRuleRequest {
     /**
      * Coût indicatif de l'action, PAR HECTARE (V26, A11).
      *
-     * <p>Facultatif. Non renseigné, le conseil produit portera un coût nul —
+     * <p>Facultatif. Non renseigné, le conseil produit portera un coût nul -
      * ce qui est l'état de TOUTES les règles semées : aucun prix n'a été inventé,
      * un prix approximatif orientant une décision d'achat là où un seuil
      * approximatif n'orientait qu'une observation.

@@ -34,7 +34,7 @@ public class EmailDeliveryTracker {
      * n'est pas arrivé.
      *
      * <p>La date place le courriel dans le temps, le suffixe aléatoire le distingue. La
-     * clé technique reste l'identifiant Snowflake de la ligne — celle-ci n'a pas à être
+     * clé technique reste l'identifiant Snowflake de la ligne, celle-ci n'a pas à être
      * unique au sens de la base.
      */
     private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();

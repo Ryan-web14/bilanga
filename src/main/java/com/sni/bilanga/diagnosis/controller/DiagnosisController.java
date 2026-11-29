@@ -112,7 +112,7 @@ public class DiagnosisController {
      *
      * <p>La base de connaissance est pilotable par API, mais rien ne disait à
      * l'agronome ce que change un ajustement de seuil : il modifiait, puis attendait
-     * le prochain relevé — sur des conditions différentes de celles qui l'avaient
+     * le prochain relevé, sur des conditions différentes de celles qui l'avaient
      * interrogé. Le rejeu rend la question vérifiable : « qu'aurait dit le système,
      * sur ce relevé précis, si ce seuil avait été à 32 % ? ».
      *
@@ -137,7 +137,7 @@ public class DiagnosisController {
      * {@code GET /plots/{id}/history} rend des intervalles agrégés : un point de courbe
      * porte un {@code bucket}, un décompte et des min/moy/max, mais ni identifiant de
      * relevé ni identifiant de diagnostic. Cliquer sur un creux d'humidité du 12 mars
-     * ne menait nulle part — alors que c'est exactement le geste qu'on fait pour
+     * ne menait nulle part, alors que c'est exactement le geste qu'on fait pour
      * comprendre un incident. Le {@code bucket} du point cliqué s'envoie ici tel quel
      * comme valeur de {@code at}.
      *
@@ -145,11 +145,11 @@ public class DiagnosisController {
      * {@code SUR_CE_RELEVE} signifie que la conclusion vient de ces mesures ;
      * {@code EN_VIGUEUR} qu'elle est seulement celle qui s'affichait alors, avec son
      * âge dans {@code diagnosticAgeMinutes}. Les confondre attribuerait à une mesure
-     * une conclusion qu'elle n'a pas produite — et {@code EN_VIGUEUR} est le cas
+     * une conclusion qu'elle n'a pas produite, et {@code EN_VIGUEUR} est le cas
      * <em>ordinaire</em>, non l'exception : le système ne conclut pas à chaque relevé.
      *
      * <p>⚠️ {@code limitation} est toujours renseigné. Cette vue superpose trois choses
-     * d'inégale solidité — des mesures enregistrées, une conclusion peut-être seulement
+     * d'inégale solidité, des mesures enregistrées, une conclusion peut-être seulement
      * contemporaine, et un recalcul partiel. Les afficher au même rang ferait passer
      * une reconstitution pour un enregistrement.
      *

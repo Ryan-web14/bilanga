@@ -16,7 +16,7 @@ public class UnauthorizedException extends BaseException {
   }
 
   /**
-   * Refus d'authentification avec un code métier précis — par exemple
+   * Refus d'authentification avec un code métier précis, par exemple
    * {@code INVALID_DEVICE_KEY} pour un boîtier de terrain, que rien ne
    * distinguait jusqu'ici d'un échec de connexion utilisateur.
    */

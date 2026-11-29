@@ -13,7 +13,7 @@ import java.time.Instant;
  * Intention d'envoi, écrite dans la transaction qui lève l'alerte.
  *
  * Notifier directement depuis le service d'alerte exposerait à perdre l'envoi
- * si le canal est momentanément indisponible — et, pire, à envoyer une
+ * si le canal est momentanément indisponible, et, pire, à envoyer une
  * notification pour une alerte dont la transaction finirait par échouer.
  * Enregistrer l'intention puis la traiter règle les deux : rien n'est envoyé
  * pour une alerte qui n'existe pas, rien n'est perdu si le canal ne répond pas.
@@ -70,7 +70,7 @@ public class NotificationOutbox {
      *
      * <p>Cinq alertes en dix minutes doivent faire un message, pas cinq. Sans
      * cela, une parcelle qui bascule d'un coup vide le crédit SMS de
-     * l'exploitation et sature le téléphone de l'exploitant — qui coupera ses
+     * l'exploitation et sature le téléphone de l'exploitant, qui coupera ses
      * notifications, y compris celles qui comptent.
      */
     @Column(name = "group_key", length = 120)

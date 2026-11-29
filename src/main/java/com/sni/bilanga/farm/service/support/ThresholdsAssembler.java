@@ -23,7 +23,7 @@ import java.util.Objects;
  *
  * <p>{@link CropRequirementResolver#resolve} fusionne depuis toujours les seuils
  * généraux de la culture avec les surcharges de stade (V10). Cette classe se contente de
- * demander <em>les deux</em> — la base seule, puis la fusion — et de comparer champ par
+ * demander <em>les deux</em>, la base seule, puis la fusion, et de comparer champ par
  * champ pour dire d'où vient chaque valeur.
  *
  * <h2>Pourquoi l'origine compte</h2>

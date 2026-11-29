@@ -64,7 +64,7 @@ public class CropRequirementResolver {
      *
      * <p>Exposé pour que l'origine de chaque valeur puisse être dite : sans le terme de
      * comparaison, {@link #resolve} rend une plage sans qu'on sache si elle vient de la
-     * culture ou de la phase — or c'est précisément ce qui explique qu'une même mesure
+     * culture ou de la phase, or c'est précisément ce qui explique qu'une même mesure
      * déclenche un conseil à un stade et pas à un autre.
      *
      * <p>Copie défensive, comme {@link #resolve} : rendre l'entité gérée exposerait ses

@@ -80,13 +80,13 @@ public class RoleAssignmentAdminController {
      * c'est ce qui justifie de l'instrumenter en priorité : elle décide de ce que
      * pourront faire <em>tous</em> les comptes portant ce rôle. Un
      * {@code PATCH} malencontreux qui omettrait {@code SYSTEM:USERS} de la liste
-     * retirerait à tous les administrateurs la capacité de gérer les comptes — y
+     * retirerait à tous les administrateurs la capacité de gérer les comptes, y
      * compris celle de réparer l'erreur.
      *
      * <p>Le journal consignait seulement « quelqu'un a remplacé les permissions du
      * rôle 3 ». Ce qu'il faut savoir est : <em>lesquelles ont été retirées</em>.
      * D'où un diff exprimé en {@code added} / {@code removed} plutôt que champ par
-     * champ — un remplacement d'ensemble se lit en différence d'ensembles, non en
+     * champ, un remplacement d'ensemble se lit en différence d'ensembles, non en
      * comparaison d'attributs.
      */
     @PatchMapping("/roles/{roleId}/permissions")

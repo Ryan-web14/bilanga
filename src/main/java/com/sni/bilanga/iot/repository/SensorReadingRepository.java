@@ -34,13 +34,13 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, Lo
      *
      * <p><strong>Aucune migration n'a été nécessaire</strong> :
      * {@code idx_readings_plot_date (plot_id, recorded_at DESC)} existe depuis la V5
-     * et convient exactement — PostgreSQL descend l'index et s'arrête à la première
+     * et convient exactement, PostgreSQL descend l'index et s'arrête à la première
      * ligne.
      *
      * <p>Le choix du relevé « le plus proche » se tranche <em>en Java</em>, en
      * comparant les deux candidats de part et d'autre. Un {@code order by abs(...)}
      * en SQL serait plus court à écrire mais non-sargable, donc incapable d'utiliser
-     * l'index — sur une table de séries temporelles, c'est la différence entre lire
+     * l'index, sur une table de séries temporelles, c'est la différence entre lire
      * une ligne et balayer l'historique entier.
      */
     Optional<SensorReading> findFirstByPlot_IdAndRecordedAtLessThanEqualOrderByRecordedAtDesc(
@@ -50,7 +50,7 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, Lo
      * Premier relevé <strong>à ou après</strong> un instant donné.
      *
      * <p>Le pendant de la méthode précédente. Les deux sont nécessaires : un instant
-     * choisi dans un trou de transmission — coupure réseau, boîtier à plat — n'a pas
+     * choisi dans un trou de transmission, coupure réseau, boîtier à plat, n'a pas
      * de relevé antérieur proche, et le suivant est alors la meilleure réponse. Ne
      * garder que le passé rendrait « aucune donnée » là où la donnée existe, dix
      * minutes plus tard.
@@ -59,7 +59,7 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, Lo
             Long plotId, Instant at);
 
     /**
-     * Fenêtre récente d'un boîtier donné — l'unité d'analyse de la santé des
+     * Fenêtre récente d'un boîtier donné, l'unité d'analyse de la santé des
      * sondes. Raisonner à l'échelle de la parcelle mêlerait les mesures de
      * plusieurs boîtiers et masquerait précisément ce qu'on cherche : celui qui
      * s'écarte des autres.
@@ -116,14 +116,14 @@ public interface SensorReadingRepository extends JpaRepository<SensorReading, Lo
      *
      * <p>Requête native : {@code date_trunc} est propre à PostgreSQL et n'a pas
      * d'équivalent en JPQL. L'unité vient d'un paramètre lié, pas d'une
-     * concaténation — et {@code HistoryGranularity} garantit en amont qu'elle
+     * concaténation, et {@code HistoryGranularity} garantit en amont qu'elle
      * fait partie d'un jeu fermé.
      *
      * <p>Les huit mesures sont renvoyées d'un bloc plutôt que sélectionnées à la
      * demande : construire dynamiquement la liste des colonnes compliquerait la
      * requête pour économiser quelques octets sur des lignes déjà agrégées.
      *
-     * <p>L'ordre des colonnes est repris tel quel par le service — le modifier
+     * <p>L'ordre des colonnes est repris tel quel par le service, le modifier
      * ici sans l'y reporter fausserait silencieusement toutes les statistiques.
      */
     @Query(value = """

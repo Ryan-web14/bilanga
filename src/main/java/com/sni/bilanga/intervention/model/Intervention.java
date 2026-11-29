@@ -21,7 +21,7 @@ import java.time.Instant;
  * pas ce qui a été fait. {@code Observation} ne porte qu'une note libre ;
  * {@code Recommendation.status = APPLIQUEE} dit qu'un conseil a été suivi, sans
  * dire comment, quand, à quelle dose ni pour quel coût. La chaîne s'arrêtait au
- * conseil — et rien ne permettait de dire si le système sert à quelque chose.
+ * conseil, et rien ne permettait de dire si le système sert à quelque chose.
  *
  * <p><strong>Pourquoi {@link #recommendation} est facultative.</strong> Les
  * exploitants agissent aussi de leur propre chef, et ce sont précisément ces

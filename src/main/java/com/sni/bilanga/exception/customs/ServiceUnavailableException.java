@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 /**
- * Dépendance externe momentanément hors service — en pratique le microservice
+ * Dépendance externe momentanément hors service, en pratique le microservice
  * d'inférence.
  *
  * Distincte d'une erreur interne : rien n'est cassé côté backend, et l'appelant

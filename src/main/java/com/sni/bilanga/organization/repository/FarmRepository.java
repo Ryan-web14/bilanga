@@ -35,8 +35,8 @@ public interface FarmRepository extends JpaRepository<Farm, Long> {
     /**
      * Décompte des parcelles rattachées, pour la vue de liste.
      *
-     * Une exploitation sans parcelle n'est pas une anomalie — elle vient d'être
-     * créée — mais c'est une information que la liste doit montrer, sans quoi
+     * Une exploitation sans parcelle n'est pas une anomalie, elle vient d'être
+     * créée, mais c'est une information que la liste doit montrer, sans quoi
      * l'utilisateur ne comprend pas pourquoi elle n'apparaît nulle part ailleurs.
      */
     @Query("select count(p) from Plot p where p.farm.id = :farmId")

@@ -69,7 +69,7 @@ public class AlertResponse {
 
     /**
      * {@code RESOLUE_MANUELLEMENT}, {@code AUTO_SITUATION_NORMALISEE} ou
-     * {@code AUTO_SITUATION_REMPLACEE} — pour savoir si quelqu'un est intervenu
+     * {@code AUTO_SITUATION_REMPLACEE}, pour savoir si quelqu'un est intervenu
      * ou si le problème a cessé de lui-même.
      */
     private String resolutionReason;

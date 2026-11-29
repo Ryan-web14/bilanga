@@ -12,7 +12,7 @@ import java.util.List;
  *
  * Un relevé par requête HTTP suppose une liaison permanente. Sur le terrain,
  * la connexion tombe : le boîtier accumule ses mesures et doit pouvoir les
- * rejouer d'un coup au retour du réseau — chacune avec son {@code recordedAt}
+ * rejouer d'un coup au retour du réseau, chacune avec son {@code recordedAt}
  * d'origine, sans quoi toute la série s'écrase sur l'instant de reconnexion.
  *
  * <p>La taille est bornée : un boîtier resté une semaine hors ligne enverrait

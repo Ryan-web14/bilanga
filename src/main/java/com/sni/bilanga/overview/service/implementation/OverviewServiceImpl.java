@@ -98,7 +98,7 @@ public class OverviewServiceImpl implements OverviewService {
      *
      * <p>La pagination est appliquée <strong>après</strong> la fusion, et non par
      * source : demander « les vingt derniers événements » ne veut rien dire si
-     * chaque source rend ses vingt derniers séparément — on obtiendrait cent
+     * chaque source rend ses vingt derniers séparément, on obtiendrait cent
      * lignes dont les plus récentes d'une source ancienne côtoieraient les plus
      * anciennes d'une source active. Chaque source est bornée en amont, la
      * fenêtre temporelle borne l'ensemble.
@@ -473,7 +473,7 @@ public class OverviewServiceImpl implements OverviewService {
      * fondait auparavant sur la date du dernier relevé, ce qui confondait deux
      * pannes distinctes : un boîtier qui ne répond plus, et un boîtier qui
      * répond mais dont les sondes sont débranchées. Le premier est un problème
-     * de communication, le second un problème de matériel — et on n'envoie pas
+     * de communication, le second un problème de matériel, et on n'envoie pas
      * la même personne. {@code lastSeenAt}, mis à jour à chaque contact y
      * compris sur la route de liveness, tranche.
      *

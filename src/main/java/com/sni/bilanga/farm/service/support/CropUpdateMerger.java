@@ -31,7 +31,7 @@ import java.util.function.BiConsumer;
  * aucune trace.
  *
  * <p><strong>Et la conséquence n'était pas cosmétique.</strong> {@code plantedArea}
- * conditionne {@code yieldPerHectare} et {@code marginPerHectare} — les deux seuls
+ * conditionne {@code yieldPerHectare} et {@code marginPerHectare}, les deux seuls
  * chiffres comparables entre parcelles. Une mise à jour partielle rendait donc la
  * campagne incomparable, et le bilan économique affichait {@code null} sans que rien
  * n'explique pourquoi. Le défaut se manifestait à des semaines de sa cause.
@@ -44,13 +44,13 @@ import java.util.function.BiConsumer;
  *
  * <p><strong>2. Effacer se demande explicitement</strong>, par {@code clearFields}.
  * En JSON, un champ absent et un champ {@code null} sont indiscernables : sans ce
- * second mécanisme, la règle n°1 rendrait tout effacement impossible — on aurait
+ * second mécanisme, la règle n°1 rendrait tout effacement impossible, on aurait
  * troqué une perte de données silencieuse contre une donnée indélébile.
  *
  * <h2>Ce qui ne change pas</h2>
  *
- * <p>Un client qui envoie l'objet <strong>complet</strong> — le cas du formulaire de
- * Rolle — obtient exactement le même résultat qu'avant : tous les champs sont
+ * <p>Un client qui envoie l'objet <strong>complet</strong>, le cas du formulaire de
+ * Rolle, obtient exactement le même résultat qu'avant : tous les champs sont
  * renseignés, donc tous s'appliquent. La correction ne casse que le comportement sur
  * lequel personne ne pouvait raisonnablement compter.
  *
@@ -64,7 +64,7 @@ public class CropUpdateMerger {
      *
      * <p>{@code cropName}, {@code plotId} et {@code status} n'y figurent pas : les deux
      * premiers sont obligatoires, le troisième relève du cycle de vie et se pilote par
-     * la clôture — le vider laisserait un cycle sans état.
+     * la clôture, le vider laisserait un cycle sans état.
      */
     private static final java.util.Map<String, BiConsumer<Crop, Void>> CLEARABLE =
             java.util.Map.of(
@@ -81,7 +81,7 @@ public class CropUpdateMerger {
      * Applique la requête sur le cycle.
      *
      * <p>L'ordre compte : on applique <strong>puis</strong> on efface. Un champ à la
-     * fois renseigné et listé dans {@code clearFields} finit donc vidé — l'intention
+     * fois renseigné et listé dans {@code clearFields} finit donc vidé, l'intention
      * explicite l'emporte sur la valeur, et c'est le seul ordre qui rende
      * {@code clearFields} utile plutôt que contradictoire.
      *

@@ -15,14 +15,14 @@ import java.util.concurrent.ThreadLocalRandom;
  * séquence, sur 64 bits.
  *
  * <p><strong>Journalisation.</strong> Chaque identifiant généré donnait lieu à
- * une douzaine de {@code System.out.println} — un bloc de « vérification » qui
+ * une douzaine de {@code System.out.println}, un bloc de « vérification » qui
  * réextrayait les composants et les imprimait. Sur une ingestion de deux cents
  * relevés, cela produisait des milliers de lignes sur la sortie standard, hors de
  * toute configuration de journalisation : impossible à filtrer, impossible à
  * désactiver sans recompiler.
  *
  * <p>La vérification elle-même reste utile pour déboguer l'allocation de bits.
- * Elle est conservée, mais en {@code TRACE} et derrière un test d'activation —
+ * Elle est conservée, mais en {@code TRACE} et derrière un test d'activation -
  * de sorte que le coût de formatage n'est pas payé quand personne n'écoute.
  */
 public class GeneratorOfId implements IdentifierGenerator {

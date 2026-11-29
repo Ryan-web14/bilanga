@@ -81,7 +81,7 @@ public class InterventionServiceImpl implements InterventionService {
         Intervention saved = interventionRepository.save(intervention);
 
         // Bouclage : déclarer avoir suivi un conseil suffit à le marquer appliqué.
-        // Sans cela, l'exploitant devait le faire deux fois — et ne le faisait
+        // Sans cela, l'exploitant devait le faire deux fois, et ne le faisait
         // qu'une, ce qui rendait le taux d'application faux à la baisse.
         markRecommendationApplied(saved);
 
@@ -209,7 +209,7 @@ public class InterventionServiceImpl implements InterventionService {
      * Bascule le conseil suivi en {@code APPLIQUEE}.
      *
      * <p>Un conseil déjà tranché n'est pas retouché : la trace de la décision
-     * d'origine et de sa date resterait ambiguë — c'est la même règle que celle
+     * d'origine et de sa date resterait ambiguë, c'est la même règle que celle
      * appliquée au retour manuel dans {@code RecommendationServiceImpl}.
      */
     private void markRecommendationApplied(Intervention intervention) {

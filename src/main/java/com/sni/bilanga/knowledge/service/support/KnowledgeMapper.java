@@ -153,7 +153,7 @@ public class KnowledgeMapper {
 
     /**
      * Rend la condition lisible sans avoir à recomposer opérateur et bornes
-     * côté client — et rend immédiatement visible une règle mal saisie, par
+     * côté client, et rend immédiatement visible une règle mal saisie, par
      * exemple un {@code BETWEEN} dont la borne haute manque.
      */
     private String expression(String field, String operator, Double threshold, Double thresholdMax) {

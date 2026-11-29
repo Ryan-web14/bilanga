@@ -11,14 +11,14 @@ import java.util.Map;
 
 /**
  * Ce que le système voyait, ce qu'il avait conclu, et ce qu'il conclurait
- * aujourd'hui — à un instant choisi.
+ * aujourd'hui, à un instant choisi.
  *
  * <h2>Le manque comblé</h2>
  *
  * <p>{@code GET /plots/{id}/history} rend des intervalles agrégés : un point de
  * courbe porte un {@code bucket}, un décompte et des min/moy/max, mais <strong>ni
  * identifiant de relevé, ni identifiant de diagnostic</strong>. Cliquer sur un creux
- * d'humidité du 12 mars ne menait donc nulle part — alors que c'est exactement le
+ * d'humidité du 12 mars ne menait donc nulle part, alors que c'est exactement le
  * geste qu'on fait pour comprendre un incident.
  *
  * <p>Cette vue est le chaînon manquant : elle prend un instant brut (le
@@ -37,14 +37,14 @@ import java.util.Map;
  * des relevés n'ont aucune conclusion attachée. <strong>C'est le cas nominal, pas
  * l'exception.</strong>
  *
- * <p>Le diagnostic <strong>en vigueur</strong> — le dernier antérieur — existe
+ * <p>Le diagnostic <strong>en vigueur</strong>, le dernier antérieur, existe
  * presque toujours, et c'est celui que l'exploitant avait effectivement sous les
  * yeux.
  *
  * <p>Une vue qui n'aurait cherché que le premier aurait rendu « aucun diagnostic »
  * dans le cas ordinaire et serait passée pour cassée. Une vue qui n'aurait cherché
  * que le second aurait attribué à une mesure une conclusion qu'elle n'a pas produite.
- * D'où {@link #alignment}, qui dit laquelle a répondu — sans quoi l'utilisateur ne
+ * D'où {@link #alignment}, qui dit laquelle a répondu, sans quoi l'utilisateur ne
  * peut pas savoir ce qu'il regarde.
  */
 @AllArgsConstructor
@@ -57,7 +57,7 @@ public class PointInTimeView {
     private String plotName;
     private String cropName;
 
-    /** Instant demandé, tel quel — pour que le client puisse recaler son curseur. */
+    /** Instant demandé, tel quel, pour que le client puisse recaler son curseur. */
     private Instant requestedAt;
 
     /** Relevé retenu, ou {@code null} si la parcelle n'en a aucun d'exploitable. */
@@ -73,19 +73,19 @@ public class PointInTimeView {
      */
     private String readingSelection;
 
-    /** Conclusion d'époque, ou {@code null} — voir {@link #alignment}. */
+    /** Conclusion d'époque, ou {@code null}, voir {@link #alignment}. */
     private DiagnosticRef diagnosedThen;
 
     /**
      * Provenance de la conclusion d'époque.
      *
      * <ul>
-     *   <li>{@code SUR_CE_RELEVE} — le diagnostic est issu de ce relevé précis. Le
+     *   <li>{@code SUR_CE_RELEVE}, le diagnostic est issu de ce relevé précis. Le
      *       cas le plus fort, et le plus rare.</li>
-     *   <li>{@code EN_VIGUEUR} — le diagnostic est le dernier antérieur : il ne vient
+     *   <li>{@code EN_VIGUEUR}, le diagnostic est le dernier antérieur : il ne vient
      *       pas de ce relevé, mais c'est bien lui qui s'affichait alors. Le cas
      *       ordinaire ; {@link #diagnosticAgeMinutes} en donne l'ancienneté.</li>
-     *   <li>{@code AUCUN} — aucune conclusion n'existait, et ce n'est pas une
+     *   <li>{@code AUCUN}, aucune conclusion n'existait, et ce n'est pas une
      *       anomalie.</li>
      * </ul>
      */
@@ -111,7 +111,7 @@ public class PointInTimeView {
     /**
      * Écarts entre la conclusion d'époque et la conclusion actuelle.
      *
-     * <p>Vide lorsque rien n'a changé — l'information la plus fréquente et la plus
+     * <p>Vide lorsque rien n'a changé, l'information la plus fréquente et la plus
      * rassurante. Vide également quand il n'y avait aucune conclusion : il n'y a alors
      * rien à comparer, et {@link #limitation} le dit.
      */
@@ -140,7 +140,7 @@ public class PointInTimeView {
      *
      * @param offsetMinutes écart <strong>signé</strong> : négatif si le relevé
      *                      précède l'instant demandé, positif s'il le suit. Le signe
-     *                      importe — « 40 minutes plus tôt » et « 40 minutes plus
+     *                      importe, « 40 minutes plus tôt » et « 40 minutes plus
      *                      tard » ne se valent pas quand on cherche la cause d'un
      *                      événement.
      */
@@ -176,7 +176,7 @@ public class PointInTimeView {
         private Boolean reliable;
         private Instant diagnosedAt;
 
-        /** Identifiant du relevé qui l'a produit — permet de vérifier l'alignement. */
+        /** Identifiant du relevé qui l'a produit, permet de vérifier l'alignement. */
         private Long readingId;
 
         private Integer recommendationCount;

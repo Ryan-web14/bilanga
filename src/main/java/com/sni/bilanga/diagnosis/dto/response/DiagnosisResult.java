@@ -34,7 +34,7 @@ public class DiagnosisResult {
      * Pourquoi la maladie retenue plutôt que les alternatives.
      *
      * <p>Croise la probabilité du modèle avec les conditions d'apparition
-     * calculées sur les mesures — deux voies sans aucune information en commun.
+     * calculées sur les mesures, deux voies sans aucune information en commun.
      * Répondre à « pourquoi pas l'autre ? » est le propre d'un système
      * explicable, par opposition à un classifieur qui rend un verdict.
      *
@@ -50,7 +50,7 @@ public class DiagnosisResult {
      *
      * <p>Distinct de {@link #confidenceLevel} : la confiance mesure la certitude
      * du modèle, jamais la fiabilité de la mesure qui l'a nourri. Un modèle peut
-     * être catégorique sur une entrée fausse — c'est même le cas dangereux.
+     * être catégorique sur une entrée fausse, c'est même le cas dangereux.
      */
     private String dataQualityNote;
     private Boolean cropAutoResolved;

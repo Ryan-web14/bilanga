@@ -12,14 +12,14 @@ import java.util.Map;
  *
  * <p>Les niveaux, priorités et statuts sont stockés en clair. Trier dessus
  * revenait donc à trier alphabétiquement : {@code ?sort=priority,desc} renvoyait
- * {@code MOYENNE, HAUTE, BASSE} — un ordre qui n'a aucun sens et que rien ne
+ * {@code MOYENNE, HAUTE, BASSE}, un ordre qui n'a aucun sens et que rien ne
  * signalait. Le client devait tout rapatrier pour retrier lui-même, ce qui ruine
  * l'intérêt de la pagination : la première page n'était pas la plus urgente.
  *
  * <p>La substitution a lieu ici, avant l'exécution : la propriété logique
  * demandée par l'appelant est remplacée par une expression {@code CASE} qui
- * classe les valeurs par gravité. L'API ne change pas — {@code ?sort=level,desc}
- * reste la façon de demander « les plus graves d'abord » — mais elle produit
+ * classe les valeurs par gravité. L'API ne change pas, {@code ?sort=level,desc}
+ * reste la façon de demander « les plus graves d'abord », mais elle produit
  * enfin ce qu'elle promet.
  *
  * <p><strong>Convention de rang : plus la valeur est urgente, plus le rang est

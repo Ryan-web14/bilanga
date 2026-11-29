@@ -32,7 +32,7 @@ public class RecommendationItem {
      * Coût indicatif de l'action, par hectare, hérité de la règle qui l'a produite
      * (V26, A11).
      *
-     * <p>Reste {@code null} pour les conseils qu'aucune règle n'a produits —
+     * <p>Reste {@code null} pour les conseils qu'aucune règle n'a produits -
      * synthèses d'arbitrage, projections de tendance, conseils météo : personne n'y
      * a chiffré quoi que ce soit, et fabriquer un montant serait présenter une
      * supposition comme un chiffrage.

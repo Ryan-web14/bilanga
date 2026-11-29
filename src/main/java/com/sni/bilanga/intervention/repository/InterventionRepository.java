@@ -39,7 +39,7 @@ public interface InterventionRepository extends JpaRepository<Intervention, Long
      * Charges agrégées par type, sur une campagne ou une fenêtre.
      *
      * <p>Agréger en base plutôt que rapatrier les lignes : l'analyse économique
-     * porte sur une saison entière, et le total est ce qui intéresse — pas le
+     * porte sur une saison entière, et le total est ce qui intéresse, pas le
      * détail de chaque passage.
      *
      * <p>Colonnes : type, somme des coûts, nombre d'interventions.
@@ -66,7 +66,7 @@ public interface InterventionRepository extends JpaRepository<Intervention, Long
      *
      * <p>Base du rapprochement avec l'itinéraire technique (V29). Non paginé : une
      * campagne compte quelques dizaines de passages, et l'appariement est un problème
-     * global — il ne se résout pas page par page.
+     * global, il ne se résout pas page par page.
      */
     List<Intervention> findByCrop_IdOrderByPerformedAtAsc(Long cropId);
 }

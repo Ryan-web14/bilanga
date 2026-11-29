@@ -15,13 +15,13 @@ import java.util.Set;
  * <p><strong>Le défaut corrigé.</strong> Le moteur agronomique conseille
  * « irriguez » dès que l'humidité du sol passe sous le seuil de la culture. Il
  * ignore si la parcelle dispose d'un moyen d'irrigation. Sur une parcelle
- * <em>pluviale</em> — le cas dominant dans l'agriculture congolaise — ce conseil
+ * <em>pluviale</em>, le cas dominant dans l'agriculture congolaise, ce conseil
  * est inapplicable. Et un conseil inapplicable ne se contente pas d'être
  * inutile : il apprend à l'exploitant que le système ne connaît pas sa réalité,
  * et c'est ainsi qu'il cesse de lire les recommandations, y compris les bonnes.
  *
  * <p><strong>Reformuler, et non supprimer.</strong> Le constat reste vrai : le
- * sol manque d'eau. Seule la réponse doit changer — retenir l'eau plutôt qu'en
+ * sol manque d'eau. Seule la réponse doit changer, retenir l'eau plutôt qu'en
  * apporter. Effacer le conseil ferait disparaître le problème avec lui, ce qui
  * est pire que de proposer une action irréalisable.
  *

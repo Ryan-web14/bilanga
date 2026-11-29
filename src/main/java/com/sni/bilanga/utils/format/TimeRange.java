@@ -7,7 +7,7 @@ import java.time.Instant;
  *
  * <p>Écrire {@code (:from is null or col >= :from)} paraissait naturel mais
  * posait deux problèmes. PostgreSQL ne peut pas inférer le type d'un paramètre
- * qui n'apparaît que dans une comparaison à {@code NULL} — la requête échouait
+ * qui n'apparaît que dans une comparaison à {@code NULL}, la requête échouait
  * avec {@code could not determine data type of parameter}. Et même typé, ce
  * prédicat interdit au planificateur d'utiliser l'index sur la colonne de date,
  * qui est précisément celui qui compte sur une série temporelle.

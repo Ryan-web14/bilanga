@@ -5,7 +5,7 @@
 >
 > **Ce document est fait pour être exécuté lot par lot**, dans l'ordre. Chaque lot porte son
 > objectif, ses actions, sa vérification et son risque. Un lot se termine par une vérification
-> qui passe — pas par « le code est écrit ».
+> qui passe, pas par « le code est écrit ».
 
 ---
 
@@ -16,7 +16,7 @@ Avant de bâtir sur l'audit, deux constats vérifiés en base qui l'amendent :
 | Réf | Ce que j'avais écrit | La réalité |
 |---|---|---|
 | **A17** | « Pas d'index sur `sensor_readings(device_id, …)` » | **Faux en partie.** `idx_readings_device` existe sur `(device_id)`. Il manque seulement le **composite** `(device_id, recorded_at DESC)`, que la requête de `SensorHealthAnalyzer` sait exploiter. Gravité revue à la baisse |
-| **A8** | « ~15 dépendances inutilisées » | **19 artefacts** exactement (AMQP, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker, Session Redis, Session JDBC — chacun avec sa variante `-test`) |
+| **A8** | « ~15 dépendances inutilisées » | **19 artefacts** exactement (AMQP, Batch, Quartz, JobRunr, WebSocket, HATEOAS, Freemarker, Session Redis, Session JDBC, chacun avec sa variante `-test`) |
 
 `@EnableAsync` est bien absent (A6 confirmé). `@EnableCaching` est présent.
 
@@ -36,7 +36,7 @@ Avant de bâtir sur l'audit, deux constats vérifiés en base qui l'amendent :
 
 ---
 
-## LOT 0 — Débloquer · ½ jour · 🔴 prérequis à tout
+## LOT 0, Débloquer · ½ jour · 🔴 prérequis à tout
 
 > **Sans ce lot, aucun autre n'est vérifiable.** Le système ne démarre pas et la base n'a
 > aucun compte.
@@ -61,7 +61,7 @@ select count(*) from role_permission;  -- 36+36+17+6+21 = 116
 ```
 
 **Si `validate` proteste** : ce sera sur un détail de type (précision d'un `NUMERIC`, longueur
-d'un `VARCHAR`), pas sur une colonne absente — celles-là ont toutes été vérifiées. Correction
+d'un `VARCHAR`), pas sur une colonne absente, celles-là ont toutes été vérifiées. Correction
 par une **V25**, jamais en retouchant une migration appliquée.
 
 ### 0.2 Créer le premier administrateur
@@ -72,7 +72,7 @@ POST /sni/api/v1/admin/provisioning/bootstrap-admin
   "password": "…", "generatePassword": false }
 ```
 
-> **Utilisez `admin@bilanga.cg`** — c'est l'adresse de `app.security.auto-admin.email`. Avec
+> **Utilisez `admin@bilanga.cg`** : c'est l'adresse de `app.security.auto-admin.email`. Avec
 > une autre, l'auto-admin ne retrouvera pas le compte et `/admin/**` répondra 403 tant que
 > vous ne vous connecterez pas vraiment.
 
@@ -80,7 +80,7 @@ POST /sni/api/v1/admin/provisioning/bootstrap-admin
 
 ### 0.3 Seed de démonstration
 
-À écrire comme **script SQL hors migration** (`scripts/demo-seed.sql`) — pas une migration :
+À écrire comme **script SQL hors migration** (`scripts/demo-seed.sql`), pas une migration :
 des données de démonstration n'ont rien à faire dans l'historique de schéma d'une production.
 
 Contenu minimal pour que **tout** soit démontrable :
@@ -89,7 +89,7 @@ Contenu minimal pour que **tout** soit démontrable :
 |---|:---:|---|
 | Utilisateurs | 4 | un par rôle : agronome, technicien, exploitant (+ l'admin du 0.2) |
 | Parcelles | 3 | dont **2 géolocalisées** (météo) et **1 en `PLUVIAL`** (`IrrigationAdapter`) |
-| Boîtiers | 4 | dont **2 sur la même parcelle** — ⚠️ **sans voisin, `SensorHealthAnalyzer` ne peut rien conclure** |
+| Boîtiers | 4 | dont **2 sur la même parcelle** : ⚠️ **sans voisin, `SensorHealthAnalyzer` ne peut rien conclure** |
 | Cultures | 3 | plantées à des dates **différentes**, pour que les stades calculés diffèrent |
 | Relevés | ~200 | sur 7 jours, dont une série **figée** sur un boîtier (déclenche `DEFAILLANTE`) |
 | Interventions | 4 | dont **une liée à une recommandation** (bouclage) |
@@ -100,20 +100,20 @@ Contenu minimal pour que **tout** soit démontrable :
 
 ---
 
-## LOT 1 — Corrections triviales · ½ jour · 🟢 sans risque
+## LOT 1, Corrections triviales · ½ jour · 🟢 sans risque
 
 > Sept corrections indépendantes, aucune ne touche à la logique métier. À faire d'un bloc :
 > elles réduisent le bruit qui masquera les vrais problèmes au lot 3.
 
 | Réf | Action | Fichier | Détail |
 |---|---|---|---|
-| **A6** | Ajouter `@EnableAsync` | nouveau `config/AsyncConfig.java` | `AuditServiceImpl.save` est annoté `@Async` mais s'exécute en synchrone. ⚠️ **Vérifier que `@Transactional(REQUIRES_NEW)` tient toujours** une fois vraiment asynchrone — le contexte de sécurité ne suit pas le fil par défaut |
+| **A6** | Ajouter `@EnableAsync` | nouveau `config/AsyncConfig.java` | `AuditServiceImpl.save` est annoté `@Async` mais s'exécute en synchrone. ⚠️ **Vérifier que `@Transactional(REQUIRES_NEW)` tient toujours** une fois vraiment asynchrone, le contexte de sécurité ne suit pas le fil par défaut |
 | **A13** | Retirer les `System.out.println` | `generator/GeneratorOfId.java` | Un log par identifiant généré. Remplacer par un `log.trace` ou rien |
 | **A9** | Aligner `.env` sur `application.yaml` | `.env` | Port 5434 → 55820 ; un seul mot de passe (`bilanga25`) |
-| **A16** | Ouvrir Swagger en développement | `security/config/SecurityConfig.java` | Les chemins sont déjà en `permitAll` (lignes 95-96) — **vérifier pourquoi le 401 persiste**. Piste : `springdoc` non exposé, ou filtre en amont |
+| **A16** | Ouvrir Swagger en développement | `security/config/SecurityConfig.java` | Les chemins sont déjà en `permitAll` (lignes 95-96), **vérifier pourquoi le 401 persiste**. Piste : `springdoc` non exposé, ou filtre en amont |
 | **A18** | Signaler la troncature | `overview/dto/response/PlotTimeline.java` + `TimelineComposer` | Ajouter `truncated: boolean` et `perSourceLimit: int`. Une chronologie tronquée se lit aujourd'hui comme complète |
 | **A10** | Restreindre le CORS | `SecurityConfig` | `allowedOriginPatterns("*")` → liste par profil. Acceptable en dev, à faire **avant** toute exposition |
-| **A17** | Index composite | **migration V25** | `CREATE INDEX idx_readings_device_date ON sensor_readings (device_id, recorded_at DESC);` — `idx_readings_device` seul ne couvre pas le tri |
+| **A17** | Index composite | **migration V25** | `CREATE INDEX idx_readings_device_date ON sensor_readings (device_id, recorded_at DESC);` : `idx_readings_device` seul ne couvre pas le tri |
 
 **Vérification du lot** : `mvn compile`, démarrage, et `GET /plots/{id}/timeline` renvoie
 `truncated`.
@@ -121,12 +121,12 @@ Contenu minimal pour que **tout** soit démontrable :
 > **A6 est le seul à surveiller.** Activer l'asynchrone change le comportement d'une classe
 > qui écrit en base : si l'audit passe réellement sur un autre fil, `SecurityAuditContextProvider`
 > ne trouvera plus l'utilisateur courant. Testez qu'un `AuditLog` porte bien son acteur après
-> le changement — sinon, il faut propager le contexte
+> le changement, sinon, il faut propager le contexte
 > (`DelegatingSecurityContextAsyncTaskExecutor`).
 
 ---
 
-## LOT 2 — Le filet · 1 à 2 jours · 🔴 conditionne les lots 4 et 5
+## LOT 2, Le filet · 1 à 2 jours · 🔴 conditionne les lots 4 et 5
 
 > **Le meilleur rapport valeur/effort du projet.** Ces classes sont **sans état et sans
 > transaction** : instanciables directement, **aucune base requise, aucun contexte Spring**.
@@ -146,7 +146,7 @@ Contenu minimal pour que **tout** soit démontrable :
 | 9 | `CsvSeriesWriter` | point-virgule · virgule décimale · **cellule vide ≠ zéro** · BOM |
 
 > **Le n°1 d'abord.** Il fige la matrice d'autorisation, et c'est là qu'une erreur coûte le
-> plus cher — un test y vaut mieux qu'une relecture.
+> plus cher, un test y vaut mieux qu'une relecture.
 
 ### 2.2 Infrastructure de test
 
@@ -157,14 +157,14 @@ Aucune n'est nécessaire pour ces neuf classes : JUnit 5 seul, déjà présent v
 
 | Option | Coût | Verdict |
 |---|---|---|
-| **Testcontainers PostgreSQL** | 1 dépendance, démarrage ~5 s par classe | ✅ **recommandé** — le schéma est possédé par Flyway, tester sur H2 testerait un autre schéma |
-| H2 en mémoire | rapide | ❌ Les migrations utilisent `date_trunc`, `filter (where …)`, index partiels, `pg_trgm` — H2 ne les supporte pas |
+| **Testcontainers PostgreSQL** | 1 dépendance, démarrage ~5 s par classe | ✅ **recommandé** : le schéma est possédé par Flyway, tester sur H2 testerait un autre schéma |
+| H2 en mémoire | rapide | ❌ Les migrations utilisent `date_trunc`, `filter (where …)`, index partiels, `pg_trgm` : H2 ne les supporte pas |
 
 **Vérification du lot** : `mvn test` passe, et la couverture des neuf classes est significative.
 
 ---
 
-## LOT 3 — Parcours fonctionnel · 1 jour · 🟠 révèle les vrais bugs
+## LOT 3, Parcours fonctionnel · 1 jour · 🟠 révèle les vrais bugs
 
 > Les neuf rangs sont écrits, compilés, leur schéma est vérifié. **Aucun n'a jamais été
 > exercé.** C'est ici que se trouvent les bugs de câblage.
@@ -188,10 +188,10 @@ modification.
 
 ---
 
-## LOT 4 — Sécurité · ½ jour · 🔴 ordre impératif
+## LOT 4, Sécurité · ½ jour · 🔴 ordre impératif
 
 > **A2 + A3 + A4 forment un ensemble.** Corriger A2 seul, sans compte administrateur
-> fonctionnel, bloque tout le monde — vous compris.
+> fonctionnel, bloque tout le monde, vous compris.
 
 ### 4.1 L'ordre, et pourquoi
 
@@ -211,12 +211,12 @@ modification.
 - [ ] Le lot 3 passe intégralement
 - [ ] Un compte de chaque rôle existe, pour vérifier les refus
 
-### 4.3 A4 — le secret JWT
+### 4.3 A4, le secret JWT
 
 `JWTService` porte un secret par défaut codé en dur. Trois actions :
 
 1. Retirer la valeur par défaut : `app.security.jwt.secret` doit être **obligatoire**.
-2. `ConfigurationGuard` refuse déjà le démarrage en `prod` sur certaines clés vides —
+2. `ConfigurationGuard` refuse déjà le démarrage en `prod` sur certaines clés vides -
    **y ajouter le secret JWT**, et l'étendre au profil `dev` avec un avertissement.
 3. Générer un secret par environnement (≥ 256 bits pour HMAC-SHA256).
 
@@ -224,12 +224,12 @@ modification.
 
 ---
 
-## LOT 5 — Dette · 1 à 2 jours · 🟡 après le filet
+## LOT 5, Dette · 1 à 2 jours · 🟡 après le filet
 
-### 5.1 A8 — retirer le scaffolding fintech
+### 5.1 A8, retirer le scaffolding fintech
 
 **19 artefacts** dans `pom.xml` : AMQP, Batch (+ jdbc), Quartz, JobRunr, WebSocket, HATEOAS,
-Freemarker, Session Redis, Session JDBC — chacun avec sa variante `-test`.
+Freemarker, Session Redis, Session JDBC, chacun avec sa variante `-test`.
 
 **Méthode, en une passe par famille** :
 
@@ -250,15 +250,15 @@ qui décrit ce que le projet fait vraiment.
 **Nettoyer aussi** : les clés `.env` orphelines (MinIO, outbox/document/contract workers,
 rate-limits mobile-money, pawaPay).
 
-### 5.2 A7 — remplir l'audit
+### 5.2 A7, remplir l'audit
 
 `AuditContext` (ThreadLocals `putMeta`/`setDiff`) est **câblé mais jamais appelé** :
 `metadata_json` et `diff_json` restent vides. L'audit dit *qui* et *quoi*, jamais *quel
 changement*.
 
-**Action minimale et utile** : sur les trois opérations les plus sensibles —
+**Action minimale et utile** : sur les trois opérations les plus sensibles -
 `AdminUserController.update`, `RoleAssignmentAdminController.replaceRolePermissions`,
-`CooperativeController.update` — appeler `AuditDiffUtil` (qui existe déjà) et
+`CooperativeController.update` : appeler `AuditDiffUtil` (qui existe déjà) et
 `AuditContext.setDiff(...)`.
 
 > Ne le faites pas partout d'un coup. Trois exemples bien faits valent mieux qu'une
@@ -275,7 +275,7 @@ changement*.
 
 ---
 
-## LOT 6 — Construire · effort variable · 🟢 valeur métier
+## LOT 6, Construire · effort variable · 🟢 valeur métier
 
 Par rapport valeur/effort décroissant. **Chacun est indépendant** : prenez-les dans l'ordre
 qui sert le mémoire.
@@ -300,7 +300,7 @@ knowledge/service/support/NeighbourhoodEngine     ← 8ᵉ moteur, patron des se
 2. **Fenêtre de fraîcheur.** Un mildiou détecté il y a trois semaines n'annonce plus rien.
    14 jours est un point de départ défendable.
 3. **Ne pas doubler `RiskEngine`.** Si les conditions locales réunissent déjà le risque, le
-   voisinage ne fait que le renforcer — ne créez pas deux conseils pour la même maladie.
+   voisinage ne fait que le renforcer, ne créez pas deux conseils pour la même maladie.
 
 > ⚠️ **Nouveau type de recommandation ⇒ étendre `chk_recommendations_type`** (migration).
 > C'est le piège qui a failli coûter cher au rang 6.
@@ -314,7 +314,7 @@ territoire ». Contribution originale, effort faible.
 
 - un **seuil** configurable (`bilanga.knowledge.review-threshold`, ex. taux d'application < 20 % sur ≥ 10 conseils) ;
 - une route `GET /knowledge/rules/to-review` qui croise `uptake` et `knowledge_rules` ;
-- le regroupement des `feedbackNote` par règle — **c'est là que se trouve le pourquoi**.
+- le regroupement des `feedbackNote` par règle, **c'est là que se trouve le pourquoi**.
 
 > **Le système apprend de son usage sans réentraîner de modèle.** C'est un angle original et
 > peu coûteux, qui distingue nettement le travail d'une intégration de classifieur.
@@ -329,7 +329,7 @@ POST /diagnosis/{id}/replay   → { original: DiagnosisResult, replayed: Diagnos
 ```
 
 Tout est déjà en base : le relevé, le diagnostic, les recommandations tracées. Cela transforme
-la base de connaissance en objet **expérimentable** — « qu'aurait dit le système si ce seuil
+la base de connaissance en objet **expérimentable** : « qu'aurait dit le système si ce seuil
 avait été à 32 % ? ».
 
 C'est aussi un pas vers §9.5 (versionnement) sans en payer le coût.
@@ -339,23 +339,23 @@ C'est aussi un pas vers §9.5 (versionnement) sans en payer le coût.
 | Fonctionnalité | Valeur | Effort | Note |
 |---|:---:|:---:|---|
 | Canal e-mail | ●● | ● | `NotificationChannel` l'accueille sans rien changer |
-| Calendrier prévisionnel | ●● | ● | `stageTimeline` inclut déjà les stades à venir — pure restitution |
+| Calendrier prévisionnel | ●● | ● | `stageTimeline` inclut déjà les stades à venir, pure restitution |
 | Comparaison inter-parcelles sur les mesures | ●● | ●● | « votre parcelle Nord est 12 % plus humide, à stade égal » |
 | Seuils adaptatifs par parcelle (§9.3) | ●●● | ●● | distinguer « ce sol est à 30 % » de « ce sol s'assèche » |
 | Export PDF (§8.4) | ●● | ●● | annexes du mémoire |
 | Jeu de données annoté exportable | ●●● | ●● | réentraîner **sans** coupler le backend au cycle des modèles |
 | Canal WhatsApp | ●● | ●● | image possible, très répandu en périurbain |
-| Versionnement de la connaissance (§9.5) | ●●● | ●●● | rendrait tout diagnostic rejouable — chantier réel |
+| Versionnement de la connaissance (§9.5) | ●●● | ●●● | rendrait tout diagnostic rejouable, chantier réel |
 | PWA hors ligne | ●●● | ●●● | l'idempotence côté serveur existe déjà |
 
 ---
 
-## LOT 7 — Le mémoire · 🔴 risque de soutenance
+## LOT 7, Le mémoire · 🔴 risque de soutenance
 
-### A12 — les seuils agronomiques
+### A12, les seuils agronomiques
 
 **Ce n'est pas de la dette technique, c'est un risque de soutenance.** Les valeurs semées par
-V3, V6, V7 et V10 sont **indicatives** — le commentaire de V10 le dit — et n'ont jamais été
+V3, V6, V7 et V10 sont **indicatives** : le commentaire de V10 le dit, et n'ont jamais été
 validées. Or elles sont le cœur du raisonnement : tout `AgronomicEngine` et tout `RiskEngine`
 en dépendent.
 
@@ -369,7 +369,7 @@ en dépendent.
 
 > **La troisième reste acceptable si elle est assumée dans le mémoire.** Découverte à l'oral,
 > elle coûte cher. Écrite noir sur blanc avec la méthode de validation qu'on propose, elle
-> devient une limite maîtrisée — ce qui est tout autre chose.
+> devient une limite maîtrisée, ce qui est tout autre chose.
 
 **Action minimale, à faire aujourd'hui** : ajouter une section « Limites » au mémoire qui
 énonce A12, et un commentaire en tête de V3 renvoyant vers elle.
@@ -404,7 +404,7 @@ LOT 7  Mémoire  ─── à mener EN PARALLÈLE, il ne dépend de rien
 
 ## 3. Si le temps est compté
 
-**Trois jours disponibles** — l'essentiel, dans cet ordre :
+**Trois jours disponibles** : l'essentiel, dans cet ordre :
 
 | Jour | Lot | Pourquoi celui-là |
 |:---:|---|---|
@@ -424,28 +424,28 @@ et un produit qu'on n'a jamais fait tourner.
 
 ### Audit
 
-> **Séance d'exécution du 2026-07-30 — lots 1 à 6.** État : `mvn test` passe,
+> **Séance d'exécution du 2026-07-30, lots 1 à 6.** État : `mvn test` passe,
 > **324 tests**, en 7 secondes et **sans base de données**. Cinq migrations neuves
 > (V25, V26, V27) attendent un démarrage.
 
 | Réf | Objet | Lot | Fait |
 |---|---|:---:|:---:|
 | A1 | Un seul test | 2 | ✅ **324 tests**, 10 classes, aucune base requise |
-| A2 | `permitAll("/**")` | 4 | 🟡 **écrit, non activé** — `app.security.open-business-routes.enabled` |
+| A2 | `permitAll("/**")` | 4 | 🟡 **écrit, non activé** : `app.security.open-business-routes.enabled` |
 | A3 | Auto-admin actif | 4 | 🟡 inchangé en `dev`, forcé à `false` en `prod` |
-| A4 | Secret JWT en dur | 4 | ✅ *déjà corrigé avant la séance* — vérifié : plus aucun repli dans `JWTService` |
-| A5 | Parcours jamais joué | 3 | 🟡 **`docs/parcours-fonctionnel.http`** livré — à jouer par vous |
+| A4 | Secret JWT en dur | 4 | ✅ *déjà corrigé avant la séance*, vérifié : plus aucun repli dans `JWTService` |
+| A5 | Parcours jamais joué | 3 | 🟡 **`docs/parcours-fonctionnel.http`** livré, à jouer par vous |
 | A6 | `@Async` sans `@EnableAsync` | 1 | ✅ `config/AsyncConfig` + propagation du contexte de sécurité |
 | A7 | `AuditContext` jamais appelé | 5 | ✅ 3 opérations instrumentées + **2 défauts corrigés** (voir ci-dessous) |
 | A8 | 19 artefacts fintech | 5 | ✅ les 19 retirés, plus le code mort associé |
 | A9 | `.env` incohérent | 1 | ✅ **l'audit était faux** : port et mot de passe déjà alignés. Clés orphelines retirées |
 | A10 | CORS `*` | 1 | ✅ `app.security.cors.allowed-origin-patterns`, énuméré en `prod` |
 | A11 | `estimatedCost` toujours nul | 5 | ✅ **V26** + chaîne complète règle → conseil. Aucun prix semé (voir §5.3) |
-| A12 | Seuils non validés | **7** | ☐ **non traité** — hors du périmètre demandé |
+| A12 | Seuils non validés | **7** | ☐ **non traité** : hors du périmètre demandé |
 | A13 | `System.out.println` | 1 | ✅ passé en `log.trace`, derrière un test d'activation |
 | A14 | Purge météo partielle | 5 | ✅ purge globale auto-limitée à une par heure, sans ordonnanceur |
 | A15 | E-mails commentés | 5 | 🟡 **canal SMTP livré** ; le rebranchement des codes OTT reste à faire |
-| A16 | Swagger 401 | 1 | 🟡 `/webjars/**` et `/v3/api-docs` ajoutés, springdoc déclaré — **à vérifier au démarrage** |
+| A16 | Swagger 401 | 1 | 🟡 `/webjars/**` et `/v3/api-docs` ajoutés, springdoc déclaré, **à vérifier au démarrage** |
 | A17 | Index composite manquant | 1 | ✅ **V25** `idx_readings_device_date` |
 | A18 | Troncature silencieuse | 1 | ✅ `truncated`, `perSourceLimit`, `truncatedTypes` |
 
@@ -462,11 +462,11 @@ Ce sont eux qui justifient le lot 2 à eux seuls.
 
 | Où | Le défaut | Ce qu'il coûtait |
 |---|---|---|
-| `GrowthStageResolver` | `Map.of(...).get(null)` **lève** une `NullPointerException` — les cartes immuables du JDK ne tolèrent pas la clé nulle, là où `HashMap` rend `null` | Une culture hors {tomate, manioc} — `cropName` est un `VARCHAR` libre — faisait échouer `refreshGrowthStage`, appelé à **chaque diagnostic**. L'exception remontait au cœur du pipeline et faisait perdre le diagnostic entier |
+| `GrowthStageResolver` | `Map.of(...).get(null)` **lève** une `NullPointerException` : les cartes immuables du JDK ne tolèrent pas la clé nulle, là où `HashMap` rend `null` | Une culture hors {tomate, manioc}, `cropName` est un `VARCHAR` libre, faisait échouer `refreshGrowthStage`, appelé à **chaque diagnostic**. L'exception remontait au cœur du pipeline et faisait perdre le diagnostic entier |
 | `GrowthStageResolver` | `stageTimeline` datait chaque changement de stade **un jour avant** celui que `stageFor` employait réellement | Deux vues du même fait se contredisaient d'un jour, sans que rien ne le dise. Trouvé en confrontant les deux méthodes sur tout le cycle |
 | `AdminApiAuthorizationManager` | `/admin/roles/{id}/permissions` exigeait `SYSTEM:ROLES` alors que le contrôleur et la documentation exigent `SYSTEM:PERMISSIONS` (idem `/admin/users/{id}/roles`) | La couche URL était **plus stricte** que le contrat : un rôle « gestionnaire de droits » se verrait refuser son écran avant même que `@PreAuthorize`, qui l'accepte, ne soit consulté. Invisible tant que `permitAll` court-circuite la classe |
-| `AuditDiffUtil` | `Map.of("before", b, "after", a)` **lève** sur une valeur nulle | Le brancher tel quel aurait fait échouer l'audit dès le premier champ passant de `null` à une valeur — c'est-à-dire tout de suite. Corrigé *avant* de l'appeler (A7) |
-| `AspectAudit` | les métadonnées étaient figées **avant** `pjp.proceed()` | Tout `AuditContext.putMeta` appelé par la méthode auditée — le seul endroit qui connaisse l'objet concerné — était **perdu**. Les hooks étaient câblés, appelables, et sans effet |
+| `AuditDiffUtil` | `Map.of("before", b, "after", a)` **lève** sur une valeur nulle | Le brancher tel quel aurait fait échouer l'audit dès le premier champ passant de `null` à une valeur, c'est-à-dire tout de suite. Corrigé *avant* de l'appeler (A7) |
+| `AspectAudit` | les métadonnées étaient figées **avant** `pjp.proceed()` | Tout `AuditContext.putMeta` appelé par la méthode auditée, le seul endroit qui connaisse l'objet concerné, était **perdu**. Les hooks étaient câblés, appelables, et sans effet |
 
 ### Construction
 
@@ -474,10 +474,10 @@ Ce sont eux qui justifient le lot 2 à eux seuls.
 |---|:---:|:---:|
 | Risque de voisinage | 6.1 | ✅ `NeighbourhoodEngine` (8ᵉ moteur) + **V27** + 24 tests |
 | Règles à réviser | 6.2 | ☐ non demandé cette séance |
-| Rejeu de diagnostic | 6.3 | ✅ `GET /diagnosis/{id}/replay` — n'écrit rien |
+| Rejeu de diagnostic | 6.3 | ✅ `GET /diagnosis/{id}/replay` : n'écrit rien |
 | Canal e-mail | 6.4 | ✅ `EmailNotificationChannel` (SMTP, sans dépendance nouvelle) |
-| **Notifications en lingala et kituba** | 6.4 | ✅ `NotificationLanguage` + `NotificationMessages` — **ajout demandé en séance** |
-| Calendrier prévisionnel | 6.4 | ✅ `GET /crops/{id}/calendar` — pure restitution de `stageTimeline` |
+| **Notifications en lingala et kituba** | 6.4 | ✅ `NotificationLanguage` + `NotificationMessages` : **ajout demandé en séance** |
+| Calendrier prévisionnel | 6.4 | ✅ `GET /crops/{id}/calendar` : pure restitution de `stageTimeline` |
 | Seuils adaptatifs | 6.4 | ☐ non demandé cette séance |
 | Export PDF | 6.4 | ☐ non demandé cette séance |
 
@@ -485,26 +485,26 @@ Ce sont eux qui justifient le lot 2 à eux seuls.
 
 | Objet | Pourquoi |
 |---|---|
-| **Notifications en lingala et kituba** | Demandé en séance. Le lingala et le kituba sont les deux véhiculaires du Congo, et les notifications sont les **seuls** messages que l'application adresse à quelqu'un qui n'a pas choisi de la consulter, sur un téléphone simple, au champ. C'est là — et seulement là — que la langue décide si le message est lu. La colonne `notification_preference.language` existait depuis la V18 et **n'était lue par personne** : l'utilisateur pouvait la régler et constater que rien ne changeait |
+| **Notifications en lingala et kituba** | Demandé en séance. Le lingala et le kituba sont les deux véhiculaires du Congo, et les notifications sont les **seuls** messages que l'application adresse à quelqu'un qui n'a pas choisi de la consulter, sur un téléphone simple, au champ. C'est là, et seulement là, que la langue décide si le message est lu. La colonne `notification_preference.language` existait depuis la V18 et **n'était lue par personne** : l'utilisateur pouvait la régler et constater que rien ne changeait |
 | Corps des réponses 401/403 | Les deux gestionnaires construisaient un corps et ne l'écrivaient **jamais** : le client recevait un refus vide, là où toutes les autres erreurs portent `errorCode` et `message` |
-| `mvn test` sans base | `contextLoads()` est marqué `@Tag("integration")` et écarté par défaut. La commande échouait sur tout poste sans PostgreSQL, ce qui dissuadait de la lancer — et donc d'écrire des tests |
+| `mvn test` sans base | `contextLoads()` est marqué `@Tag("integration")` et écarté par défaut. La commande échouait sur tout poste sans PostgreSQL, ce qui dissuadait de la lancer, et donc d'écrire des tests |
 
 > ### ⚠️ Le partage retenu pour la traduction, et pourquoi
 >
 > **L'enveloppe est traduite ; le constat agronomique reste en français.** C'est une
 > décision, pas une paresse.
 >
-> Le texte des moteurs est une prose composée à la volée — « l'humidité du sol vaut
+> Le texte des moteurs est une prose composée à la volée, « l'humidité du sol vaut
 > 24,00, soit en deçà du seuil de 35,00 ». La traduire exigerait de traduire chaque
 > règle de la base de connaissance, chaque libellé de mesure et chaque gabarit de
 > phrase, **à trois exemplaires**, en les maintenant alignés à chaque évolution du
 > moteur. Une traduction qui dérive est **pire** qu'une absence de traduction : elle
 > donne un conseil *faux* dans la langue que la personne comprend le mieux, donc
-> celui qu'elle suivra. C'est la même règle qu'ailleurs dans ce projet — mieux vaut
+> celui qu'elle suivra. C'est la même règle qu'ailleurs dans ce projet, mieux vaut
 > ne rien conseiller que conseiller faux.
 >
 > Ce qui est traduit est donc ce qui **décide de l'action** : l'urgence, la parcelle,
-> l'appel à agir — et c'est aussi ce qu'on lit en premier sur l'écran d'un téléphone
+> l'appel à agir, et c'est aussi ce qu'on lit en premier sur l'écran d'un téléphone
 > simple. Un pied de message annonce explicitement que le détail est en français et
 > invite à s'appuyer sur son conseiller ; `languageScopeNote` le dit sous le
 > sélecteur.

@@ -24,7 +24,7 @@ import java.util.Map;
  *
  * Rien n'est recalculé ici : tout provient des colonnes de traçabilité des
  * recommandations. Recalculer donnerait la justification d'aujourd'hui, pas
- * celle du conseil tel qu'il a été émis — et les deux divergeraient dès qu'un
+ * celle du conseil tel qu'il a été émis, et les deux divergeraient dès qu'un
  * seuil agronomique serait modifié.
  */
 @Component

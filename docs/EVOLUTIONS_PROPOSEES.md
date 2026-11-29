@@ -1,13 +1,13 @@
-# Évolutions proposées — champs, détails et fonctionnalités
+# Évolutions proposées, champs, détails et fonctionnalités
 
 > **Date** : 2026-07-29. Établi à partir du code réel, après le redressement des sections
 > D/E/F/G de `AUDIT_ET_PLAN_AMELIORATION.md`.
 > **Objet** : ce qui manque au système pour être plus riche, plus détaillé et capable de
-> traiter davantage de situations — classé par rapport valeur/effort, pas par ordre d'idée.
+> traiter davantage de situations, classé par rapport valeur/effort, pas par ordre d'idée.
 >
 > ## ✅ **LES NEUF RANGS SONT LIVRÉS** (migrations V16 → V22, le 2026-07-29)
 >
-> Le détail d'implémentation — fichiers, décisions, ce qui reste à vérifier — est dans
+> Le détail d'implémentation, fichiers, décisions, ce qui reste à vérifier, est dans
 > **`IMPLEMENTATION_V16_V22.md`**. Ce document-ci reste la trace du **raisonnement** qui a
 > conduit à ces choix ; il n'est pas mis à jour au fil du code.
 
@@ -24,10 +24,10 @@ Coché = livré et compilé. ⚠️ = livré partiellement, avec la raison.
 | 1 | Champs `plots` + `crops` + géolocalisation | V16 | ✅ |
 | 2 | Détection de panne de sonde | V17 | ✅ |
 | 3 | Canal SMS | V18 | ✅ |
-| 4 | Chronologie + séries agrégées | — | ✅ |
+| 4 | Chronologie + séries agrégées | | ✅ |
 | 5 | Journal d'interventions | V19 | ✅ |
 | 6 | Météo | V20 | ✅ |
-| 7 | Explication comparative | — | ✅ |
+| 7 | Explication comparative | | ✅ |
 | 8 | Rendement et économie | V21 | ✅ |
 | 9 | Exploitation / coopérative | V22 | ✅ |
 
@@ -43,7 +43,7 @@ Coché = livré et compilé. ⚠️ = livré partiellement, avec la raison.
 | 1.2 | `cycleDurationDays` | ✅ | + **stade recalculé** (`GrowthStageResolver`) |
 | 1.2 | `plantedArea`, `plantDensity` | ✅ | base du rendement (§6) |
 | 1.2 | `seedLot` | ✅ | index dédié pour croiser les parcelles |
-| **1.3** | `temperatureSol` | ✅ | `temperature` **non renommée** — décision §12.1 |
+| **1.3** | `temperatureSol` | ✅ | `temperature` **non renommée** : décision §12.1 |
 | 1.3 | `pluviometrie` | ✅ | |
 | 1.3 | `conductiviteElectrique` | ✅ | |
 | 1.3 | `signalStrength` | ✅ | |
@@ -53,7 +53,7 @@ Coché = livré et compilé. ⚠️ = livré partiellement, avec la raison.
 | 1.5 | `estimatedCost` | ✅ | colonne + exposition ; **aucune règle ne la renseigne encore** |
 | **2** | Valeur figée / dérive / décrochage | ✅ | `SensorHealthAnalyzer` |
 | 2 | `sensorHealth` + alerte technique | ✅ | `DEFAILLANTE` **inhibe le diagnostic** |
-| **3** | Entité `Intervention` | ✅ | `recommendation_id` nullable — décision assumée |
+| **3** | Entité `Intervention` | ✅ | `recommendation_id` nullable, décision assumée |
 | 3 | Boucle conseil → intervention → effet | ✅ | `EffectAnalyzer`, fenêtres 48 h |
 | 3 | Traçabilité des intrants, coûts | ✅ | |
 | **4** | Client météo | ✅ | Open-Meteo, sans clé d'API |
@@ -63,7 +63,7 @@ Coché = livré et compilé. ⚠️ = livré partiellement, avec la raison.
 | 5 | Préférences par utilisateur | ✅ | seuil, canaux, langue |
 | 5 | Heures de silence | ✅ | enjambent minuit ; `CRITIQUE` passe outre |
 | 5 | Regroupement | ✅ | fenêtre 10 min |
-| 5 | WhatsApp, e-mail | ❌ | hors périmètre — `NotificationChannel` les accueille sans changement |
+| 5 | WhatsApp, e-mail | ❌ | hors périmètre, `NotificationChannel` les accueille sans changement |
 | **6** | Entité `Harvest` | ✅ | `crop_id` **obligatoire** |
 | 6 | Coûts agrégés depuis `Intervention` | ✅ | agrégation en base, par type |
 | 6 | Marge par parcelle et campagne | ✅ | `MarginCalculator` |
@@ -80,10 +80,10 @@ Coché = livré et compilé. ⚠️ = livré partiellement, avec la raison.
 | **9.1** | Explication comparative | ✅ | `ComparativeExplainer`, 4 cas distincts |
 | **9.2** | Apprentissage du retour | ⚠️ | `GET /recommendations/uptake` existe ; **le signalement des règles à réviser reste à faire** |
 | **9.3** | Seuils adaptatifs par parcelle | ❌ | non entrepris |
-| **9.4** | Risque de voisinage | ❌ | non entrepris — les coordonnées et l'index existent désormais |
-| **9.5** | Versionnement de la connaissance | ❌ | non entrepris — la traçabilité par colonnes tient lieu de palliatif |
+| **9.4** | Risque de voisinage | ❌ | non entrepris, les coordonnées et l'index existent désormais |
+| **9.5** | Versionnement de la connaissance | ❌ | non entrepris, la traçabilité par colonnes tient lieu de palliatif |
 
-### Les deux points à trancher (§12) — tranchés
+### Les deux points à trancher (§12), tranchés
 
 | Question | Décision | Conséquence |
 |---|---|---|
@@ -98,7 +98,7 @@ Trois filtres ont été appliqués. Une proposition n'est retenue que si :
 
 1. **elle sert l'agriculteur congolais**, pas la démonstration technique ;
 2. **elle s'appuie sur ce qui existe déjà** plutôt que d'ouvrir un chantier parallèle ;
-3. **elle renforce le mémoire** — c'est-à-dire qu'elle produit quelque chose de défendable
+3. **elle renforce le mémoire** : c'est-à-dire qu'elle produit quelque chose de défendable
    devant un jury, pas une fonctionnalité de plus.
 
 Ce qui ne passe pas ces filtres figure au §11, avec le motif du rejet. Une proposition
@@ -110,33 +110,33 @@ Ce qui ne passe pas ces filtres figure au §11, avec le motif du rejet. Une prop
 
 Effort faible, valeur immédiate. Ce sont des colonnes, pas des fonctionnalités.
 
-### 1.1 `plots` — la géolocalisation est le manque le plus coûteux
+### 1.1 `plots` : la géolocalisation est le manque le plus coûteux
 
 | Champ | Type | Pourquoi |
 |---|---|---|
 | **`latitude`, `longitude`** | `DOUBLE` | **Débloque à lui seul quatre autres propositions** : météo (§4), risque de voisinage (§9.4), carte des parcelles, calcul de tournée. Aujourd'hui `location` est une chaîne libre : « Makotipoko » n'est pas exploitable par une machine. |
 | `altitude` | `DOUBLE` | Une même température ne s'interprète pas à 300 m et à 900 m. Le Congo a un relief marqué. |
-| **`irrigationType`** | `VARCHAR` — `PLUVIAL`, `GOUTTE_A_GOUTTE`, `ASPERSION`, `MANUEL` | Le moteur conseille « irriguer » sans savoir si c'est possible. Sur une parcelle **pluviale**, ce conseil est inapplicable et décrédibilise le système. Il faudrait dire « pailler pour retenir l'humidité » à la place. |
+| **`irrigationType`** | `VARCHAR` : `PLUVIAL`, `GOUTTE_A_GOUTTE`, `ASPERSION`, `MANUEL` | Le moteur conseille « irriguer » sans savoir si c'est possible. Sur une parcelle **pluviale**, ce conseil est inapplicable et décrédibilise le système. Il faudrait dire « pailler pour retenir l'humidité » à la place. |
 | `plotCode` | `VARCHAR` unique | Référence lisible (`PARC-2026-014`) pour la communication orale et le papier. `CodeComposer` existe déjà (héritage fintech), il est réutilisable. |
 
 > **`irrigationType` est le champ le plus sous-estimé de cette liste.** Il ne coûte presque
-> rien et évite au moteur de produire des conseils inapplicables — le défaut qui fait qu'un
+> rien et évite au moteur de produire des conseils inapplicables, le défaut qui fait qu'un
 > exploitant cesse de lire les recommandations.
 
 ### 1.2 `crops`
 
 | Champ | Type | Pourquoi |
 |---|---|---|
-| `expectedHarvestDate` | `DATE` | Permet « J-18 avant récolte », et surtout de **faire avancer le stade automatiquement** au lieu d'attendre une saisie manuelle — aujourd'hui `growthStage` se périme en silence et le diagnostic raisonne sur un stade faux. |
+| `expectedHarvestDate` | `DATE` | Permet « J-18 avant récolte », et surtout de **faire avancer le stade automatiquement** au lieu d'attendre une saisie manuelle, aujourd'hui `growthStage` se périme en silence et le diagnostic raisonne sur un stade faux. |
 | `cycleDurationDays` | `INTEGER` | Idem, par culture et variété. |
 | `plantedArea`, `plantDensity` | `DOUBLE`, `INTEGER` | Base du calcul de rendement (§6) et du dosage des intrants. |
 | `seedLot` | `VARCHAR` | Traçabilité : un lot défaillant se repère en croisant les parcelles. |
 
-### 1.3 `sensor_readings` — deux ajouts qui changent la qualité du diagnostic
+### 1.3 `sensor_readings` : deux ajouts qui changent la qualité du diagnostic
 
 | Champ | Type | Pourquoi |
 |---|---|---|
-| **`temperatureSol`** | `DOUBLE` | Le champ actuel s'appelle `temperature` sans préciser air ou sol. Les moteurs le comparent aux seuils `tempMin/tempMax` de la culture — de fait, l'air. **La température du sol commande pourtant la germination et la tubérisation du manioc.** L'ambiguïté actuelle est un défaut de modélisation, pas seulement un champ manquant. |
+| **`temperatureSol`** | `DOUBLE` | Le champ actuel s'appelle `temperature` sans préciser air ou sol. Les moteurs le comparent aux seuils `tempMin/tempMax` de la culture, de fait, l'air. **La température du sol commande pourtant la germination et la tubérisation du manioc.** L'ambiguïté actuelle est un défaut de modélisation, pas seulement un champ manquant. |
 | **`pluviometrie`** | `DOUBLE` | Au Congo, la saison des pluies structure tout. Sans elle, le moteur conseille d'irriguer un sol que la pluie va saturer dans l'heure. |
 | `conductiviteElectrique` | `DOUBLE` | Mesure standard des sondes de sol : salinité et charge en engrais. Complète utilement N/P/K. |
 | `signalStrength` | `INTEGER` | Diagnostic réseau du boîtier ; distingue « sonde en panne » de « couverture faible ». |
@@ -146,7 +146,7 @@ Effort faible, valeur immédiate. Ce sont des colonnes, pas des fonctionnalités
 > renomme maintenant, tant que le frontend n'est pas figé, soit on ajoute `temperatureSol`
 > et on documente que `temperature` désigne l'air.
 
-### 1.4 `iot_devices` — gestion de parc
+### 1.4 `iot_devices` : gestion de parc
 
 | Champ | Pourquoi |
 |---|---|
@@ -154,7 +154,7 @@ Effort faible, valeur immédiate. Ce sont des colonnes, pas des fonctionnalités
 | `firmwareVersion` | Indispensable dès qu'il y a plus de trois boîtiers sur le terrain. |
 | `installedAt`, `batteryVoltage` | Âge du matériel ; la tension brute vieillit mieux que le pourcentage. |
 
-### 1.5 `alerts` et `recommendations` — de l'information à l'action
+### 1.5 `alerts` et `recommendations` : de l'information à l'action
 
 | Champ | Pourquoi |
 |---|---|
@@ -169,7 +169,7 @@ Effort faible, valeur immédiate. Ce sont des colonnes, pas des fonctionnalités
 **Effort : faible. Valeur : élevée. Aucune dépendance.**
 
 Le contrôle actuel (`PlausibilityChecker`) n'attrape que l'absurde : pH 22, humidité 130 %.
-Or **une sonde qui tombe en panne renvoie rarement une valeur absurde** — elle se fige, elle
+Or **une sonde qui tombe en panne renvoie rarement une valeur absurde** : elle se fige, elle
 dérive lentement, ou elle décroche de ses voisines. Trois règles suffisent :
 
 | Signal | Détection | Conclusion |
@@ -188,7 +188,7 @@ alerte de niveau technique, distincte des alertes agronomiques.
 
 ---
 
-## 3. Journal d'interventions — le chaînon manquant
+## 3. Journal d'interventions, le chaînon manquant
 
 **Effort : moyen. Valeur : très élevée. Débloque §6 et §9.2.**
 
@@ -214,7 +214,7 @@ Ce que cela ouvre :
   s'arrête au conseil.
 - **Efficacité réelle des traitements** : comparer l'évolution des mesures et des
   diagnostics avant/après une intervention. C'est une contribution originale et défendable
-  pour le mémoire — le système ne se contente plus de conseiller, il évalue ses conseils.
+  pour le mémoire, le système ne se contente plus de conseiller, il évalue ses conseils.
 - **Traçabilité des intrants**, condition de toute démarche de certification.
 - **Coûts**, base de l'analyse économique.
 
@@ -224,7 +224,7 @@ Ce que cela ouvre :
 
 ---
 
-## 4. Météo — le levier le plus fort
+## 4. Météo, le levier le plus fort
 
 **Effort : moyen. Valeur : très élevée. Dépend de §1.1 (géolocalisation).**
 
@@ -241,19 +241,19 @@ Le moteur raisonne exclusivement sur le **passé mesuré**. Il ignore ce qui arr
 ### Implémentation
 
 - Client REST vers un fournisseur météo, sur le modèle de `MlHttpExchange` déjà écrit
-  (timeouts, réessai, `ServiceUnavailableException`) — le patron est en place.
+  (timeouts, réessai, `ServiceUnavailableException`), le patron est en place.
 - Table `weather_forecast` en cache, une ligne par parcelle et par échéance.
 - Un sixième moteur dans `knowledge`, `WeatherEngine`, aligné sur les cinq autres.
 - **Le système doit rester utilisable sans météo** : c'est la règle appliquée au
   microservice d'inférence, elle vaut ici aussi.
 
 > C'est la proposition qui fait le plus basculer le système du **constat** vers
-> l'**anticipation** — l'intention déjà portée par `TrendAnalyzer`, mais limitée à
+> l'**anticipation** : l'intention déjà portée par `TrendAnalyzer`, mais limitée à
 > l'extrapolation des mesures internes.
 
 ---
 
-## 5. Notifications SMS — le canal qui compte réellement
+## 5. Notifications SMS, le canal qui compte réellement
 
 **Effort : faible à moyen. L'infrastructure est déjà écrite.**
 
@@ -262,10 +262,10 @@ L'outbox, la reprise, l'interface `NotificationChannel` et l'accroche au commit 
 
 Priorité des canaux dans le contexte congolais :
 
-1. **SMS** — fonctionne sur téléphone simple, sans données, avec une couverture bien
+1. **SMS** : fonctionne sur téléphone simple, sans données, avec une couverture bien
    supérieure à l'internet mobile. C'est le canal qui atteint réellement l'exploitant.
-2. **WhatsApp** — très répandu en milieu urbain et périurbain, permet l'image.
-3. **E-mail** — pour les administrateurs et les rapports, pas pour l'urgence terrain.
+2. **WhatsApp** : très répandu en milieu urbain et périurbain, permet l'image.
+3. **E-mail** : pour les administrateurs et les rapports, pas pour l'urgence terrain.
 
 À ajouter par-dessus :
 
@@ -287,7 +287,7 @@ Le système dit ce qu'il faut faire. Il ne dit pas si cela a rapporté.
 - **Marge par parcelle et par campagne**, comparaison entre parcelles et entre saisons.
 - Mise en regard : les parcelles où les conseils ont été suivis ont-elles mieux produit ?
 
-> C'est ce qui transforme l'outil d'un assistant technique en outil de gestion — et, pour
+> C'est ce qui transforme l'outil d'un assistant technique en outil de gestion, et, pour
 > le mémoire, ce qui permet de **quantifier l'apport de la plateforme** au lieu de le
 > postuler. Une évaluation chiffrée vaut mieux qu'une démonstration fonctionnelle.
 
@@ -300,7 +300,7 @@ Le système dit ce qu'il faut faire. Il ne dit pas si cela a rapporté.
 Aujourd'hui : `Plot → Users`. Un exploitant, des parcelles. Ce modèle ne couvre pas :
 
 - une **exploitation** regroupant des parcelles dispersées ;
-- une **coopérative** — forme dominante de l'agriculture congolaise ;
+- une **coopérative** : forme dominante de l'agriculture congolaise ;
 - un **agronome-conseil** suivant plusieurs exploitations ;
 - un **technicien** intervenant sur le matériel sans accès aux données économiques.
 
@@ -349,12 +349,12 @@ il manque le niveau au-dessus.
 
 ### 8.4 Export
 
-Rapport de parcelle en PDF, séries en CSV. Utile à l'exploitant, à l'agronome — et pour
+Rapport de parcelle en PDF, séries en CSV. Utile à l'exploitant, à l'agronome, et pour
 les annexes du mémoire.
 
 ---
 
-## 9. Enrichissement du moteur — l'angle mémoire
+## 9. Enrichissement du moteur, l'angle mémoire
 
 Ces propositions ne sont pas des fonctionnalités mais des **contributions défendables
 devant un jury**.
@@ -399,7 +399,7 @@ qu'il dispose de tous les diagnostics.
 
 Un diagnostic est justifié par les règles **du moment où il a été produit**.
 `DiagnosisExplainer` s'appuie déjà sur les colonnes de traçabilité pour cette raison
-précise. Versionner les règles rendrait tout diagnostic rejouable — et le raisonnement
+précise. Versionner les règles rendrait tout diagnostic rejouable, et le raisonnement
 auditable a posteriori.
 
 ---
@@ -420,7 +420,7 @@ L'ordre suit les dépendances et le rapport valeur/effort, pas l'ordre d'exposé
 | 8 | **Rendement et économie** (§6) | moyen | évaluation chiffrée | ✅ V21 |
 | 9 | **Exploitation / coopérative** (§7) | élevé | à arbitrer tôt | ✅ V22 |
 
-> **Rang 9 livré (2026-07-29) — et volontairement non bloquant.** `Cooperative → Farm → Plot`
+> **Rang 9 livré (2026-07-29), et volontairement non bloquant.** `Cooperative → Farm → Plot`
 > avec `farm_membership` porteuse d'un rôle. Le principe qui gouverne toute la migration :
 > **l'organisation est purement additive**.
 >
@@ -434,7 +434,7 @@ L'ordre suit les dépendances et le rapport valeur/effort, pas l'ordre d'exposé
 >   indépendantes, et leur propriétaire n'a rien perdu.
 >
 > Le pari posé à l'écriture d'`AccessGuard` a tenu : l'élargissement tient dans cette seule
-> classe, parce que `PlotService.require(id)` est le passage obligé de tous les domaines —
+> classe, parce que `PlotService.require(id)` est le passage obligé de tous les domaines -
 > cultures, boîtiers, relevés, diagnostics, observations, interventions, récoltes.
 >
 > `MembershipRole` module l'accès par domaine (`AccessScope`) : `TECHNICIEN` voit le
@@ -465,7 +465,7 @@ Ces pistes reviennent naturellement mais coûteraient plus qu'elles ne rapporten
 | **Réentraînement des modèles depuis le backend** | Le microservice d'inférence est un système tiers ; le coupler à son cycle d'entraînement contredit la séparation qui fait la solidité de l'architecture. Exporter un jeu de données annoté, oui ; piloter l'entraînement, non. |
 | **Chat / assistant conversationnel** | Effet de mode. La valeur est dans le conseil juste et son explication, pas dans son emballage. À reconsidérer une fois le reste solide. |
 | **Application mobile native** | Une PWA couvre le besoin terrain à une fraction du coût, et le hors-ligne se traite côté backend (l'infrastructure d'idempotence existe déjà). |
-| **Multilingue complet** | Le lingala et le kituba auraient du sens pour les messages d'alerte — mais traduire toute l'interface d'administration serait disproportionné. À cibler sur les notifications, si cela se fait. |
+| **Multilingue complet** | Le lingala et le kituba auraient du sens pour les messages d'alerte, mais traduire toute l'interface d'administration serait disproportionné. À cibler sur les notifications, si cela se fait. |
 
 ---
 
@@ -473,7 +473,7 @@ Ces pistes reviennent naturellement mais coûteraient plus qu'elles ne rapporten
 
 1. **`temperature` : renommer ou compléter ?** (§1.3) Renommer en `temperatureAir` clarifie
    le modèle mais casse le contrat d'API et la feature map du microservice. C'est
-   maintenant ou jamais — le frontend n'est pas encore figé.
+   maintenant ou jamais, le frontend n'est pas encore figé.
 2. **La coopérative est-elle dans la cible ?** (§7) Si oui, il faut réserver la place dans
    le schéma dès à présent ; l'introduire après coup imposerait de reprendre le
    cloisonnement de chaque route.

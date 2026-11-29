@@ -17,7 +17,7 @@ import java.time.LocalDate;
  *
  * <p><strong>Le troisième terme.</strong> Le système enregistrait ce qui a été fait
  * ({@link Intervention}) et ce qu'il conseille ({@code Recommendation}). Il ne savait
- * rien de ce qui était <em>prévu</em> — or c'est ce terme-là qui rend les deux autres
+ * rien de ce qui était <em>prévu</em>, or c'est ce terme-là qui rend les deux autres
  * lisibles. Sans lui, une opération oubliée est indiscernable d'une opération jamais
  * planifiée, et le coût prévisionnel d'une campagne ne se calcule qu'après la récolte.
  *
@@ -26,7 +26,7 @@ import java.time.LocalDate;
  * seconde est celle d'un itinéraire réutilisable : elle survit au clonage vers une
  * campagne plantée un autre jour, là où une date ferme devrait être ressaisie ligne par
  * ligne. La résolution de {@code J+n} en date réelle se fait <strong>à la lecture</strong>
- * — un calcul persisté deviendrait faux dès qu'on corrige la date de plantation.
+ * un calcul persisté deviendrait faux dès qu'on corrige la date de plantation.
  *
  * <p><strong>{@link #intervention} ne porte que les rapprochements confirmés.</strong>
  * Les rapprochements automatiques sont recalculés à chaque lecture par
@@ -61,7 +61,7 @@ public class CropPlannedOperation {
      *
      * <p>Le rapprochement prévu ↔ réalisé se fait sur {@code (crop, type)} : deux
      * vocabulaires distincts le rendraient impossible, et rien ne permettrait de s'en
-     * apercevoir — les listes seraient simplement toujours vides.
+     * apercevoir, les listes seraient simplement toujours vides.
      */
     @Column(name = "type", nullable = false, length = 20)
     private String type;
@@ -103,7 +103,7 @@ public class CropPlannedOperation {
     @Column(name = "estimated_cost", precision = 12, scale = 2)
     private BigDecimal estimatedCost;
 
-    /** Rapprochement <strong>confirmé</strong> uniquement — voir la javadoc de classe. */
+    /** Rapprochement <strong>confirmé</strong> uniquement, voir la javadoc de classe. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "intervention_id",
             foreignKey = @ForeignKey(name = "fk_planned_op_intervention"))

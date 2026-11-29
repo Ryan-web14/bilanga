@@ -27,7 +27,7 @@ import java.util.List;
  * <p><strong>Le silence est une réponse valable.</strong> Toutes les méthodes
  * rendent une liste vide plutôt que de lever : parcelle sans coordonnées,
  * fournisseur injoignable, météo désactivée. C'est la règle appliquée au
- * microservice d'inférence — perdre un diagnostic parce qu'un service tiers ne
+ * microservice d'inférence, perdre un diagnostic parce qu'un service tiers ne
  * répond pas serait absurde, et la même absurdité vaut ici.
  */
 @Slf4j
@@ -49,7 +49,7 @@ public class WeatherService {
      *
      * <p>En mémoire, et volontairement : ce n'est pas un état métier. Deux
      * instances purgeront chacune de leur côté, et un redémarrage remettra le
-     * compteur à zéro — dans les deux cas la conséquence est une purge de plus,
+     * compteur à zéro, dans les deux cas la conséquence est une purge de plus,
      * ce qui est inoffensif. Persister cette date en base pour l'éviter coûterait
      * une table et une migration pour supprimer une opération idempotente.
      */
@@ -135,7 +135,7 @@ public class WeatherService {
      *
      * <p><strong>La fuite corrigée.</strong> {@code deleteExpired} ne nettoie que
      * la parcelle en cours de rafraîchissement. Une parcelle qui cesse d'être
-     * interrogée — culture terminée, boîtier retiré, exploitation archivée —
+     * interrogée, culture terminée, boîtier retiré, exploitation archivée -
      * conservait donc indéfiniment ses prévisions : plus personne ne déclenchait le
      * nettoyage qui la concernait, <em>précisément parce que</em> plus personne ne
      * s'y intéressait. La table grossissait d'autant plus que les parcelles étaient
@@ -143,7 +143,7 @@ public class WeatherService {
      *
      * <p><strong>Pourquoi ici et non dans un ordonnanceur.</strong> Le projet n'a
      * ni {@code @EnableScheduling} ni worker, et en introduire un pour cela seul
-     * serait disproportionné — c'est exactement le scaffolding qu'on vient de
+     * serait disproportionné, c'est exactement le scaffolding qu'on vient de
      * retirer du {@code pom.xml}. Accrocher la purge à une opération qui a lieu de
      * toute façon, en la bornant dans le temps, obtient le même résultat sans
      * nouvelle infrastructure.

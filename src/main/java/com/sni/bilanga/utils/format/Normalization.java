@@ -90,6 +90,6 @@ public class Normalization {
     // croire qu'elle est exécutable, et ses six assertions en commentaire
     // (« Should print: … ») tenaient lieu de tests sans en être.
     //
-    // Ces cas mériteraient un vrai test unitaire — la classe est sans état, donc
+    // Ces cas mériteraient un vrai test unitaire, la classe est sans état, donc
     // directement instanciable, comme les neuf du lot 2.
 }

@@ -35,7 +35,7 @@ import static org.mockito.ArgumentMatchers.eq;
  * {@code DEFAILLANTE} <em>inhibe le diagnostic</em>. Déclarer une panne à tort
  * prive la parcelle de tout conseil.
  */
-@DisplayName("SensorHealthAnalyzer — juger la SONDE, non la mesure")
+@DisplayName("SensorHealthAnalyzer, juger la SONDE, non la mesure")
 class SensorHealthAnalyzerTest {
 
     private SensorReadingRepository repository;
@@ -87,7 +87,7 @@ class SensorHealthAnalyzerTest {
 
         /**
          * <strong>On ne déclare pas une panne sur une absence d'information.</strong>
-         * Trois relevés ne permettent rien de conclure — et surtout pas d'inhiber
+         * Trois relevés ne permettent rien de conclure, et surtout pas d'inhiber
          * le diagnostic d'une parcelle fraîchement instrumentée.
          */
         @Test
@@ -100,11 +100,11 @@ class SensorHealthAnalyzerTest {
     }
 
     // ============================================================
-    // Règle 1 — valeur figée
+    // Règle 1, valeur figée
     // ============================================================
 
     @Nested
-    @DisplayName("Règle 1 — valeur figée")
+    @DisplayName("Règle 1, valeur figée")
     class Stuck {
 
         /**
@@ -131,7 +131,7 @@ class SensorHealthAnalyzerTest {
         }
 
         @Test
-        @DisplayName("cinq relevés identiques ne suffisent pas — la borne est à six")
+        @DisplayName("cinq relevés identiques ne suffisent pas, la borne est à six")
         void fiveIdenticalReadingsAreNotEnough() {
             List<SensorReading> readings = frozenSeries(5, 41.2);
             readings.add(reading(SensorReading::setHumiditeSol, 43.7));
@@ -200,7 +200,7 @@ class SensorHealthAnalyzerTest {
     }
 
     // ============================================================
-    // L'absence de témoin — le cas le plus important
+    // L'absence de témoin, le cas le plus important
     // ============================================================
 
     @Nested
@@ -210,7 +210,7 @@ class SensorHealthAnalyzerTest {
         /**
          * <strong>La limite assumée du système.</strong> En l'absence de témoin,
          * une dérive lente est rigoureusement indiscernable d'une évolution réelle
-         * du sol. Se prononcer serait arbitraire — et un verdict arbitraire qui
+         * du sol. Se prononcer serait arbitraire, et un verdict arbitraire qui
          * inhibe le diagnostic est bien pire que pas de verdict du tout.
          */
         @Test
@@ -234,7 +234,7 @@ class SensorHealthAnalyzerTest {
         }
 
         /**
-         * En revanche, la règle de la valeur figée reste applicable sans témoin —
+         * En revanche, la règle de la valeur figée reste applicable sans témoin -
          * et c'est déjà la plus fréquente en pratique.
          */
         @Test
@@ -248,11 +248,11 @@ class SensorHealthAnalyzerTest {
     }
 
     // ============================================================
-    // Règles 2 et 3 — décrochage et dérive
+    // Règles 2 et 3, décrochage et dérive
     // ============================================================
 
     @Nested
-    @DisplayName("Règles 2 et 3 — confrontation aux voisins")
+    @DisplayName("Règles 2 et 3, confrontation aux voisins")
     class PeerComparison {
 
         /**
@@ -277,7 +277,7 @@ class SensorHealthAnalyzerTest {
 
         /**
          * Écart modéré : les voisins s'étalent de 50 à 60 (étendue 10, médiane 55),
-         * le boîtier est à 51 — écart relatif de 0,40, entre les deux tolérances.
+         * le boîtier est à 51, écart relatif de 0,40, entre les deux tolérances.
          * Les mesures <strong>restent utilisées</strong>, avec réserve.
          */
         @Test
@@ -326,7 +326,7 @@ class SensorHealthAnalyzerTest {
             peerReadings(peers);
 
             assertThat(analyzer.analyze(device()).health())
-                    .as("moyenne des voisins ≈ 38,7 — le boîtier à 20 aurait pu passer")
+                    .as("moyenne des voisins ≈ 38,7, le boîtier à 20 aurait pu passer")
                     .isEqualTo(SensorHealth.DEFAILLANTE);
         }
 
@@ -357,7 +357,7 @@ class SensorHealthAnalyzerTest {
         }
 
         /**
-         * Quand tous les voisins sont parfaitement d'accord — étendue nulle — on
+         * Quand tous les voisins sont parfaitement d'accord, étendue nulle, on
          * retombe sur la valeur de référence comme unité, faute de mieux, et jamais
          * sur zéro. Ce test garde la porte fermée sur une division par zéro.
          */
@@ -404,7 +404,7 @@ class SensorHealthAnalyzerTest {
         /**
          * La valeur figée est constatée <em>avant</em> toute comparaison : c'est la
          * preuve la plus directe, et elle ne dépend d'aucun témoin. Le motif doit
-         * donc parler de blocage, non de décrochage — le technicien saura remplacer
+         * donc parler de blocage, non de décrochage, le technicien saura remplacer
          * la sonde plutôt que chercher une hétérogénéité de terrain.
          */
         @Test
@@ -524,7 +524,7 @@ class SensorHealthAnalyzerTest {
         return readings;
     }
 
-    /** N relevés répartis linéairement entre deux bornes — étendue non nulle. */
+    /** N relevés répartis linéairement entre deux bornes, étendue non nulle. */
     private static List<SensorReading> spread(int size, double min, double max) {
         List<SensorReading> readings = new ArrayList<>();
         double step = (max - min) / (size - 1);

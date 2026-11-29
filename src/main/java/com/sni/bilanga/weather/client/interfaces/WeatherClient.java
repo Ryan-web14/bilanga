@@ -8,8 +8,8 @@ import java.util.List;
  * Accès aux prévisions d'un fournisseur externe.
  *
  * <p>Interface, comme pour le microservice d'inférence : le moteur météo dépend
- * de ce contrat et jamais du transport. Changer de fournisseur — ou en substituer
- * un jeu de données fixe pour une démonstration — ne doit toucher qu'une
+ * de ce contrat et jamais du transport. Changer de fournisseur, ou en substituer
+ * un jeu de données fixe pour une démonstration, ne doit toucher qu'une
  * implémentation.
  */
 public interface WeatherClient {
@@ -22,7 +22,7 @@ public interface WeatherClient {
      *
      * @throws com.sni.bilanga.exception.customs.ServiceUnavailableException
      *         dès que le résultat n'est pas exploitable. L'appelant décide seul
-     *         s'il peut se passer de la météo — et il le peut : le système doit
+     *         s'il peut se passer de la météo, et il le peut : le système doit
      *         rester utilisable sans elle.
      */
     List<HourlyForecast> forecast(double latitude, double longitude);

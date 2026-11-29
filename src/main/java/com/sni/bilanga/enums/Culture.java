@@ -6,13 +6,13 @@ import java.util.Locale;
  * Cultures couvertes par la base de connaissance.
  *
  * <p><strong>Deux représentations coexistent, et c'est assumé :</strong> la base
- * stocke les cultures en minuscules — la base de connaissance, ses règles et le
- * microservice d'inférence les attendent ainsi — tandis que l'API expose la
+ * stocke les cultures en minuscules, la base de connaissance, ses règles et le
+ * microservice d'inférence les attendent ainsi, tandis que l'API expose la
  * constante en majuscules.
  *
  * <p>Le contrat est donc : <em>ce que le client envoie est ce qu'il reçoit</em>,
  * quelle que soit la casse qu'il emploie. La conversion est faite ici, à un
- * seul endroit, au lieu d'être laissée à la charge de chaque appelant — c'est
+ * seul endroit, au lieu d'être laissée à la charge de chaque appelant, c'est
  * ce qui faisait qu'un client envoyant {@code TOMATE} recevait {@code tomate}
  * et voyait ses comparaisons échouer en silence.
  */

@@ -1,12 +1,12 @@
 /*
- * BILANGA — simulateur de boîtier de terrain, pour Wokwi.
+ * BILANGA, simulateur de boîtier de terrain, pour Wokwi.
  *
  * Envoie un relevé au backend toutes les WINDOW_MS millisecondes.
  *
  * CE QU'IL FAUT SAVOIR AVANT DE LE LIRE
  *
  *   · technicalId : n'importe quelle valeur convient. Un identifiant inconnu
- *     n'est plus refusé — le backend ENREGISTRE le boîtier à son premier relevé
+ *     n'est plus refusé, le backend ENREGISTRE le boîtier à son premier relevé
  *     et le rattache à la parcelle la plus récente. Vous pouvez donc dupliquer
  *     ce projet autant de fois que vous voulez sans rien enregistrer à la main.
  *     Prérequis : au moins UNE parcelle doit exister côté backend.
@@ -14,13 +14,13 @@
  *   · Toutes les mesures sont FACULTATIVES. Débranchez une sonde, retirez la
  *     ligne correspondante : le relevé passe quand même. Le microservice
  *     d'inférence impute la valeur manquante et DÉGRADE sa confiance en
- *     proportion — sous 0,60 le diagnostic devient non fiable et aucune alerte
+ *     proportion, sous 0,60 le diagnostic devient non fiable et aucune alerte
  *     n'est levée. C'est voulu : ne rien conseiller plutôt que conseiller sur
  *     des chiffres fabriqués.
  *
  *   · Le régulateur écarte les diagnostics quand rien n'a bougé. Deux relevés
  *     identiques à cinq minutes d'intervalle donnent skipReason
- *     CONDITIONS_STABLES — ce n'est pas une erreur, c'est le comportement
+ *     CONDITIONS_STABLES, ce n'est pas une erreur, c'est le comportement
  *     attendu. Le relevé, lui, est TOUJOURS enregistré.
  *
  *   · Six relevés STRICTEMENT identiques déclenchent la détection de sonde
@@ -28,7 +28,7 @@
  *     bruit ajouté ci-dessous l'évite ; mettez JITTER à 0 pour l'exercer
  *     volontairement.
  *
- * MONTAGE WOKWI — aucun composant n'est requis : les valeurs sont simulées.
+ * MONTAGE WOKWI, aucun composant n'est requis : les valeurs sont simulées.
  * Pour brancher de vraies sondes, remplacez le corps de readSensors().
  */
 
@@ -37,7 +37,7 @@
 #include <WiFiClientSecure.h>
 
 // ============================================================
-// Configuration — les seules lignes à changer
+// Configuration, les seules lignes à changer
 // ============================================================
 
 // Wokwi fournit un réseau ouvert nommé « Wokwi-GUEST », sans mot de passe.
@@ -58,13 +58,13 @@ static const char* TECHNICAL_ID = "WOKWI-01";
 
 // Intervalle d'émission. 60 s est un bon compromis en démonstration : assez
 // lent pour lire les journaux, assez rapide pour ne pas attendre. Le régulateur
-// de diagnostic travaille sur 5 minutes — en deçà, la plupart des relevés
+// de diagnostic travaille sur 5 minutes, en deçà, la plupart des relevés
 // n'entraîneront pas de nouveau diagnostic, ce qui est normal.
 static const unsigned long WINDOW_MS = 60000UL;
 
 // Bruit ajouté à chaque mesure, en pourcentage. À 0, les valeurs deviennent
 // strictement identiques d'un relevé à l'autre et la détection de sonde figée
-// se déclenche au sixième — utile pour l'exercer, gênant sinon.
+// se déclenche au sixième, utile pour l'exercer, gênant sinon.
 static const float JITTER = 0.03f;
 
 // ============================================================
@@ -88,7 +88,7 @@ void setup() {
 
   // Wokwi n'embarque pas de magasin de certificats racine. setInsecure() lève
   // la vérification du certificat du serveur : acceptable en simulation, à
-  // remplacer par client.setCACert(...) sur du matériel réel — sans quoi rien
+  // remplacer par client.setCACert(...) sur du matériel réel, sans quoi rien
   // ne distingue votre backend d'un intermédiaire qui s'y substituerait.
   client.setInsecure();
 
@@ -111,11 +111,11 @@ void loop() {
   }
 
   // Valeurs simulées, choisies dans des plages agronomiquement plausibles pour
-  // une tomate en conditions un peu sèches — de quoi obtenir un diagnostic
+  // une tomate en conditions un peu sèches, de quoi obtenir un diagnostic
   // STRESS_HYDRIQUE et des recommandations, plutôt qu'un NORMAL sans intérêt
   // pour une démonstration.
   float temperature   = jitter(31.5f);   // air, en °C
-  float temperatureSol = jitter(27.0f);  // sol — distincte de l'air
+  float temperatureSol = jitter(27.0f);  // sol, distincte de l'air
   float humiditeSol   = jitter(19.0f);   // %, basse : c'est ce qui déclenche
   float humiditeAir   = jitter(44.0f);   // %
   float ph            = jitter(6.4f);
@@ -131,7 +131,7 @@ void loop() {
   // de moins à installer dans Wokwi.
   //
   // ⚠️ recordedAt n'est PAS envoyé : le serveur horodate à la réception. Si
-  //    vous rejouez une série après une coupure, ajoutez-le en ISO-8601 UTC —
+  //    vous rejouez une série après une coupure, ajoutez-le en ISO-8601 UTC -
   //    sans lui, toute la série s'écrase sur l'instant de reconnexion et
   //    l'analyse de tendance devient fausse.
   char body[640];

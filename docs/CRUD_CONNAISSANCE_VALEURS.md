@@ -67,11 +67,11 @@ valeurs admises.
 ## Préparation
 
 ```bash
-HOST=https://bilanga-c65c6649bf37.herokuapp.com
+HOST=https://<HOTE_API>
 API=$HOST/sni/api/v1
 
 TOKEN=$(curl -s -X POST "$API/auth/login" -H "Content-Type: application/json" \
-        -d '{"email":"admin@bilanga.cg","password":"Bilanga@Prod2026"}' \
+        -d '{"email":"admin@bilanga.cg","password":"<MOT_DE_PASSE>"}' \
         | python -c "import json,sys;print(json.load(sys.stdin)['data']['accessToken'])")
 AUTH="Authorization: Bearer $TOKEN"
 JSON="Content-Type: application/json"

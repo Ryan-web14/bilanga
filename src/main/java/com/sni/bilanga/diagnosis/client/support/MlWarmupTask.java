@@ -18,24 +18,24 @@ import java.time.Instant;
  * <h2>Le problème, précisément</h2>
  *
  * <p>Un dyno hébergé s'endort après une période d'inactivité. Le premier appel qui suit
- * paie le démarrage complet — runtime, poids des modèles — soit vingt à trente secondes.
+ * paie le démarrage complet, runtime, poids des modèles, soit vingt à trente secondes.
  * Or {@code MlHttpExchange} coupe à trente secondes sur la vision, et la plateforme coupe
  * elle-même à trente secondes sans que ce soit configurable.
  *
  * <p><strong>Le premier diagnostic après une mise en veille échoue donc presque à coup
- * sûr</strong> — et il échoue en {@code ML_INDISPONIBLE}, c'est-à-dire de la même façon
+ * sûr</strong>, et il échoue en {@code ML_INDISPONIBLE}, c'est-à-dire de la même façon
  * qu'une panne réelle. Rien ne distingue « le service dormait » de « le service est
  * cassé », et c'est toujours le premier appel d'une démonstration qui en fait les frais.
  *
  * <h2>Ce que cette tâche fait, et surtout ce qu'elle ne fait pas</h2>
  *
  * <p>Elle <strong>n'empêche pas</strong> le service de s'endormir. Elle le réveille tant
- * que le backend tourne — ce qui est exactement la garantie utile : quelqu'un qui
+ * que le backend tourne, ce qui est exactement la garantie utile : quelqu'un qui
  * interroge le backend interrogera l'inférence dans la minute.
  *
  * <p>Le tenir éveillé la nuit consommerait des heures de dyno sans que personne n'en
  * profite. Et le backend s'endort lui aussi : quand les deux dorment, plus rien n'appelle
- * plus rien — c'est le comportement voulu, pas une lacune.
+ * plus rien, c'est le comportement voulu, pas une lacune.
  *
  * <h2>Elle ne peut rien casser</h2>
  *
@@ -69,7 +69,7 @@ public class MlWarmupTask {
      * <p>Volontairement <strong>sans</strong> {@code @Scheduled} : la planification est
      * enregistrée par {@code SchedulingConfig}, qui calcule l'intervalle en Java depuis
      * les propriétés. Une expression {@code fixedDelayString} ne se serait vérifiée qu'au
-     * démarrage, et une erreur d'expression y empêche l'application de démarrer — pour
+     * démarrage, et une erreur d'expression y empêche l'application de démarrer, pour
      * une tâche de confort, c'est un risque sans contrepartie.
      */
     public void keepAwake() {
@@ -90,7 +90,7 @@ public class MlWarmupTask {
             long millis = Duration.between(start, Instant.now()).toMillis();
             boolean reachable = response.statusCode() == 200;
 
-            // Un réveil qui a pris plus de cinq secondes est un réveil réel — le service
+            // Un réveil qui a pris plus de cinq secondes est un réveil réel, le service
             // dormait. Le dire une fois vaut mieux que de le taire : c'est l'information
             // qui explique pourquoi le diagnostic suivant aurait échoué sans cette tâche.
             if (reachable && millis > 5_000) {
@@ -104,7 +104,7 @@ public class MlWarmupTask {
             announceChange(reachable, url, null);
 
         } catch (Exception unreachable) {
-            // Interruption : on restaure le drapeau et on sort sans bruit — l'application
+            // Interruption : on restaure le drapeau et on sort sans bruit, l'application
             // s'arrête, ce n'est pas une panne du service distant.
             if (unreachable instanceof InterruptedException) {
                 Thread.currentThread().interrupt();

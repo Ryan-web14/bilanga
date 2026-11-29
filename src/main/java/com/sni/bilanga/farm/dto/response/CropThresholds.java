@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Sur quoi le moteur agronomique juge cette campagne — stade par stade.
+ * Sur quoi le moteur agronomique juge cette campagne, stade par stade.
  *
  * <h2>Le manque comblé</h2>
  *
@@ -28,7 +28,7 @@ import java.util.List;
  *
  * <p>{@code origin} distingue un seuil général de la culture d'un seuil propre au stade.
  * C'est ce qui explique qu'un même taux d'humidité déclenche un conseil en floraison et
- * pas en levée — sans quoi le système paraît changer d'avis.
+ * pas en levée, sans quoi le système paraît changer d'avis.
  */
 @AllArgsConstructor
 @NoArgsConstructor
@@ -76,7 +76,7 @@ public class CropThresholds {
         private String stage;
         private String stageLabel;
 
-        /** Début projeté de la phase — {@code null} sans date de plantation. */
+        /** Début projeté de la phase, {@code null} sans date de plantation. */
         private LocalDate startsOn;
 
         private Boolean current;
@@ -94,7 +94,7 @@ public class CropThresholds {
         /**
          * Tolérance à la sécheresse, de 0 à 1 : elle atténue la sévérité calculée.
          *
-         * <p>Exposée à part parce qu'elle n'est pas une plage mais un coefficient — la
+         * <p>Exposée à part parce qu'elle n'est pas une plage mais un coefficient, la
          * ranger parmi les mesures ferait lire un facteur comme un seuil.
          */
         private Double toleranceSecheresse;

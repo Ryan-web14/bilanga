@@ -42,7 +42,7 @@ import java.util.Set;
  *
  * <p><strong>Le travail que cela reprend au client.</strong> Reconstituer
  * l'histoire d'une parcelle demandait quatre appels, une fusion et un tri côté
- * client — refaits différemment par chaque client, avec des décisions
+ * client, refaits différemment par chaque client, avec des décisions
  * divergentes sur ce qui mérite d'y figurer. Or c'est la vue qui explique une
  * situation : un diagnostic pris deux jours après un traitement et trois jours
  * après un changement de stade ne se lit pas comme le même diagnostic isolé.
@@ -92,7 +92,7 @@ public class TimelineComposer {
      * <p>{@code truncated} existe pour une raison précise : une chronologie
      * plafonnée se lisait exactement comme une chronologie complète. L'appelant
      * voyait deux cents diagnostics et concluait qu'il n'y en avait pas eu
-     * davantage — alors que la borne, et non les faits, avait décidé de la
+     * davantage, alors que la borne, et non les faits, avait décidé de la
      * dernière ligne. Sur une vue dont l'objet est de <em>raconter ce qui s'est
      * passé</em>, laisser croire à l'exhaustivité est une erreur de fond, pas un
      * détail de présentation.
@@ -100,7 +100,7 @@ public class TimelineComposer {
      * @param truncated au moins une source a atteint {@code perSourceLimit} ;
      *                  la fenêtre demandée contient donc plus d'événements que
      *                  ce qui est rendu
-     * @param saturatedTypes les natures concernées — pour dire <em>laquelle</em>
+     * @param saturatedTypes les natures concernées, pour dire <em>laquelle</em>
      *                       est incomplète, et non seulement que quelque chose
      *                       l'est
      */
@@ -169,7 +169,7 @@ public class TimelineComposer {
     }
 
     // ============================================================
-    // Relevés — les marquants seulement
+    // Relevés, les marquants seulement
     // ============================================================
 
     /**
@@ -178,7 +178,7 @@ public class TimelineComposer {
      * <p>Une parcelle instrumentée produit un relevé toutes les quelques
      * minutes. Les verser tous rendrait la chronologie illisible et noierait
      * précisément ce qu'on y cherche. Un relevé nominal n'est pas un événement :
-     * c'est le fonctionnement normal, et il a déjà sa vue — la série agrégée.
+     * c'est le fonctionnement normal, et il a déjà sa vue, la série agrégée.
      */
     private int addNotableReadings(List<PlotTimeline.TimelineEntry> out, Long plotId,
                                    Instant from, Instant to) {
@@ -462,7 +462,7 @@ public class TimelineComposer {
     // ============================================================
 
     /**
-     * Les changements de stade ne sont enregistrés nulle part — le stade est une
+     * Les changements de stade ne sont enregistrés nulle part, le stade est une
      * colonne écrasée, pas un journal. Mais comme il se déduit de la date de
      * plantation, ces dates se <strong>reconstituent</strong> exactement.
      *
@@ -513,7 +513,7 @@ public class TimelineComposer {
      *
      * Le stade change le jour, pas à une heure précise : lui donner minuit le
      * place avant les événements horodatés du même jour, ce qui est l'ordre juste
-     * — le stade est le contexte dans lequel ils surviennent.
+     * le stade est le contexte dans lequel ils surviennent.
      */
     private Instant atStartOfDay(LocalDate date) {
         return date.atStartOfDay().toInstant(ZoneOffset.UTC);

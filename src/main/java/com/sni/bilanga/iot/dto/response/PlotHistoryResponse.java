@@ -13,8 +13,8 @@ import java.util.Map;
  * Série temporelle agrégée d'une parcelle.
  *
  * <p><strong>Ce que cela remplace.</strong> Pour tracer une courbe sur un mois,
- * le frontend devait rapatrier tous les relevés bruts — plusieurs milliers pour
- * une parcelle instrumentée — puis les regrouper lui-même. L'agrégation
+ * le frontend devait rapatrier tous les relevés bruts, plusieurs milliers pour
+ * une parcelle instrumentée, puis les regrouper lui-même. L'agrégation
  * appartient à la base : elle sait le faire en une requête, et ne transmet que
  * ce qui sera affiché.
  *
@@ -63,7 +63,7 @@ public class PlotHistoryResponse {
          * Statistiques par mesure : {@code temperature}, {@code humidite_sol},
          * {@code humidite_air}, {@code ph}, {@code azote}, {@code phosphore},
          * {@code potassium}, {@code luminosite}. Une mesure jamais renseignée
-         * sur l'intervalle est absente de la carte plutôt que présente à zéro —
+         * sur l'intervalle est absente de la carte plutôt que présente à zéro -
          * « pas de donnée » et « zéro » ne se confondent pas.
          */
         private Map<String, MeasureStats> measures;

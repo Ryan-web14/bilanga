@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 /**
  * Synthèse à produire lorsque deux catégories de conseils coexistent et se
- * contredisent — « baisser l'humidité » et « irriguer », par exemple.
+ * contredisent, « baisser l'humidité » et « irriguer », par exemple.
  *
  * L'arbitrage <strong>ajoute</strong> la synthèse sans retirer les conseils
  * qu'elle concilie : la traçabilité du raisonnement est conservée.

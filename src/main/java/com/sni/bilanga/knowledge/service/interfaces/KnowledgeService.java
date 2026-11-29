@@ -38,7 +38,7 @@ public interface KnowledgeService {
     List<RecommendationItem> recommendForTrends(List<TrendFinding> trends);
 
     /**
-     * Conseils issus des prévisions météo — le sixième moteur.
+     * Conseils issus des prévisions météo, le sixième moteur.
      *
      * <p>Les cinq autres raisonnent sur le passé mesuré, {@code assessTrends}
      * compris, qui extrapole les mesures internes sans rien savoir du ciel.
@@ -57,7 +57,7 @@ public interface KnowledgeService {
      * sonde parfaite ne dira jamais qu'un mildiou progresse à huit cents mètres.
      *
      * <p>Rend une liste vide si le moteur est désactivé, si la parcelle n'a pas de
-     * coordonnées, ou si aucun voisin ne porte de diagnostic anormal récent — même
+     * coordonnées, ou si aucun voisin ne porte de diagnostic anormal récent, même
      * contrat de dégradation que la météo.
      *
      * @param localRisks risques déjà signalés par les conditions <em>locales</em> ;
@@ -75,7 +75,7 @@ public interface KnowledgeService {
      *
      * <p>Sur une parcelle pluviale, « irriguez » n'est pas un conseil : c'est un
      * aveu que le système ignore de quoi l'exploitant dispose. Le constat de
-     * déficit hydrique reste juste — seule l'action proposée change, pour une
+     * déficit hydrique reste juste, seule l'action proposée change, pour une
      * qui retient l'eau au lieu d'en apporter.
      */
     List<RecommendationItem> adaptToPlot(Plot plot, List<RecommendationItem> items);

@@ -38,7 +38,7 @@ public class PlotResponse {
 
     /**
      * Faux lorsqu'on sait que la parcelle ne peut pas être irriguée sur commande.
-     * Nul si le moyen d'irrigation n'a pas été renseigné — l'ignorance n'est pas
+     * Nul si le moyen d'irrigation n'a pas été renseigné, l'ignorance n'est pas
      * une réponse négative.
      */
     private Boolean waterOnDemand;

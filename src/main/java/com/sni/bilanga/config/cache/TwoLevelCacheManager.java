@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Assemble, pour chaque nom de cache, le niveau local et le niveau partagé.
  *
  * <p>Les deux gestionnaires sous-jacents restent responsables de leurs propres
- * réglages — durée de vie, taille, sérialisation. Celui-ci ne fait que les
+ * réglages, durée de vie, taille, sérialisation. Celui-ci ne fait que les
  * apparier et présenter le résultat comme un cache unique à Spring.
  */
 public class TwoLevelCacheManager implements CacheManager {
@@ -24,7 +24,7 @@ public class TwoLevelCacheManager implements CacheManager {
 
     /**
      * Résolu à l'appel et non à la construction : le diffuseur dépend du cache
-     * local, que ce gestionnaire assemble — les résoudre l'un par l'autre
+     * local, que ce gestionnaire assemble, les résoudre l'un par l'autre
      * créerait un cycle au démarrage.
      */
     private final ObjectProvider<CacheInvalidationBroadcaster> broadcaster;

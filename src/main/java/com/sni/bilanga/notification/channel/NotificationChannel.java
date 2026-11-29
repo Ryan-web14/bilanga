@@ -7,7 +7,7 @@ import com.sni.bilanga.notification.model.NotificationOutbox;
  *
  * Le point d'extension attendu : ajouter le courriel, le SMS ou WhatsApp
  * revient à fournir une implémentation de plus, sans toucher au moteur d'alerte.
- * Une implémentation qui échoue lève simplement une exception — la reprise est
+ * Une implémentation qui échoue lève simplement une exception, la reprise est
  * la charge de l'expéditeur, pas du canal.
  */
 public interface NotificationChannel {

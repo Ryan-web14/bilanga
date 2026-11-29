@@ -30,7 +30,7 @@ public interface CropService {
     /**
      * Calendrier cultural : stades franchis ET a venir.
      *
-     * <p>Aucun calcul nouveau — {@code GrowthStageResolver.stageTimeline} projette
+     * <p>Aucun calcul nouveau, {@code GrowthStageResolver.stageTimeline} projette
      * deja les phases futures. Ses deux seuls consommateurs ne regardaient que le
      * passe, si bien que le systeme savait qu'une floraison etait attendue dans neuf
      * jours et ne le disait a personne. Or c'est l'information qui permet d'agir
@@ -42,7 +42,7 @@ public interface CropService {
     /**
      * Clôture riche : date de fin réelle, motif, et bilan économique <strong>figé</strong>.
      *
-     * <p>S'ajoute à {@link #delete(Long)}, qui reste inchangé — celui-ci se contente de
+     * <p>S'ajoute à {@link #delete(Long)}, qui reste inchangé, celui-ci se contente de
      * passer le statut à {@code TERMINEE}, sans dire ni quand ni pourquoi, ni ce que la
      * campagne a rapporté. Casser une route n'étant pas additif, les deux coexistent.
      *
@@ -105,10 +105,10 @@ public interface CropService {
      * Relance une campagne sur le modèle d'une précédente.
      *
      * <p><strong>Non copiés, délibérément</strong> : {@code seedLot} (un lot est
-     * consommé — le reporter serait un mensonge de traçabilité), {@code growthStage}
+     * consommé, le reporter serait un mensonge de traçabilité), {@code growthStage}
      * (redérivé de la nouvelle plantation), les champs de clôture, et le journal.
      *
-     * <p>L'itinéraire technique est reporté, décalé du delta de plantation — les
+     * <p>L'itinéraire technique est reporté, décalé du delta de plantation, les
      * opérations en {@code J+n} le sont telles quelles.
      *
      * @throws com.sni.bilanga.exception.customs.BusinessRuleException si une campagne est
@@ -131,7 +131,7 @@ public interface CropService {
      * la récolte.
      *
      * <p>Les rapprochements automatiques sont <strong>recalculés à chaque appel</strong>
-     * et jamais persistés — seules les confirmations humaines s'écrivent.
+     * et jamais persistés, seules les confirmations humaines s'écrivent.
      */
     com.sni.bilanga.farm.dto.response.CropItinerary itineraryOf(Long cropId);
 
@@ -174,8 +174,8 @@ public interface CropService {
      * <p>Le stade est une colonne saisie que personne ne revient corriger : une
      * tomate plantée en mars reste « LEVEE » jusqu'à la récolte. Comme les
      * seuils agronomiques applicables en dépendent, le moteur raisonnait sur un
-     * stade faux. Appelée là où le stade est consommé — à la résolution du
-     * contexte de diagnostic — plutôt que par un ordonnanceur, que le projet n'a
+     * stade faux. Appelée là où le stade est consommé, à la résolution du
+     * contexte de diagnostic, plutôt que par un ordonnanceur, que le projet n'a
      * pas.
      */
     Crop refreshGrowthStage(Crop crop);

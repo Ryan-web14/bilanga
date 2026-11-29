@@ -1,5 +1,5 @@
 -- ============================================================
--- V11 — Verrouillage du vocabulaire du domaine
+-- V11, Verrouillage du vocabulaire du domaine
 --
 -- Jusqu'ici, les colonnes à valeurs fermées (statuts, priorités, niveaux,
 -- sources) étaient de simples VARCHAR sans contrainte : la base acceptait
@@ -7,7 +7,7 @@
 -- service passait donc inaperçue jusqu'à ce qu'une comparaison de chaînes
 -- échoue silencieusement, très loin de la cause.
 --
--- Les colonnes restent en VARCHAR — c'est le choix retenu, l'énumération Java
+-- Les colonnes restent en VARCHAR, c'est le choix retenu, l'énumération Java
 -- garde la frontière (DTO de requête) et la base garde l'invariant.
 --
 -- NOTE : les valeurs sont en FRANÇAIS pour les alertes (NOUVELLE, ACQUITTEE,
@@ -80,7 +80,7 @@ ALTER TABLE diagnostics ADD CONSTRAINT chk_diagnostics_source
 
 -- Six valeurs, pas deux : le commentaire de la V2 n'annonçait que
 -- « BASE | CORRELATION », mais les moteurs émettent aussi AGRONOMIQUE, RISQUE
--- et TENDANCE — ce sont les cinq sources de recommandation assemblées par
+-- et TENDANCE, ce sont les cinq sources de recommandation assemblées par
 -- DiagnosisServiceImpl, plus l'arbitrage. Vérifié sur les données existantes.
 ALTER TABLE recommendations ADD CONSTRAINT chk_recommendations_type
     CHECK (recommendation_type IS NULL OR recommendation_type IN
@@ -120,7 +120,7 @@ ALTER TABLE disease_risk_condition ADD CONSTRAINT chk_risk_condition_weight
 -- ------------------------------------------------------------
 -- 3. Bornes de plausibilité physique
 --    Le contrôle applicatif (IngestServiceImpl.hasImplausibleValue) marque la
---    lecture comme anormale mais la conserve — c'est voulu. Ces bornes-ci sont
+--    lecture comme anormale mais la conserve, c'est voulu. Ces bornes-ci sont
 --    beaucoup plus larges : elles n'attrapent que l'absurde, ce qui ne peut
 --    provenir que d'un défaut d'écriture et non d'une sonde qui dérive.
 -- ------------------------------------------------------------

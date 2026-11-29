@@ -15,7 +15,7 @@ import java.util.List;
  * deux existaient côte à côte sans jamais se rencontrer : le système affichait
  * « mildiou 97 %, alternariose 2 % » sans dire <em>ce qui</em> départage les
  * deux. Or c'est exactement la question qu'un agronome pose, et y répondre est
- * le propre d'un système explicable — par opposition à un classifieur qui rend
+ * le propre d'un système explicable, par opposition à un classifieur qui rend
  * un verdict.
  *
  * <p>Le rapprochement ne coûte rien de plus : les deux voies avaient déjà
@@ -36,7 +36,7 @@ public class AlternativeComparison {
 
     /**
      * Part des conditions d'apparition réunies pour cette alternative, calculée
-     * sur les mesures — indépendamment du modèle. C'est la seconde voie, et
+     * sur les mesures, indépendamment du modèle. C'est la seconde voie, et
      * c'est elle qui donne son poids à la comparaison.
      */
     private Double riskScore;

@@ -10,7 +10,7 @@ package com.sni.bilanga.enums;
  *
  * <p>Ces distinctions ne s'appliquent qu'aux <strong>membres</strong> d'une
  * exploitation. Le propriétaire direct d'une parcelle voit tout, sans condition
- * — l'organisation élargit l'accès, elle ne le restreint jamais.
+ * l'organisation élargit l'accès, elle ne le restreint jamais.
  */
 public enum AccessScope {
 

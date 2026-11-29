@@ -1,4 +1,4 @@
-# Fiche de soutenance — toutes les fonctionnalités, et pourquoi elles existent
+# Fiche de soutenance, toutes les fonctionnalités, et pourquoi elles existent
 
 > Pour chaque fonction : **le manque qu'elle comble**, ce qu'elle fait, comment elle
 > marche, et ce qui la rend défendable devant un jury.
@@ -34,7 +34,7 @@ cinq phrases, ce sont celles-là.**
 rendement. Le système évalue ses propres conseils avec ses propres données.
 
 **2. Deux voies indépendantes se confrontent.** Un réseau convolutif sur images, un moteur
-déterministe sur mesures de sol. **Aucune information en commun** — c'est ce qui donne du
+déterministe sur mesures de sol. **Aucune information en commun** : c'est ce qui donne du
 poids à leur accord, et de l'information à leur désaccord.
 
 **3. Le système reconnaît ses limites.** `limitation`, `missingData`, `dataQualityNote`,
@@ -53,7 +53,7 @@ d'application ouvrent la révision des règles, à coût nul en calcul.
 ### 1.1 Ingestion par clé partagée
 
 **Le manque.** Un microcontrôleur n'a ni la mémoire ni l'horloge pour gérer un cycle de vie
-de jeton JWT — expiration, rafraîchissement, rotation.
+de jeton JWT, expiration, rafraîchissement, rotation.
 
 **Comment.** En-tête `X-Device-Key`, comparé en **temps constant**. Une comparaison
 ordinaire s'arrête au premier caractère divergent, ce qui laisse deviner la clé caractère
@@ -70,11 +70,11 @@ veut.
 Perdre une mesure ne l'est pas : elle est irremplaçable, **l'instant est passé**.
 
 **Comment.** Le relevé est écrit dans sa **propre transaction**, validée sur-le-champ. Tout
-ce qui suit — mise à jour du boîtier, verdict de sonde, diagnostic — ne peut plus l'emporter
+ce qui suit, mise à jour du boîtier, verdict de sonde, diagnostic, ne peut plus l'emporter
 en tombant. Chaque échec en aval est converti en `skipReason`.
 
 > **L'anecdote qui vaut d'être racontée.** Ce n'était pas le cas au départ : le diagnostic
-> partageait la transaction de l'ingestion, et toute exception — *même rattrapée* — marquait
+> partageait la transaction de l'ingestion, et toute exception, *même rattrapée*, marquait
 > la transaction `rollback-only`. Le journal affichait « Relevé conservé » pendant que la
 > base n'en gardait rien. Le défaut était **invisible en développement** et n'apparaissait
 > qu'en production.
@@ -90,7 +90,7 @@ en tombant. Chaque échec en aval est converti en `skipReason`.
 
 **Pourquoi le second existe.** Une sonde qui tombe en panne renvoie **rarement** une valeur
 absurde. Elle se fige sur sa dernière lecture, elle dérive à mesure que l'électrode
-s'encrasse, ou elle décroche de ses voisines — **en restant tout du long dans des valeurs
+s'encrasse, ou elle décroche de ses voisines, **en restant tout du long dans des valeurs
 parfaitement crédibles**.
 
 **Les trois règles :**
@@ -156,14 +156,14 @@ configuration.**
 
 ### 2.2 Confiance et fiabilité
 
-Seuils : `high = 0,85`, `low = 0,60`. **En deçà de `low`, `reliable = false` — et un
+Seuils : `high = 0,85`, `low = 0,60`. **En deçà de `low`, `reliable = false` : et un
 diagnostic non fiable ne lève aucune alerte.**
 
 **Pourquoi.** Un diagnostic peu fiable ne conclut rien : il ne doit ni lever d'alerte, ni
-servir de motif pour en refermer une. L'exploitant se déplacerait — ou cesserait de se
-déplacer — sur la foi d'une conclusion que le système lui-même ne soutient pas.
+servir de motif pour en refermer une. L'exploitant se déplacerait, ou cesserait de se
+déplacer, sur la foi d'une conclusion que le système lui-même ne soutient pas.
 
-### 2.3 La corroboration — l'argument le plus solide
+### 2.3 La corroboration, l'argument le plus solide
 
 **Ce que ça fait.** Croise la maladie prédite par le **modèle vision** avec le score du
 **moteur de risque**, calculé sur les seules mesures.
@@ -172,7 +172,7 @@ déplacer — sur la foi d'une conclusion que le système lui-même ne soutient 
 |---|---|
 | ≥ 0,60 | les conditions **corroborent** |
 | ≤ 0,20 | les conditions **ne soutiennent pas** la progression : symptôme d'un passé |
-| entre | rien de concluant — `null` |
+| entre | rien de concluant, `null` |
 
 > **La force de l'argument tient à l'indépendance.** La probabilité vient d'un réseau
 > convolutif entraîné sur des images ; le score de risque d'un moteur déterministe appliqué
@@ -180,7 +180,7 @@ déplacer — sur la foi d'une conclusion que le système lui-même ne soutient 
 
 ### 2.4 L'explication comparative
 
-**Le manque.** « Pourquoi cette maladie, et pas l'autre ? » — un classifieur ne répond pas.
+**Le manque.** « Pourquoi cette maladie, et pas l'autre ? », un classifieur ne répond pas.
 
 **Comment.** Croise les probabilités du classifieur et les conditions mesurées, et produit
 **quatre énoncés distincts** :
@@ -195,22 +195,22 @@ déplacer — sur la foi d'une conclusion que le système lui-même ne soutient 
 > **Le deuxième cas est celui qui compte.** Les confondre sous une formule unique donnerait
 > une phrase toujours vraie et jamais informative. **Le taire serait malhonnête.**
 
-### 2.5 La justification — `/explain`
+### 2.5 La justification, `/explain`
 
 **Rien n'est recalculé.** Tout provient des colonnes de traçabilité posées au moment du
 diagnostic : `sourceRuleId`, `measureField`, `observedValue`, `thresholdValue`.
 
 **Pourquoi.** Recalculer donnerait la justification d'*aujourd'hui*, pas celle du conseil tel
-qu'il a été émis — et les deux divergeraient dès qu'un seuil serait modifié.
+qu'il a été émis, et les deux divergeraient dès qu'un seuil serait modifié.
 
 C'est aussi la raison pour laquelle `IrrigationAdapter` **préserve** ces colonnes en
 reformulant le texte.
 
-### 2.6 Le rejeu — `/replay`
+### 2.6 Le rejeu, `/replay`
 
 **Le manque.** La base de connaissance est pilotable par API : on ajuste un seuil de 35 à
 32 %. Mais rien ne disait **ce que cela change**. Il fallait modifier, puis attendre le
-prochain relevé — sur des conditions différentes de celles qui avaient soulevé la question.
+prochain relevé, sur des conditions différentes de celles qui avaient soulevé la question.
 
 **Comment.** Rejoue le raisonnement sur le **même relevé** avec la connaissance actuelle, et
 liste les écarts : conseil ajouté, retiré, seuil modifié, priorité modifiée.
@@ -221,18 +221,18 @@ chronologie ni le taux de suivi.
 > ⚠️ **Un écart constate que la connaissance a changé ; il ne dit pas qu'elle a changé en
 > mieux.** C'est à l'agronome d'en juger.
 
-### 2.7 Le diagnostic à un instant donné — `/diagnosis/at`
+### 2.7 Le diagnostic à un instant donné, `/diagnosis/at`
 
 **Le manque.** `/history` rend des intervalles agrégés : un point de courbe ne porte ni
 `readingId` ni `diagnosticId`. **Cliquer sur un creux d'humidité du 12 mars ne menait nulle
-part** — or c'est exactement le geste qu'on fait pour comprendre un incident.
+part**, or c'est exactement le geste qu'on fait pour comprendre un incident.
 
 **La distinction qui fait la valeur de la vue :**
 
 | `alignment` | Sens | Fréquence |
 |---|---|---|
 | `SUR_CE_RELEVE` | le diagnostic a été **produit par** ces mesures | rare |
-| `EN_VIGUEUR` | le **dernier antérieur** — celui qui s'affichait alors | **le cas ordinaire** |
+| `EN_VIGUEUR` | le **dernier antérieur** : celui qui s'affichait alors | **le cas ordinaire** |
 | `AUCUN` | aucune conclusion n'existait | fréquent |
 
 **Pourquoi cette distinction est nécessaire.** Le système ne conclut pas à chaque relevé :
@@ -247,7 +247,7 @@ produite.
 Couche **experte et explicable**, complémentaire des modèles statistiques. Les règles
 supportent le joker `'*'` (valable quelle que soit la culture).
 
-### 3.1 `RiskEngine` — l'alerte précoce
+### 3.1 `RiskEngine` : l'alerte précoce
 
 Estime, par maladie, la **fraction pondérée des conditions d'apparition réunies**, à partir
 des **seules mesures**.
@@ -255,38 +255,38 @@ des **seules mesures**.
 `score = poids satisfait / poids total`. Niveaux : ≥ 0,85 `ELEVE`, ≥ 0,60 `MODERE`.
 
 **Utile parce que** c'est une alerte **avant tout symptôme**, et **indépendante du modèle
-vision** — donc disponible sans photo, et exploitable pour la corroboration.
+vision**, donc disponible sans photo, et exploitable pour la corroboration.
 
 Une condition dont la mesure est absente est **ignorée**, pas comptée comme fausse.
 
-### 3.2 `AgronomicEngine` — l'écart aux exigences
+### 3.2 `AgronomicEngine` : l'écart aux exigences
 
 Compare chaque mesure aux plages de la culture, **affinées par stade**.
 
 `sévérité = (écart / amplitude) × (1 − tolérance)`, clampée 0–1.
 
 **Pourquoi normaliser par l'amplitude** et non par le seuil : une culture à exigences
-étroites voit ses dépassements pesés plus lourdement qu'une culture tolérante — ce qui est
+étroites voit ses dépassements pesés plus lourdement qu'une culture tolérante, ce qui est
 agronomiquement juste.
 
 Calcule aussi le **VPD** (déficit de pression de vapeur) et le **déséquilibre NPK**.
 
-### 3.3 `TrendAnalyzer` — l'anticipation
+### 3.3 `TrendAnalyzer` : l'anticipation
 
 Régression des **moindres carrés** sur une fenêtre récente, projette le franchissement de
 seuil à 12 h.
 
 **Le garde-fou qui compte : le contrôle du R².** Une série erratique produit **toujours** une
-pente — la régression n'échoue jamais.
+pente, la régression n'échoue jamais.
 
 > Annoncer un stress hydrique dans quatre heures sur la foi du bruit de mesure fait perdre
 > la confiance de l'exploitant plus vite que de ne rien annoncer.
 
-### 3.4 `CorrelationEngine` — le croisement image / mesures
+### 3.4 `CorrelationEngine` : le croisement image / mesures
 
 Filtre les règles de corrélation par la valeur mesurée. Chaîne image uniquement.
 
-### 3.5 `WeatherEngine` — le seul qui regarde devant, dehors
+### 3.5 `WeatherEngine` : le seul qui regarde devant, dehors
 
 Trois règles depuis Open-Meteo : différer l'irrigation si la pluie annoncée dépasse un
 seuil ; refuser un traitement si une averse tombe sous 6 h (**produit lessivé**) ; alerte
@@ -298,7 +298,7 @@ compte à gérer ni abonnement susceptible d'expirer avant la soutenance.
 **Rend une liste vide** si la météo est désactivée, si la parcelle n'a pas de coordonnées,
 ou si le fournisseur ne répond pas.
 
-### 3.6 `NeighbourhoodEngine` — raisonner sur un territoire
+### 3.6 `NeighbourhoodEngine` : raisonner sur un territoire
 
 **Le seul moteur dont l'information ne peut venir d'AUCUNE mesure locale.**
 
@@ -308,18 +308,18 @@ Rayon 2 km, fraîcheur 14 jours, pondération par **distance × fraîcheur**.
 
 **Deux garde-fous :**
 - le texte dit lui-même « aucun symptôme n'a été relevé sur votre parcelle : c'est une
-  alerte de proximité, non un diagnostic » — sans quoi l'exploitant **cherche l'erreur dans
+  alerte de proximité, non un diagnostic », sans quoi l'exploitant **cherche l'erreur dans
   ses sondes** ;
 - le moteur **se tait** si la maladie est déjà signalée localement : deux conseils pour un
   même problème font douter du système, pas de la maladie.
 
-### 3.7 `ConflictArbitrator` — concilier sans effacer
+### 3.7 `ConflictArbitrator` : concilier sans effacer
 
 « Réduire l'humidité pour contenir une maladie foliaire » et « irriguer pour lever un stress
 hydrique » paraissent contradictoires. **L'une vise l'air, l'autre le sol : la contradiction
 n'est qu'apparente.**
 
-Le moteur **ajoute** la synthèse qu'un agronome formulerait — il ne retire jamais.
+Le moteur **ajoute** la synthèse qu'un agronome formulerait, il ne retire jamais.
 
 **Le raffinement récent, et il se raconte bien :** il se déclenchait sur la seule
 *coprésence de catégories*, sans regarder les mesures. Une humidité à 58 % pour un seuil de
@@ -329,7 +329,7 @@ sa traçabilité.
 
 > **Le défaut n'était pas d'ajouter, mais d'ajouter trop tôt.**
 
-### 3.8 `IrrigationAdapter` — reformuler l'irréalisable
+### 3.8 `IrrigationAdapter` : reformuler l'irréalisable
 
 Sur une parcelle `PLUVIAL`, un conseil demandant d'irriguer est **complété** d'une
 alternative réalisable : paillage, ombrage, binage.
@@ -340,7 +340,7 @@ alternative réalisable : paillage, ombrage, binage.
 
 **Deux garde-fous** : le rattachement se fait sur la **catégorie ET le libellé** (la même
 catégorie porte des conseils déjà compatibles avec le pluvial), et **`null` n'est pas
-`PLUVIAL`** — en l'absence d'information, mieux vaut laisser le conseil d'origine.
+`PLUVIAL`**, en l'absence d'information, mieux vaut laisser le conseil d'origine.
 
 ---
 
@@ -364,10 +364,10 @@ Signature `TECHNIQUE:<technicalId>`, niveau `ELEVEE` et **non `CRITIQUE`** : la 
 n'est pas en danger, c'est la surveillance qui l'est. Réserver le critique à ce qui menace
 la culture **préserve son sens**.
 
-Elles **se referment** quand le verdict revient à `SAINE` — sans quoi le technicien
+Elles **se referment** quand le verdict revient à `SAINE` : sans quoi le technicien
 apprendrait à ignorer une liste qui ne se vide jamais.
 
-### 4.3 L'outbox — le maximum que l'infrastructure permet
+### 4.3 L'outbox, le maximum que l'infrastructure permet
 
 ```
 1. l'intention d'envoi est écrite DANS la transaction de l'alerte
@@ -376,7 +376,7 @@ apprendrait à ignorer une liste qui ne se vide jamais.
 
 > Perdre un diagnostic pour un serveur de courriel muet serait absurde.
 
-### 4.4 `RecipientResolver` — à qui, et quand
+### 4.4 `RecipientResolver` : à qui, et quand
 
 - **l'affecté prime sur le propriétaire** : si quelqu'un s'est vu confier le traitement,
   c'est lui qu'il faut prévenir ;
@@ -386,7 +386,7 @@ apprendrait à ignorer une liste qui ne se vide jamais.
 - **heures de silence**, plage pouvant enjamber minuit. **Une alerte `CRITIQUE` passe
   outre** : la reporter la viderait de son sens ;
 - **regroupement** `parcelle:niveau:tranche de 10 min`. Le niveau fait partie de l'empreinte
-  délibérément — réunir une alerte moyenne et une critique ferait passer la seconde pour
+  délibérément, réunir une alerte moyenne et une critique ferait passer la seconde pour
   une ligne parmi d'autres.
 
 ### 4.5 Les canaux, et les langues
@@ -394,15 +394,15 @@ apprendrait à ignorer une liste qui ne se vide jamais.
 **Passerelle SMS générique**, pas de SDK d'opérateur. Trois opérateurs exposent la même
 chose : une URL, un corps, un en-tête.
 
-> Un client par opérateur obligerait à **livrer du code pour changer de fournisseur** — au
+> Un client par opérateur obligerait à **livrer du code pour changer de fournisseur** : au
 > moment précis où l'ancien ne marche plus.
 
 **Lingala et kituba** : ce sont les seuls messages que l'application adresse à quelqu'un qui
-**n'a pas choisi de la consulter** — sur un téléphone simple, au champ.
+**n'a pas choisi de la consulter** : sur un téléphone simple, au champ.
 
 > ⚠️ **L'enveloppe est traduite, le constat agronomique reste en français.** C'est une
 > décision, pas une paresse : le constat est une prose composée à la volée. Une traduction
-> qui dérive donne un conseil *faux* dans la langue que la personne comprend le mieux —
+> qui dérive donne un conseil *faux* dans la langue que la personne comprend le mieux -
 > donc celui qu'elle suivra.
 
 ---
@@ -415,7 +415,7 @@ chose : une URL, un corps, un en-tête.
 corriger : une tomate plantée en mars reste « LEVEE » jusqu'à la récolte. Or les seuils
 agronomiques applicables en dépendent.
 
-> Le système raisonnait sur un stade faux — **avec exactement la même assurance** que sur un
+> Le système raisonnait sur un stade faux, **avec exactement la même assurance** que sur un
 > stade juste, ce qui est le pire des deux mondes.
 
 **Comment.** En **fraction du cycle**, pas en jours fixes : une variété précoce et une
@@ -451,7 +451,7 @@ réponse : rendre **les deux, datés, avec leur écart expliqué**.
 
 Répond à « qui a changé la surface plantée, et quand ? ».
 
-`humanAction: false` distingue les recalculs de stade — **c'est le temps qui passe, pas une
+`humanAction: false` distingue les recalculs de stade, **c'est le temps qui passe, pas une
 décision**. Les afficher au même rang ferait porter à un utilisateur des changements qui ne
 sont pas les siens.
 
@@ -460,20 +460,20 @@ sont pas les siens.
 Une parcelle n'est pas une suite de campagnes indépendantes : ce qui y a poussé l'an dernier
 conditionne ce qui y pousse cette année.
 
-**La monoculture est un signal agronomique réel** — elle épuise les mêmes réserves du sol et
+**La monoculture est un signal agronomique réel** : elle épuise les mêmes réserves du sol et
 concentre les ravageurs propres à l'espèce. **Le système disposait de l'information depuis
 toujours et ne la disait à personne.**
 
 Les campagnes closes pour `ERREUR_DE_SAISIE` sont **exclues** : elles n'ont jamais occupé le
 sol, et les compter fabriquerait une jachère qui n'a pas existé.
 
-### 5.6 L'itinéraire technique — le terme qui manquait
+### 5.6 L'itinéraire technique, le terme qui manquait
 
 Le système savait ce qui a été **fait** et ce qu'il **conseille**. Il ne savait rien de ce
 qui était **prévu**.
 
 > Sans ce terme, une opération **oubliée** est indiscernable d'une opération **jamais
-> planifiée**, et le coût d'une campagne ne se connaît qu'après la récolte — trop tard pour
+> planifiée**, et le coût d'une campagne ne se connaît qu'après la récolte, trop tard pour
 > arbitrer.
 
 **Le rapprochement prévu ↔ réalisé est une inférence, et le système le dit.** Rien
@@ -482,7 +482,7 @@ n'établit qu'une fertilisation du 14 mai est celle qui était prévue le 12.
 **Il n'est jamais persisté** : un mauvais appariement écrit en base se propage et doit être
 défait à la main ; recalculé, il disparaît dès que la donnée s'améliore.
 
-Appariement **un pour un**, glouton sur l'écart croissant — un appariement naïf compterait
+Appariement **un pour un**, glouton sur l'écart croissant, un appariement naïf compterait
 une intervention deux fois.
 
 ### 5.7 Le clonage
@@ -506,19 +506,19 @@ incohérence apparente en information agronomique.
 
 ## 6. Économie et boucle de retour
 
-### 6.1 `EffectAnalyzer` — le système évalue ses propres conseils
+### 6.1 `EffectAnalyzer` : le système évalue ses propres conseils
 
 Compare les **48 h avant** et les **48 h après** une intervention.
 
-**Pourquoi 48 h** : assez pour lisser le cycle jour/nuit — sinon une irrigation faite le
-matin serait comparée à un après-midi, et l'écart mesurerait la météo — et assez court pour
+**Pourquoi 48 h** : assez pour lisser le cycle jour/nuit, sinon une irrigation faite le
+matin serait comparée à un après-midi, et l'écart mesurerait la météo, et assez court pour
 que l'effet domine encore.
 
 **Le sens de l'amélioration dépend du type** : une irrigation doit faire *monter*
 l'humidité.
 
 **`TRAITEMENT` n'a pas de mesure cible.** Produire un écart d'humidité pour un fongicide
-donnerait un chiffre sans rapport, **avec l'apparence de la rigueur** — pire que de ne rien
+donnerait un chiffre sans rapport, **avec l'apparence de la rigueur** : pire que de ne rien
 dire.
 
 **Seuil de bruit à 5 %** : une sonde varie de quelques pour cent sans que rien ne se soit
@@ -527,7 +527,7 @@ passé.
 > ⚠️ `limitation` toujours renseigné : **une comparaison avant/après n'établit pas une
 > causalité.** Une pluie survenue dans la même fenêtre produirait le même chiffre.
 
-### 6.2 `MarginCalculator` — tout recalculé, rien stocké
+### 6.2 `MarginCalculator` : tout recalculé, rien stocké
 
 > Un total mis en cache diverge dès la première correction de saisie, et personne ne sait
 > plus lequel des deux chiffres croire.
@@ -535,14 +535,14 @@ passé.
 - une récolte sans prix est comptée pour zéro **et signalée** dans `missingData` ;
 - `costRatio` est `null` si le produit est nul : diviser par zéro afficherait « charges à
   l'infini » pour une parcelle simplement pas encore récoltée ;
-- `marginPerHectare` et `yieldPerHectare` sont `null` sans surface plantée — **ce sont les
+- `marginPerHectare` et `yieldPerHectare` sont `null` sans surface plantée, **ce sont les
   seuls chiffres comparables entre parcelles**.
 
 > ⚠️ `limitation` est une **constante** : « conseils suivis / rendement » est descriptif,
 > jamais causal. Le sol, la variété, la météo et l'attention portée à la parcelle varient
 > ensemble, et une exploitation ne fournit pas l'échantillon qui permettrait de les démêler.
 
-### 6.3 Le taux de suivi — apprendre sans réentraîner
+### 6.3 Le taux de suivi, apprendre sans réentraîner
 
 `/recommendations/uptake` : par type de moteur, combien de conseils appliqués, ignorés,
 en attente.
@@ -584,7 +584,7 @@ l'exhaustivité est une erreur de fond.
 `SANS_DONNEES` → `CRITIQUE` → `ALERTE` → `VIGILANCE` → `NORMAL`.
 
 > ⚠️ Une parcelle peut apparaître `NORMAL` dans la vue d'ensemble et `VIGILANCE` dans son
-> détail — la vigilance fondée sur un **risque** suppose d'exécuter le moteur, ce que seule
+> détail, la vigilance fondée sur un **risque** suppose d'exécuter le moteur, ce que seule
 > la vue détaillée fait. `limitation` le dit.
 
 ---
@@ -600,7 +600,7 @@ l'exhaustivité est une erreur de fond.
 
 **Ils se composent.** L'un ouvre la route, l'autre décide des données.
 
-### 8.2 `AccessGuard` — le pari qui a tenu
+### 8.2 `AccessGuard` : le pari qui a tenu
 
 **Le manque.** Rien ne rattachait une requête à un propriétaire : `GET /plots?userId=42`
 renvoyait les parcelles de l'utilisateur 42 à quiconque le demandait.
@@ -622,7 +622,7 @@ réécrire partout le jour où la notion de propriétaire s'élargit.
 
 **Le rôle module le domaine** : un technicien venu changer une sonde n'a aucune raison de
 voir les marges. Confondre les deux reviendrait à ouvrir la comptabilité à quiconque
-intervient sur un boîtier — ce qui, **dans un milieu où tout le monde se connaît, est un
+intervient sur un boîtier, ce qui, **dans un milieu où tout le monde se connaît, est un
 problème social avant d'être technique**.
 
 ---
@@ -635,12 +635,12 @@ problème social avant d'être technique**.
 | **`ApiResponse` / `PaginatedResponse`** | un seul dépaquetage côté client, au lieu de trente |
 | **`ENDPOINT_NOT_FOUND` ≠ `RESOURCE_NOT_FOUND`** | « la route n'existe pas » vs « l'entité n'existe pas ». Cette distinction fait gagner des heures |
 | **`SemanticSort`** | trier sur `priority` donnait un ordre **alphabétique** : `BASSE` avant `HAUTE`, soit l'inverse de l'urgence |
-| **`TimeRange`** | un prédicat `(:from is null or …)` **interdit au planificateur d'utiliser l'index** — précisément celui qui compte sur une série temporelle |
+| **`TimeRange`** | un prédicat `(:from is null or …)` **interdit au planificateur d'utiliser l'index** : précisément celui qui compte sur une série temporelle |
 | **Idempotence** | rejouer un POST d'administration renvoie la réponse d'origine ; même clé + corps différent ⇒ 409 |
 | **Audit AOP** | qui, quoi, quand, depuis où, sur les écritures d'administration |
 | **Cache à deux niveaux** | Redis partagé, Caffeine devant. **Bascule sur Caffeine dès qu'un appel Redis échoue** : une lenteur ne doit pas se propager à l'ingestion |
 | **`ConfigurationGuard`** | une posture permissive cesse d'être invisible : elle est journalisée à chaque démarrage |
-| **`BilangaProperties`** | trente `@Value` dispersés avaient divergé des clés du fichier — **un seuil qu'on croit régler et qui ne bouge pas est pire qu'un seuil absent** |
+| **`BilangaProperties`** | trente `@Value` dispersés avaient divergé des clés du fichier, **un seuil qu'on croit régler et qui ne bouge pas est pire qu'un seuil absent** |
 
 ---
 
@@ -653,7 +653,7 @@ arrêter au bon endroit.
 ### 10.1 Les seuils agronomiques ne sont pas validés
 
 C'est **la** limite du travail. Les valeurs semées à l'installation sont **indicatives** et
-n'ont pas été validées par une source agronomique congolaise — le commentaire de la
+n'ont pas été validées par une source agronomique congolaise, le commentaire de la
 migration le dit explicitement. Or tout `AgronomicEngine` et tout `RiskEngine` en dépendent.
 
 **La méthode de validation à proposer** : faire relire les seuils tomate et manioc par un
@@ -677,7 +677,7 @@ Assumé et écrit dans le code : seule la règle de la valeur figée reste appli
 ### 10.5 La causalité n'est jamais établie
 
 Ni l'effet d'une intervention, ni le rapprochement conseils/rendement. **Le système le dit
-partout où il rend un chiffre** — c'est précisément ce qui rend ces chiffres utilisables.
+partout où il rend un chiffre**, c'est précisément ce qui rend ces chiffres utilisables.
 
 ---
 
@@ -685,4 +685,4 @@ partout où il rend un chiffre** — c'est précisément ce qui rend ces chiffre
 
 > « Le système ne se contente pas de diagnostiquer. Il dit **pourquoi** il conclut, il
 > reconnaît **quand il ne sait pas**, et il mesure **ce que ses conseils ont produit**.
-> C'est cela que je défends — pas la précision d'un classifieur. »
+> C'est cela que je défends, pas la précision d'un classifieur. »

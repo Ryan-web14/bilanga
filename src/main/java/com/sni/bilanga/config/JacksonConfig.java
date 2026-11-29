@@ -24,12 +24,12 @@ import tools.jackson.databind.ser.std.ToStringSerializer;
  * la perte de précision. En entrée, Jackson accepte indifféremment la forme
  * numérique et la forme textuelle : les clients existants restent compatibles.
  *
- * IMPORTANT — Jackson 3 : Spring Boot 4 sérialise le web avec Jackson 3
+ * IMPORTANT, Jackson 3 : Spring Boot 4 sérialise le web avec Jackson 3
  * ({@code tools.jackson}), pas Jackson 2. Le module DOIT donc être un
  * {@link tools.jackson.databind.JacksonModule} ({@link SimpleModule} en est un) :
  * {@code JacksonAutoConfiguration} collecte ces beans et les applique au
  * {@code JsonMapper} du serveur. Un module Jackson 2 ({@code com.fasterxml})
- * serait ignoré — c'était le défaut corrigé ici.
+ * serait ignoré, c'était le défaut corrigé ici.
  *
  * Portée : TOUT {@code Long}/{@code long} devient une chaîne, y compris des
  * compteurs comme {@code PageInfo.totalElements}. C'est l'intention d'origine

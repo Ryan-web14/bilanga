@@ -31,7 +31,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  * <p><strong>Le contexte de sécurité est propagé.</strong> Passer réellement sur
  * un autre fil fait perdre le {@code SecurityContext}, qui est porté par un
  * {@code ThreadLocal}. Aujourd'hui {@code AspectAudit} résout l'acteur
- * <em>avant</em> d'appeler {@code save} — l'entité arrive complète, et rien n'est
+ * <em>avant</em> d'appeler {@code save}, l'entité arrive complète, et rien n'est
  * relu côté asynchrone. Mais compter là-dessus rendrait fragile toute tâche
  * asynchrone future, qui perdrait son acteur silencieusement.
  * {@link DelegatingSecurityContextAsyncTaskExecutor} ferme la question une fois
@@ -42,7 +42,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  * lève une {@code RejectedExecutionException} quand la file est pleine : une
  * rafale d'écritures administratives ferait alors échouer des requêtes
  * <em>abouties</em>, pour un défaut de journalisation. Retomber en synchrone est
- * le repli juste — on perd le bénéfice de performance, jamais la trace.
+ * le repli juste, on perd le bénéfice de performance, jamais la trace.
  *
  * <p><strong>Une exception asynchrone ne remonte à personne.</strong> Sur une
  * méthode {@code void}, l'appelant est déjà parti. Sans gestionnaire, l'échec
@@ -57,7 +57,7 @@ public class AsyncConfig implements AsyncConfigurer {
     /**
      * Volontairement modeste : l'audit est la seule charge asynchrone du projet,
      * et elle consiste en un unique {@code INSERT}. Un pool large ne ferait que
-     * multiplier les connexions prises au pool Hikari — dimensionné à 10.
+     * multiplier les connexions prises au pool Hikari, dimensionné à 10.
      */
     private static final int CORE_POOL_SIZE = 2;
     private static final int MAX_POOL_SIZE = 4;

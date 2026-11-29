@@ -15,7 +15,7 @@ import java.util.Map;
  * <h2>Le partage retenu</h2>
  *
  * <p><strong>L'enveloppe est traduite ; le constat agronomique reste en
- * français.</strong> Le texte des moteurs est une prose composée à la volée — «
+ * français.</strong> Le texte des moteurs est une prose composée à la volée, «
  * l'humidité du sol vaut 24,00, soit en deçà du seuil de 35,00 ». La traduire
  * supposerait de traduire chaque règle de la base de connaissance, chaque libellé
  * de mesure et chaque gabarit de phrase, à trois exemplaires, en les maintenant
@@ -24,7 +24,7 @@ import java.util.Map;
  * <p>Une traduction qui dérive est <em>pire</em> qu'une absence de traduction :
  * elle donne un conseil faux dans la langue que la personne comprend le mieux,
  * donc celui qu'elle suivra. C'est la même règle que celle appliquée partout
- * ailleurs dans ce projet — mieux vaut ne rien conseiller que conseiller faux.
+ * ailleurs dans ce projet, mieux vaut ne rien conseiller que conseiller faux.
  *
  * <p>Ce qui est traduit est donc ce qui <strong>décide de l'action</strong> :
  * l'urgence, la parcelle, l'appel à agir. C'est aussi ce qu'on lit en premier sur
@@ -47,7 +47,7 @@ import java.util.Map;
  * téléphone.
  *
  * <p>⚠️ <strong>Les formulations lingala et kituba sont à faire relire par un
- * locuteur natif</strong> avant toute mise en service — au même titre que les
+ * locuteur natif</strong> avant toute mise en service, au même titre que les
  * seuils agronomiques semés par les migrations. Elles sont écrites pour être
  * corrigées, pas pour être crues.
  */
@@ -61,7 +61,7 @@ public class NotificationMessages {
      *
      * <p>Les clés sont volontairement descriptives plutôt que numérotées : une
      * clé {@code msg_017} rendrait impossible de relire la table pour vérifier
-     * qu'une langue est complète — ce qui est exactement le contrôle qu'un
+     * qu'une langue est complète, ce qui est exactement le contrôle qu'un
      * locuteur natif viendra faire.
      */
     private static final Map<NotificationLanguage, Map<String, String>> VOCABULARY = Map.of(
@@ -158,7 +158,7 @@ public class NotificationMessages {
      *
      * <p>Cet ordre est celui des caractères visibles dans une liste de messages sur
      * un téléphone simple. Le nom de la parcelle vient en dernier parce qu'il est le
-     * plus long et le plus variable — le tronquer coûte moins que de tronquer
+     * plus long et le plus variable, le tronquer coûte moins que de tronquer
      * l'urgence.
      */
     public String subjectFor(Alert alert, NotificationLanguage language) {
@@ -223,7 +223,7 @@ public class NotificationMessages {
      * Amorce d'action, choisie sur le couple catégorie × niveau.
      *
      * <p>Retombe sur l'amorce agronomique de niveau moyen si la combinaison est
-     * inconnue — une catégorie non reconnue ne doit pas produire un message vide,
+     * inconnue, une catégorie non reconnue ne doit pas produire un message vide,
      * qui serait pire qu'un message imprécis.
      */
     private String leadFor(Map<String, String> words, Alert alert) {

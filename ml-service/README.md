@@ -1,29 +1,29 @@
-# Service d'inférence — fichiers de déploiement
+# Service d'inférence, fichiers de déploiement
 
 ---
 
-## ✅ Contrat vérifié — 2026-07-30, **après correction**
+## ✅ Contrat vérifié, 2026-07-30, **après correction**
 
-> Relevé en interrogeant `https://bilanga-ml-587151bad5cb.herokuapp.com`, pas en lisant du
+> Relevé en interrogeant `https://<HOTE_ML>`, pas en lisant du
 > code. **Les cinq défauts constatés le matin sont corrigés.** Le service répond sur tous
 > les cas que le backend peut réellement produire.
 
 | Cas | Avant | Après |
 |---|:-:|:-:|
-| `type_sol: "ARGILEUX"` — ce que Java envoie **toujours** | 🔴 400 | ✅ **200** |
+| `type_sol: "ARGILEUX"` : ce que Java envoie **toujours** | 🔴 400 | ✅ **200** |
 | cinq mesures numériques à `null` | 🔴 422 | ✅ **200** |
-| `type_sol: null` — parcelle sans sol déclaré | 🔴 422 | ✅ **200** |
+| `type_sol: null` : parcelle sans sol déclaré | 🔴 422 | ✅ **200** |
 | `culture: "TOMATE"` | 🔴 400 | ✅ **200** |
 | trois clés V16 en plus | ✅ 200 | ✅ **200** |
 | `/predict/vision-b64` · tomate **et** manioc | ✅ | ✅ **200 en ~1,3 s** |
 
-### La dégradation de confiance fonctionne — c'est le point qui compte
+### La dégradation de confiance fonctionne, c'est le point qui compte
 
 | Mesures imputées | Probabilité brute | `confidence` rendue | Lecture côté Java |
 |:-:|:-:|:-:|---|
-| 0 | 0,6852 | **0,6852** | fiable — une alerte peut être levée |
+| 0 | 0,6852 | **0,6852** | fiable, une alerte peut être levée |
 | 1 (`type_sol`) | 0,6852 | **0,5824** | sous 0,60 ⇒ **non fiable** |
-| 5 sur 8 | 0,4515 | **0,1806** | plancher à 0,4 × brut — franchement non fiable |
+| 5 sur 8 | 0,4515 | **0,1806** | plancher à 0,4 × brut, franchement non fiable |
 
 `allProbabilities` porte la probabilité **brute** du modèle, `confidence` la valeur
 **retenue**. Le backend ne lit que la seconde, et c'est elle qui décide de `reliable`,
@@ -31,7 +31,7 @@ donc de la levée d'une alerte.
 
 > **Une seule valeur imputée suffit à faire basculer sous le seuil** (0,6852 → 0,5824).
 > C'est sévère, et défendable : le système préfère se taire plutôt qu'alerter sur une
-> mesure qu'il a fabriquée. À surveiller néanmoins — si trop de diagnostics légitimes
+> mesure qu'il a fabriquée. À surveiller néanmoins, si trop de diagnostics légitimes
 > deviennent non fiables faute d'une seule sonde, c'est le coefficient de 0,15 qu'il faut
 > revoir, **pas le seuil côté Java**.
 
@@ -39,7 +39,7 @@ donc de la levée d'une alerte.
 
 Le service signale désormais les mesures hors de la plage d'entraînement
 (`outOfRangeFeatures: ["luminosite"]` sur une luminosité de 21 000). **Ce signalement ne
-dégrade pas la confiance** — vérifié : sans imputation, `confidence` reste égale à la
+dégrade pas la confiance**, vérifié : sans imputation, `confidence` reste égale à la
 probabilité brute.
 
 C'est une décision à prendre, pas un défaut. Une valeur hors plage n'est pas une valeur
@@ -52,24 +52,24 @@ l'information remonte. À trancher si les extrapolations s'avèrent fausses en p
 **`BILANGA_ML_BASE_URL` sans barre finale.**
 
 ```bash
-heroku config:set BILANGA_ML_BASE_URL=https://bilanga-ml-587151bad5cb.herokuapp.com
+heroku config:set BILANGA_ML_BASE_URL=https://<HOTE_ML>
 ```
 
 ---
 
-## Historique — les cinq défauts, et pourquoi ils comptaient
+## Historique, les cinq défauts, et pourquoi ils comptaient
 
 > Conservé parce que les raisons expliquent le correctif.
 
 | Test | Résultat du matin |
 |---|---|
-| `POST /predict/soil`, `type_sol: "ARGILEUX"` | 🔴 **400** — *Valeur inconnue pour 'type_sol'* |
-| `POST /predict/soil`, mesures à `null` | 🔴 **422** — *Input should be a valid number* |
+| `POST /predict/soil`, `type_sol: "ARGILEUX"` | 🔴 **400** : *Valeur inconnue pour 'type_sol'* |
+| `POST /predict/soil`, mesures à `null` | 🔴 **422** : *Input should be a valid number* |
 | `POST /predict/soil`, `type_sol: null` | 🔴 **422** |
 | `POST /predict/soil`, `culture: "TOMATE"` | 🔴 **400** |
 | URL avec `/` final ⇒ `//predict/soil` | 🔴 **404** |
 
-### 🔴 1. `type_sol` — le service attend des minuscules, Java envoie des MAJUSCULES
+### 🔴 1. `type_sol` : le service attend des minuscules, Java envoie des MAJUSCULES
 
 Ce n'est pas négociable côté Java, et ce n'est pas un choix de style :
 
@@ -87,10 +87,10 @@ ALTER TABLE plots ADD CONSTRAINT chk_plots_soil_type
 depuis la V11. Le correctif est donc nécessairement Python.
 
 > **Conséquence si rien n'est fait : 100 % des diagnostics capteur échouent.** Pas une
-> fraction — tous. Et l'échec se lit côté backend comme `ML_INDISPONIBLE`, c'est-à-dire
+> fraction, tous. Et l'échec se lit côté backend comme `ML_INDISPONIBLE`, c'est-à-dire
 > comme une panne réseau, ce qui enverra chercher au mauvais endroit.
 
-**Correctif** — normaliser à l'entrée, sans toucher aux encodeurs :
+**Correctif** : normaliser à l'entrée, sans toucher aux encodeurs :
 
 ```python
 def _normalise_categorical(column: str, value, encoder):
@@ -113,12 +113,12 @@ avant même d'atteindre le modèle. C'est le même défaut qu'avant, remonté d'
 échouait à l'encodage, il échoue maintenant à la validation.
 
 > **Or c'est le cas NORMAL.** `IngestReadingRequest` déclare toutes les métriques
-> facultatives — seul `technicalId` est obligatoire. Un boîtier sans sonde de luminosité,
+> facultatives, seul `technicalId` est obligatoire. Un boîtier sans sonde de luminosité,
 > ou dont une sonde est débranchée, produit exactement cette requête. Et le backend envoie
 > **toujours les treize clés**, y compris à `null` : Jackson sérialise les valeurs nulles
 > d'une `Map`.
 
-**Correctif** — rendre les champs optionnels, imputer, et **dégrader la confiance** :
+**Correctif** : rendre les champs optionnels, imputer, et **dégrader la confiance** :
 
 ```python
 from typing import Optional
@@ -138,7 +138,7 @@ class SoilPayload(BaseModel):
     model_config = {"extra": "ignore"}   # le backend envoie 3 clés de plus (V16)
 ```
 
-Puis, avant la prédiction — reprendre `_coerce()` de `main.py`, et surtout :
+Puis, avant la prédiction, reprendre `_coerce()` de `main.py`, et surtout :
 
 ```python
 confidence = float(np.max(proba))
@@ -152,36 +152,36 @@ if imputed:
 > sans dégrader la confiance serait pire que de refuser : on obtiendrait un diagnostic faux
 > présenté avec l'assurance d'un diagnostic juste.
 
-### 🔴 3. `BILANGA_ML_BASE_URL` — **sans barre finale**
+### 🔴 3. `BILANGA_ML_BASE_URL` : **sans barre finale**
 
 `MlHttpExchange` concatène : `baseUrl + "/predict/soil"`. Une barre finale produit
-`//predict/soil`, et Starlette ne normalise pas les doubles barres — **404 vérifié**.
+`//predict/soil`, et Starlette ne normalise pas les doubles barres, **404 vérifié**.
 
 ```bash
 # ✅
-heroku config:set BILANGA_ML_BASE_URL=https://bilanga-ml-587151bad5cb.herokuapp.com
+heroku config:set BILANGA_ML_BASE_URL=https://<HOTE_ML>
 # 🔴 404 sur chaque appel
-heroku config:set BILANGA_ML_BASE_URL=https://bilanga-ml-587151bad5cb.herokuapp.com/
+heroku config:set BILANGA_ML_BASE_URL=https://<HOTE_ML>/
 ```
 
 ### ✅ Ce qui est bon, et qu'il ne faut pas toucher
 
-- **`diseaseClass` en camelCase** et noms de classes bruts (`Tomato___Late_blight`) — le
+- **`diseaseClass` en camelCase** et noms de classes bruts (`Tomato___Late_blight`), le
   backend normalise le préfixe lui-même.
 - **`allProbabilities` sur `/predict/soil`** : le backend l'ignore sans broncher. Vérifié
-  par `MlContractTest` — le mapper de `MlHttpExchange` tolère les champs inconnus.
+  par `MlContractTest` : le mapper de `MlHttpExchange` tolère les champs inconnus.
 - **TFLite** : bon choix. La vision répond en 1,3 s à chaud, là où le chargement de
   TensorFlow complet aurait flirté avec la coupure à 30 s d'Heroku.
 
-### 🔴 4. Parcelle sans type de sol — **422**
+### 🔴 4. Parcelle sans type de sol, **422**
 
 `plots.soil_type` est **nullable** : seul `name` est obligatoire à la création d'une
 parcelle. Java envoie alors `"type_sol": null`, et la validation Pydantic le refuse.
 
 ### 🟡 5. `culture` est strict sur la casse, lui aussi
 
-`"TOMATE"` → 400. Ce n'est **pas** un risque actif — Java envoie la forme de stockage,
-en minuscules — mais les deux colonnes catégorielles partagent le même défaut, et une
+`"TOMATE"` → 400. Ce n'est **pas** un risque actif, Java envoie la forme de stockage,
+en minuscules, mais les deux colonnes catégorielles partagent le même défaut, et une
 seule normalisation les couvre toutes les deux.
 
 ---
@@ -205,7 +205,7 @@ class SoilPayload(BaseModel):
 
     Le backend déclare toutes les métriques facultatives à l'ingestion : un
     boîtier qui ne porte pas toutes les sondes est le cas ORDINAIRE. Et
-    `type_sol` est nullable en base — une parcelle n'a pas à déclarer son sol.
+    `type_sol` est nullable en base, une parcelle n'a pas à déclarer son sol.
 
     extra=ignore : le backend envoie trois clés de plus depuis la V16
     (temperature_sol, pluviometrie, conductivite_electrique). Les refuser
@@ -228,7 +228,7 @@ class SoilPayload(BaseModel):
 
 # ⚠️ À REMPLACER par les médianes de VOTRE jeu d'entraînement : ce sont les
 # seules valeurs qui ne déplacent pas la distribution. Imputer 0 serait pire
-# que ne rien faire — un pH de 0 est une acidité extrême, et le modèle rendrait
+# que ne rien faire, un pH de 0 est une acidité extrême, et le modèle rendrait
 # un diagnostic FAUX avec l'assurance d'un diagnostic juste.
 NUMERIC_DEFAULTS = {
     "temperature": 26.0, "humidite_sol": 45.0, "humidite_air": 70.0,
@@ -241,8 +241,8 @@ CATEGORICAL_DEFAULTS = {"culture": "tomate", "type_sol": "limoneux"}
 def _match_category(value, encoder):
     """Rend une valeur CONNUE de l'encodeur, ou None.
 
-    Le backend envoie `type_sol` en MAJUSCULES — la contrainte CHECK de la V11
-    le lui impose — et `culture` en minuscules. Exiger notre casse ferait
+    Le backend envoie `type_sol` en MAJUSCULES, la contrainte CHECK de la V11
+    le lui impose, et `culture` en minuscules. Exiger notre casse ferait
     échouer 100 % des diagnostics capteur.
     """
     if value is None:
@@ -310,7 +310,7 @@ async def predict_soil(payload: SoilPayload):
 ### Rejouer ces tests après correction
 
 ```bash
-B=https://bilanga-ml-587151bad5cb.herokuapp.com
+B=https://<HOTE_ML>
 
 # doit passer de 400 à 200
 curl -s -X POST "$B/predict/soil" -H 'Content-Type: application/json' -d '{
@@ -331,7 +331,7 @@ curl -s -X POST "$B/predict/soil" -H 'Content-Type: application/json' -d '{
 > Ce dossier **ne fait pas partie du backend Java**. C'est le service Python/FastAPI,
 > déployé séparément, que `BILANGA_ML_BASE_URL` désigne.
 >
-> Il est versionné ici pour que le contrat des deux côtés vive au même endroit — les DTO
+> Il est versionné ici pour que le contrat des deux côtés vive au même endroit, les DTO
 > `SoilPrediction` / `VisionPrediction` et ce fichier doivent bouger ensemble.
 
 ## Ce qu'il faut copier
@@ -354,10 +354,10 @@ models/
 
 ## Les trois corrections
 
-### 🔴 A — `/predict/soil` tombait sur toute mesure absente
+### 🔴 A, `/predict/soil` tombait sur toute mesure absente
 
 Le garde `if f not in payload` ne protégeait de rien : le backend envoie **toujours** les
-treize clés, y compris avec la valeur `null` — Jackson sérialise les valeurs nulles d'une
+treize clés, y compris avec la valeur `null` : Jackson sérialise les valeurs nulles d'une
 `Map`. La clé était présente, le contrôle passait, l'échec survenait à l'encodage
 (`NaN` → *Input contains NaN*, ou `"None"` → *unseen labels*). Un 500 fait perdre le
 **diagnostic entier** côté Java.
@@ -367,31 +367,31 @@ facultatives. Un boîtier sans sonde de luminosité faisait tomber le service à
 relevé.
 
 `_coerce()` impute désormais, et **`confidence` est dégradée proportionnellement**. Sous
-0,60, le backend marque le diagnostic non fiable et ne lève aucune alerte — le bon
+0,60, le backend marque le diagnostic non fiable et ne lève aucune alerte, le bon
 comportement quand la moitié des valeurs ont été fabriquées.
 
 > ⚠️ **Remplacez `NUMERIC_DEFAULTS` par les médianes de votre jeu d'entraînement.** Les
 > valeurs livrées sont plausibles, pas mesurées : ce sont les seules du fichier qui
 > demandent votre connaissance des données.
 
-### 🟠 B — la casse de `type_sol`
+### 🟠 B, la casse de `type_sol`
 
 Java envoie `type_sol` en **majuscules** (`ARGILEUX`) et `culture` en **minuscules**
 (`tomate`). Si l'entraînement a employé une autre casse, chaque appel levait *unseen
 labels*.
 
 `_encode()` cherche la correspondance parmi `encoder.classes_` en essayant les casses, et
-le démarrage **journalise les valeurs connues** de chaque encodeur — de quoi vérifier en
+le démarrage **journalise les valeurs connues** de chaque encodeur, de quoi vérifier en
 dix secondes plutôt que de le découvrir en production.
 
-### 🟠 C — les deux modèles vision chargés au démarrage
+### 🟠 C, les deux modèles vision chargés au démarrage
 
 Deux contraintes Heroku se cumulaient : le port doit être ouvert en **60 s** (sinon `R10`),
 et un dyno Eco / Basic / Standard-1X offre **512 Mo** dont TensorFlow consomme déjà 300 à
 400 (`R14` au-delà).
 
 Désormais : le **tabulaire au démarrage** (léger, sollicité à chaque relevé), la **vision à
-la demande**, un seul modèle en mémoire — le second chasse le premier.
+la demande**, un seul modèle en mémoire, le second chasse le premier.
 
 > ⚠️ Le premier appel vision paie le chargement. Le délai côté Java est de 30 s, et Heroku
 > coupe à 30 s sans que ce soit configurable. Si le chargement d'EfficientNet dépasse ce
@@ -403,7 +403,7 @@ la demande**, un seul modèle en mémoire — le second chasse le premier.
 **Le contrat.** Mêmes routes, mêmes noms de champs, `diseaseClass` en camelCase, noms de
 classes bruts (`Tomato___Late_blight`). **Rien à modifier côté Java.**
 
-`/predict/soil` rend un champ `imputedFeatures` en plus — Jackson l'ignore en silence,
+`/predict/soil` rend un champ `imputedFeatures` en plus, Jackson l'ignore en silence,
 `SoilPrediction` ne lit que `category` et `confidence`. Il sert au diagnostic humain.
 
 ## Vérifier avant de pousser

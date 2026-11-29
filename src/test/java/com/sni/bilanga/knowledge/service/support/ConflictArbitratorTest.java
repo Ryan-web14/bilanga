@@ -24,13 +24,13 @@ import static org.mockito.Mockito.when;
  * <p>Le moteur se déclenchait sur la seule <strong>coprésence de catégories</strong>. Une
  * humidité du sol à 58 % quand la culture en demande 60 produit un conseil de stress
  * hydrique ; combiné à n'importe quel risque sanitaire, il déclenchait une synthèse
- * rédigée comme si les deux problèmes étaient sérieux — alors que les mesures disaient le
+ * rédigée comme si les deux problèmes étaient sérieux, alors que les mesures disaient le
  * contraire de l'un des deux.
  *
  * <p><strong>Ce qui ne doit PAS changer</strong> : rien n'est jamais retiré. Les deux
  * conseils d'origine restent, et c'est l'objet du premier test de la dernière section.
  */
-@DisplayName("ConflictArbitrator — ne concilier que les vrais conflits")
+@DisplayName("ConflictArbitrator, ne concilier que les vrais conflits")
 class ConflictArbitratorTest {
 
     private RecommendationArbitrationRepository repository;
@@ -157,7 +157,7 @@ class ConflictArbitratorTest {
          * restaient vides.
          */
         @Test
-        @DisplayName("la traçabilité est reportée — les DEUX mesures sont nommées")
+        @DisplayName("la traçabilité est reportée, les DEUX mesures sont nommées")
         void traceabilityIsCarried() {
             RecommendationItem synthesis = arbitrator.arbitrate("tomate", List.of(
                     item("STRESS_HYDRIQUE", "humidite_sol", 24.0, 60.0, "HAUTE"),
@@ -174,7 +174,7 @@ class ConflictArbitratorTest {
 
         /**
          * Concilier deux problèmes n'en rend aucun plus urgent. L'arbitrage s'auto-promouvait
-         * en HAUTE — les quatre règles semées le sont toutes — et passait donc devant un
+         * en HAUTE, les quatre règles semées le sont toutes, et passait donc devant un
          * vrai problème isolé, le tri le plaçant en tête à priorité égale.
          */
         @Test

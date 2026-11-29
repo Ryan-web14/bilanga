@@ -54,7 +54,7 @@ public class PointInTimeResolver {
      *
      * @param reading   {@code null} si rien n'est exploitable dans la tolérance
      * @param selection {@code EXACT} | {@code AVANT} | {@code APRES} | {@code AUCUN}
-     * @param offsetMinutes écart signé — négatif avant, positif après ; {@code null}
+     * @param offsetMinutes écart signé, négatif avant, positif après ; {@code null}
      *                      si aucun relevé
      */
     public record ReadingChoice(SensorReading reading, String selection, Integer offsetMinutes) {
@@ -91,13 +91,13 @@ public class PointInTimeResolver {
      * <p><strong>Deux requêtes plutôt qu'un {@code order by abs(...)}.</strong> Une
      * expression sur la colonne de date serait non-sargable : PostgreSQL ne pourrait
      * pas utiliser {@code idx_readings_plot_date} et balaierait tout l'historique de
-     * la parcelle — sur une série temporelle, c'est la différence entre lire une ligne
+     * la parcelle, sur une série temporelle, c'est la différence entre lire une ligne
      * et en lire des dizaines de milliers, sur un chemin qu'un client peut appeler à
      * chaque déplacement de curseur.
      *
      * <p><strong>En cas d'égalité parfaite, le passé gagne.</strong> Ce n'est pas
      * arbitraire : on cherche l'état du sol <em>à</em> cet instant, et une mesure
-     * postérieure décrit déjà autre chose. C'est surtout <em>déterministe</em> — deux
+     * postérieure décrit déjà autre chose. C'est surtout <em>déterministe</em>, deux
      * appels identiques rendent le même relevé, ce qu'une préférence implicite ne
      * garantirait pas.
      */
@@ -144,7 +144,7 @@ public class PointInTimeResolver {
     /**
      * Départage les deux candidats. {@code null} si les deux manquent.
      *
-     * <p>Sur écart identique, retient celui du passé — voir le contrat de
+     * <p>Sur écart identique, retient celui du passé, voir le contrat de
      * {@link #resolveReading}.
      */
     private SensorReading closest(SensorReading before, SensorReading after, Instant at) {
@@ -171,7 +171,7 @@ public class PointInTimeResolver {
      * d'abord le diagnostic <em>issu de ce relevé</em> : c'est la réponse la plus
      * forte, celle qui rattache une conclusion à la mesure qui l'a produite. Elle
      * échoue le plus souvent, et il faut alors se rabattre sur le dernier diagnostic
-     * antérieur — celui que l'exploitant avait effectivement sous les yeux.
+     * antérieur, celui que l'exploitant avait effectivement sous les yeux.
      *
      * <p>Inverser l'ordre attribuerait à un relevé une conclusion qu'il n'a pas
      * produite, alors même qu'une conclusion issue de lui existait. L'appelant expose

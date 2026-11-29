@@ -1,4 +1,4 @@
-# Envoyer des relevés à Bilanga — note pour le module IoT
+# Envoyer des relevés à Bilanga, note pour le module IoT
 
 > Tout ce qu'il faut pour qu'un boîtier ou un simulateur dépose une mesure.
 > Établi le 2026-07-30, vérifié contre l'instance en ligne.
@@ -8,9 +8,9 @@
 ## En une minute
 
 ```http
-POST https://bilanga-c65c6649bf37.herokuapp.com/sni/api/v1/ingest/readings
+POST https://<HOTE_API>/sni/api/v1/ingest/readings
 Content-Type: application/json
-X-Device-Key: bilanga-demo-device-key-soutenance-2026
+X-Device-Key: <DEVICE_KEY>
 
 { "technicalId": "WOKWI-01", "temperature": 31.5, "humiditeSol": 19.0, "ph": 6.4 }
 ```
@@ -32,7 +32,7 @@ relevé passe quand même.
 {
   "technicalId": "WOKWI-01",        // ← SEUL champ obligatoire
 
-  "temperature":            31.5,   // °C — AIR, pas le sol
+  "temperature":            31.5,   // °C, AIR, pas le sol
   "temperatureSol":         27.0,   // °C
   "humiditeSol":            19.0,   // %
   "humiditeAir":            44.0,   // %
@@ -55,7 +55,7 @@ relevé passe quand même.
 ### ⚠️ Trois pièges
 
 **1. camelCase, pas snake_case.** `humiditeSol`, `temperatureSol`,
-`conductiviteElectrique`. Un `humidite_sol` serait ignoré en silence — pas d'erreur, la
+`conductiviteElectrique`. Un `humidite_sol` serait ignoré en silence, pas d'erreur, la
 mesure disparaît simplement.
 
 **2. `temperature` est l'AIR.** Le nom ne le dit pas, l'usage si : c'est elle que les
@@ -70,7 +70,7 @@ moteurs comparent aux seuils de la culture. `temperatureSol` est une mesure dist
 
 Une valeur absente n'échoue pas : elle est imputée, **et la confiance est dégradée de 15 %
 par mesure manquante**. Au-delà de trois, le diagnostic passe sous le seuil de fiabilité et
-**aucune alerte n'est levée** — le système refuse de conseiller sur des chiffres qu'il a
+**aucune alerte n'est levée** : le système refuse de conseiller sur des chiffres qu'il a
 fabriqués.
 
 ### Bornes de plausibilité
@@ -107,11 +107,11 @@ rejeté : c'est la trace de la panne.
 }
 ```
 
-### `skipReason` — le relevé est **toujours** enregistré
+### `skipReason` : le relevé est **toujours** enregistré
 
 | Valeur | Sens | Action |
 |---|---|---|
-| `null` | diagnostic produit | — |
+| `null` | diagnostic produit | |
 | `CONDITIONS_STABLES` | rien n'a bougé depuis 5 min | **normal**, ne rien faire |
 | `CONTEXTE_ABSENT` | la parcelle n'a **aucune culture en cours** | en déclarer une |
 | `ML_INDISPONIBLE` | service d'inférence injoignable | réessayer plus tard |
@@ -126,7 +126,7 @@ rejeté : c'est la trace de la panne.
 
 | Code | Cause |
 |---|---|
-| **400** | `technicalId` absent — il est obligatoire, la validation passe avant tout le reste |
+| **400** | `technicalId` absent, il est obligatoire, la validation passe avant tout le reste |
 | **401** | clé invalide ou en-tête absent |
 | **404** | aucune parcelle n'existe pour accueillir le boîtier |
 | **503** | ingestion non configurée côté serveur |
@@ -139,7 +139,7 @@ Un `technicalId` inconnu **crée** le boîtier à son premier relevé et le ratt
 parcelle. Vous pouvez donc lancer autant de simulations que vous voulez, avec des
 identifiants différents, sans rien enregistrer à la main.
 
-**Un seul prérequis : au moins une parcelle doit exister.** Sinon 404 — un relevé doit se
+**Un seul prérequis : au moins une parcelle doit exister.** Sinon 404, un relevé doit se
 rattacher quelque part, et inventer une parcelle serait fabriquer une donnée métier à
 partir d'un paquet réseau.
 
@@ -164,12 +164,12 @@ GET /sni/api/v1/ingest/health?technicalId=WOKWI-01
 }
 ```
 
-- **`serverTime`** — calez l'horloge avant de tamponner des relevés hors ligne.
+- **`serverTime`** : calez l'horloge avant de tamponner des relevés hors ligne.
 - **`ingestReady: false`** ⇒ tout `POST` répondra 503. Inutile d'émettre.
-- **`deviceKeyRequired`** — savoir s'il faut joindre l'en-tête, sans essuyer un 401 pour
+- **`deviceKeyRequired`** : savoir s'il faut joindre l'en-tête, sans essuyer un 401 pour
   l'apprendre. Brancher `addHeader` dessus rend le firmware indifférent au réglage serveur.
 - **`technicalId` en paramètre** signale que le boîtier est vivant **même sans mesure à
-  déposer** — sondes débranchées, cycle de veille. Sans lui, il serait compté parmi les
+  déposer**, sondes débranchées, cycle de veille. Sans lui, il serait compté parmi les
   muets et quelqu'un chercherait une panne de communication inexistante.
 
 ---
@@ -180,7 +180,7 @@ Un boîtier revenu après trois jours hors ligne :
 
 ```http
 POST /sni/api/v1/ingest/readings/batch
-{ "readings": [ … ] }          — 200 relevés maximum
+{ "readings": [ … ] }         , 200 relevés maximum
 ```
 
 **Le lot n'est pas atomique** : un relevé corrompu ne fait pas perdre les autres.
@@ -193,12 +193,12 @@ POST /sni/api/v1/ingest/readings/batch
 }
 ```
 
-`failures[].index` désigne la position dans le tableau envoyé — le boîtier sait exactement
+`failures[].index` désigne la position dans le tableau envoyé, le boîtier sait exactement
 quoi ne pas réémettre.
 
 > ⚠️ **Renseignez `recordedAt`** en ISO-8601 UTC sur chaque relevé rejoué. Sans lui, toute
-> la série s'écrase sur l'instant de reconnexion, et l'analyse de tendance — qui projette
-> un franchissement de seuil par régression — devient fausse.
+> la série s'écrase sur l'instant de reconnexion, et l'analyse de tendance, qui projette
+> un franchissement de seuil par régression, devient fausse.
 
 ---
 
@@ -221,18 +221,18 @@ L'en-tête peut alors être omis. **`technicalId` reste obligatoire.**
 
 ## Deux montages qui valent la démonstration
 
-**La sonde figée.** Émettez six relevés **strictement identiques** — pas de bruit, pas une
+**La sonde figée.** Émettez six relevés **strictement identiques** : pas de bruit, pas une
 décimale de différence. Au sixième : `sensorHealth: DEFAILLANTE`, une alerte
 `category: TECHNIQUE` est levée, et le diagnostic est **inhibé**. Envoyez ensuite un relevé
 normal : l'alerte **se referme toute seule**.
 
 > Une mesure physique réelle varie toujours au moins sur sa dernière décimale. Six valeurs
-> rigoureusement identiques ne sont plus un phénomène naturel — et une sonde en panne
+> rigoureusement identiques ne sont plus un phénomène naturel, et une sonde en panne
 > renvoie rarement une valeur absurde, elle se fige en restant parfaitement crédible.
 
 **Deux boîtiers voisins.** Lancez `WOKWI-01` et `WOKWI-02` sur la même parcelle, et faussez
 franchement l'humidité du sol sur l'une. Le système compare chaque boîtier à la **médiane**
-de ses voisins — pas à la moyenne, qui serait tirée par le fautif — et détecte le
+de ses voisins, pas à la moyenne, qui serait tirée par le fautif, et détecte le
 décrochage.
 
 > Sans voisin, une dérive lente est indiscernable d'une évolution réelle du sol. Deux
@@ -242,7 +242,7 @@ décrochage.
 
 ## Croquis prêt à l'emploi
 
-`docs/wokwi/bilanga-esp32.ino` — ESP32, aucun composant à câbler, valeurs déjà calées pour
+`docs/wokwi/bilanga-esp32.ino` : ESP32, aucun composant à câbler, valeurs déjà calées pour
 produire un stress hydrique franc (donc des recommandations à montrer).
 
 Trois constantes en tête de fichier :
@@ -253,7 +253,7 @@ Trois constantes en tête de fichier :
 | `JITTER` | `0.03` | bruit relatif. **À `0`, la sonde figée se déclenche au 6ᵉ relevé** |
 | `WINDOW_MS` | 60 s | sous 5 min, plus de relevés mais pas plus de diagnostics |
 
-⚠️ Uvicorn/ESP32 : `client.setInsecure()` lève la vérification du certificat — acceptable
+⚠️ Uvicorn/ESP32 : `client.setInsecure()` lève la vérification du certificat, acceptable
 en simulation, à remplacer par `setCACert(...)` sur du matériel réel.
 
 ---
@@ -267,7 +267,7 @@ culture `EN_COURS`. Le relevé est enregistré, mais rien ne peut être diagnost
 savoir ce qui pousse.
 
 **« Le premier appel met 30 secondes. »** Le service dormait. C'est le démarrage du
-conteneur, pas une lenteur de l'API — un appel de réveil régulier est en place côté
+conteneur, pas une lenteur de l'API, un appel de réveil régulier est en place côté
 serveur.
 
 **« Mes mesures n'apparaissent pas dans le diagnostic. »** Vérifiez la casse des noms de

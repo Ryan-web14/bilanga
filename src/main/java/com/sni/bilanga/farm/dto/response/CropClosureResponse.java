@@ -20,11 +20,11 @@ import java.util.Map;
  * en cache diverge dès la première correction de saisie, et personne ne sait plus lequel
  * des deux chiffres croire ».
  *
- * <p>La réponse n'est pas de renoncer au figé — un bilan de campagne qui bouge n'est pas
+ * <p>La réponse n'est pas de renoncer au figé, un bilan de campagne qui bouge n'est pas
  * un bilan de campagne. Elle est de <strong>rendre les deux, datés, avec leur
  * écart expliqué</strong>. Personne ne se demande alors lequel croire : le chiffre
  * arrêté est la référence de la campagne, et l'écart <em>devient</em> le signal
- * d'audit — il dit que quelque chose a été saisi, corrigé ou supprimé depuis.
+ * d'audit, il dit que quelque chose a été saisi, corrigé ou supprimé depuis.
  *
  * <p>Le cas concret : {@code harvestRepository.delete()} est une suppression
  * <strong>réelle</strong>, assumée. Une récolte supprimée après clôture rend le bilan
@@ -67,7 +67,7 @@ public class CropClosureResponse {
     private String closureReason;
     private String closureReasonLabel;
 
-    /** Vrai si la campagne a effectivement produit — voir {@code CropClosureReason}. */
+    /** Vrai si la campagne a effectivement produit, voir {@code CropClosureReason}. */
     private Boolean harvested;
 
     private String closureNote;
@@ -81,7 +81,7 @@ public class CropClosureResponse {
      * {@code jsonb} est à sens unique, les identifiants y sont devenus des chaînes, et un
      * aller-retour les rendrait incohérents.
      *
-     * <p>Porte {@code scope} et {@code zoneId} — en prévision du zonage de parcelle, la
+     * <p>Porte {@code scope} et {@code zoneId}, en prévision du zonage de parcelle, la
      * seule information qu'aucune migration future ne pourrait reconstituer.
      */
     private Map<String, Object> frozenEconomics;
@@ -111,7 +111,7 @@ public class CropClosureResponse {
      * Réserve, toujours renseignée.
      *
      * <p>Le rapprochement entre conseils suivis et rendement reste descriptif, et le
-     * bilan figé est un arrêté de compte à une date — non une vérité définitive sur ce
+     * bilan figé est un arrêté de compte à une date, non une vérité définitive sur ce
      * que la campagne a valu.
      */
     private String limitation;

@@ -20,12 +20,12 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Trois valeurs se calculent ici et nulle part ailleurs — la date résolue, le retard, le
+ * Trois valeurs se calculent ici et nulle part ailleurs, la date résolue, le retard, le
  * rapprochement inféré. Chacune serait fausse si elle était persistée, et pour une raison
  * différente : la date dès qu'on corrige la plantation, le retard dès le lendemain, le
  * rapprochement dès qu'une intervention est saisie après coup.
  */
-@DisplayName("ItineraryAssembler — l'itinéraire technique d'une campagne")
+@DisplayName("ItineraryAssembler, l'itinéraire technique d'une campagne")
 class ItineraryAssemblerTest {
 
     private static final LocalDate PLANTING = LocalDate.parse("2026-04-01");
@@ -223,7 +223,7 @@ class ItineraryAssemblerTest {
 
         /**
          * Sans cela, une intervention confirmée sur une opération serait réutilisée par
-         * l'inférence sur une autre — et comptée deux fois dans le coût constaté.
+         * l'inférence sur une autre, et comptée deux fois dans le coût constaté.
          */
         @Test
         @DisplayName("une intervention confirmée n'est plus disponible pour l'inférence")
@@ -282,7 +282,7 @@ class ItineraryAssemblerTest {
 
         /**
          * Un écart calculé contre zéro ferait passer une absence de saisie pour une
-         * économie — la lecture la plus flatteuse, et la plus fausse.
+         * économie, la lecture la plus flatteuse, et la plus fausse.
          */
         @Test
         @DisplayName("sans coût constaté, l'écart est null et non une économie")

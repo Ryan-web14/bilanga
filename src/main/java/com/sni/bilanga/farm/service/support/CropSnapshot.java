@@ -16,12 +16,12 @@ import java.time.LocalDate;
  *
  * <ul>
  *   <li>{@code crop.plot} est un proxy {@code LAZY}. Le convertir en chaîne
- *       <strong>initialise le proxy</strong> — une requête parasite — puis appelle le
+ *       <strong>initialise le proxy</strong>, une requête parasite, puis appelle le
  *       {@code toString()} Lombok de {@code Plot}, qui déréférence à son tour
  *       {@code user} et {@code farm}. Deux requêtes de plus par écriture de journal,
  *       et une valeur illisible en base ;</li>
  *   <li>{@code crop.version} et {@code crop.id} apparaîtraient comme des
- *       « changements » à chaque écriture — le compteur de verrou optimiste bouge par
+ *       « changements » à chaque écriture, le compteur de verrou optimiste bouge par
  *       définition. Le journal serait noyé sous du bruit structurel ;</li>
  *   <li>{@code AuditDiffUtil.display()} laisse passer les {@code Number} tels quels :
  *       un identifiant Snowflake sortirait en <strong>nombre JSON à 19 chiffres</strong>,
@@ -39,7 +39,7 @@ import java.time.LocalDate;
  * {@code economicsSnapshot}. Les cinq premiers ne décrivent pas ce que
  * l'<em>utilisateur</em> a changé ; le dernier est un instantané volumineux que
  * dupliquer dans chaque entrée de journal ferait grossir la table sans rien apprendre
- * — la clôture est déjà tracée par son propre {@code event_type}.
+ * la clôture est déjà tracée par son propre {@code event_type}.
  */
 public record CropSnapshot(
 
@@ -62,7 +62,7 @@ public record CropSnapshot(
      *
      * <p>{@code null} sur une entrée nulle plutôt qu'une exception :
      * {@code AuditDiffUtil.diff} traite déjà le cas et rend une carte vide, ce qui est
-     * la bonne réponse — « rien à consigner » plutôt que « échec de la journalisation ».
+     * la bonne réponse, « rien à consigner » plutôt que « échec de la journalisation ».
      * Un journal ne doit jamais faire échouer l'opération qu'il décrit.
      */
     public static CropSnapshot of(Crop crop) {

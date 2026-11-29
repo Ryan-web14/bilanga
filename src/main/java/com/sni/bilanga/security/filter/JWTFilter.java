@@ -161,7 +161,7 @@ public class JWTFilter extends OncePerRequestFilter {
      * {@code /verify/} et l'aperçu de documents signés. Toutes héritées du
      * projet de finance.
      *
-     * <p>Elles ne créaient pas de faille — la route absente répond 404 — mais
+     * <p>Elles ne créaient pas de faille, la route absente répond 404, mais
      * elles décrivaient une surface d'API qui n'existe pas, dans le fichier
      * précisément qu'on ouvre pour savoir ce qui est public. C'est le pire endroit
      * pour une affirmation fausse.

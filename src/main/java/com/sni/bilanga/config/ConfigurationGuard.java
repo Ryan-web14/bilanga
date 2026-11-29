@@ -21,7 +21,7 @@ import java.util.Set;
  * {@code JWTService} prenait le relais. Le service démarrait, signait des jetons
  * avec un secret public, et rien dans les journaux ne le disait. De même, une
  * clé de boîtier absente rendait l'ingestion inopérante sans le moindre message
- * au démarrage — le défaut n'apparaissait qu'au premier 503, côté terrain.
+ * au démarrage, le défaut n'apparaissait qu'au premier 503, côté terrain.
  *
  * <p>Le principe retenu : <strong>en {@code prod}, une configuration douteuse
  * arrête le démarrage ; ailleurs, elle est signalée</strong>. Un service qui
@@ -54,7 +54,7 @@ public class ConfigurationGuard implements InitializingBean {
     private final BilangaProperties bilanga;
 
     /**
-     * Les mêmes objets que ceux injectés dans le reste de l'application — et non
+     * Les mêmes objets que ceux injectés dans le reste de l'application, et non
      * une relecture par un autre chemin. Valider une valeur que le code n'utilise
      * pas donnerait une garantie fausse.
      */
@@ -111,7 +111,7 @@ public class ConfigurationGuard implements InitializingBean {
 
     private void checkDeviceKey(List<String> problems, boolean production) {
         // Authentification des boîtiers levée : la clé n'a plus d'objet, mais
-        // l'absence de contrôle mérite d'être dite — et redite en production.
+        // l'absence de contrôle mérite d'être dite, et redite en production.
         if (!bilanga.getIngest().isRequireDeviceKey()) {
             if (production) {
                 log.error("⚠⚠ bilanga.ingest.require-device-key=false EN PRODUCTION : "
@@ -139,7 +139,7 @@ public class ConfigurationGuard implements InitializingBean {
     }
 
     /**
-     * La posture permissive n'est pas corrigée ici — c'est un chantier distinct —
+     * La posture permissive n'est pas corrigée ici, c'est un chantier distinct -
      * mais elle cesse d'être invisible.
      */
     private void checkSecurityPosture(List<String> problems, boolean production) {
@@ -181,7 +181,7 @@ public class ConfigurationGuard implements InitializingBean {
             }
         }
 
-        // ⚠️ AVERTISSEMENT, ET NON REFUS — décision du 2026-07-30, assumée.
+        // ⚠️ AVERTISSEMENT, ET NON REFUS, décision du 2026-07-30, assumée.
         //
         // Cette règle bloquait le démarrage en production sur une origine « * ».
         // Elle a été assouplie pour la soutenance : le frontend n'a pas encore de
@@ -190,7 +190,7 @@ public class ConfigurationGuard implements InitializingBean {
         //
         // CE QUE CELA OUVRE, EXACTEMENT : n'importe quelle page web peut appeler
         // l'API depuis le navigateur d'un visiteur. La portée reste bornée par
-        // allowCredentials=false — le navigateur ne joint AUCUN cookie ni en-tête
+        // allowCredentials=false, le navigateur ne joint AUCUN cookie ni en-tête
         // d'authentification implicite, donc une page tierce ne peut pas rejouer
         // la session de quelqu'un. Elle peut seulement appeler l'API en son nom
         // propre, ce que n'importe quel client HTTP fait déjà sans passer par un

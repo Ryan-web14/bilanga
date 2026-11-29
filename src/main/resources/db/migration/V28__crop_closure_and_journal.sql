@@ -1,5 +1,5 @@
 -- ============================================================
--- V28 — clôture riche des cycles de culture, et journal de révisions
+-- V28, clôture riche des cycles de culture, et journal de révisions
 --
 -- LE MANQUE COMBLÉ
 --
@@ -19,7 +19,7 @@
 --
 -- L'en-tête de V21__harvest.sql et les javadocs de MarginCalculator posent que
 -- les totaux économiques se recalculent toujours et ne sont jamais stockés, au
--- motif — juste — qu'« un total mis en cache diverge dès la première correction
+-- motif, juste, qu'« un total mis en cache diverge dès la première correction
 -- de saisie, et personne ne sait plus lequel des deux chiffres croire ».
 --
 -- economics_snapshot introduit un total stocké. Ce n'est PAS un abandon du
@@ -40,7 +40,7 @@
 --
 -- À noter : harvestRepository.delete() est une suppression RÉELLE (assumée,
 -- javadoc explicite). Une récolte supprimée après clôture rend le bilan figé
--- faux — et c'est exactement ce que la ligne de divergence rend visible.
+-- faux, et c'est exactement ce que la ligne de divergence rend visible.
 -- ============================================================
 
 -- ------------------------------------------------------------
@@ -75,12 +75,12 @@ ALTER TABLE crops ADD CONSTRAINT chk_crops_closure_reason
 --
 -- Les lignes déjà fermées par l'ancien delete() n'ont pas de date de fin, et
 -- elles n'en auront jamais : l'information n'a pas été perdue, elle n'a jamais
--- été demandée. Ce NULL EST donc l'information — « close avant que le système
+-- été demandée. Ce NULL EST donc l'information, « close avant que le système
 -- ne demande un motif ».
 --
 -- Une contrainte ici obligerait à inventer des dates par backfill, ce qui
 -- fabriquerait des faits. Et avec NOT VALID, toute mise à jour future d'une de
--- ces lignes échouerait — dans un dépôt où une migration appliquée ne se
+-- ces lignes échouerait, dans un dépôt où une migration appliquée ne se
 -- corrige plus, c'est la combinaison la plus dangereuse possible.
 
 -- ------------------------------------------------------------
@@ -88,7 +88,7 @@ ALTER TABLE crops ADD CONSTRAINT chk_crops_closure_reason
 --
 -- Pourquoi une table dédiée plutôt qu'audit_log : audit_log est indexé par
 -- module/action/acteur et sert la supervision transverse. Le journal d'un cycle
--- se lit PAR CYCLE et PAR PARCELLE, du plus récent au plus ancien — deux accès
+-- se lit PAR CYCLE et PAR PARCELLE, du plus récent au plus ancien, deux accès
 -- que audit_log n'indexe pas.
 --
 -- ⚠️ Contrairement à setting_audit_logs (V1), qui est un journal structurel que
@@ -140,25 +140,25 @@ CREATE INDEX IF NOT EXISTS idx_crop_journal_crop ON crop_journal (crop_id, chang
 CREATE INDEX IF NOT EXISTS idx_crop_journal_plot ON crop_journal (plot_id, changed_at DESC);
 
 -- ON DELETE CASCADE assumé : un journal qui survivrait à son sujet serait
--- orphelin, et `crops` n'est de toute façon jamais supprimée durement — delete()
+-- orphelin, et `crops` n'est de toute façon jamais supprimée durement, delete()
 -- est un archivage logique. RESTRICT bloquerait une suppression légitime.
 
 -- ------------------------------------------------------------
--- chk_recommendations_type — le piège, inversé
+-- chk_recommendations_type, le piège, inversé
 --
 -- La contrainte de V11 énumérait les moteurs d'alors. V20 a dû la reprendre pour
 -- 'METEO', V27 pour 'VOISINAGE'. À chaque fois le même risque : un type non
 -- déclaré fait échouer l'insertion AU CŒUR DU DIAGNOSTIC, et fait donc perdre le
--- diagnostic ENTIER — pas seulement le conseil.
+-- diagnostic ENTIER, pas seulement le conseil.
 --
 -- On renverse donc le coût. Une valeur PERMISE ET INUTILISÉE ne coûte rien ; une
 -- valeur ÉMISE ET NON PERMISE coûte un diagnostic. 'ITINERAIRE' est ajouté
--- maintenant, alors que RIEN ne l'émet encore — le lot « itinéraire technique »
+-- maintenant, alors que RIEN ne l'émet encore, le lot « itinéraire technique »
 -- (V29) est le prochain candidat naturel à en produire (« l'opération prévue du
 -- 12 mai n'a pas eu lieu »).
 --
 -- ⚠️ Ne pas en déduire qu'on peut réutiliser un type existant pour esquiver une
--- migration : V27 a tranché l'inverse — types distincts, catégorie partagée,
+-- migration : V27 a tranché l'inverse, types distincts, catégorie partagée,
 -- afin que la déduplication et l'arbitrage continuent de fonctionner.
 -- ------------------------------------------------------------
 ALTER TABLE recommendations DROP CONSTRAINT IF EXISTS chk_recommendations_type;

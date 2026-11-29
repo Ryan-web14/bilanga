@@ -25,7 +25,7 @@ import java.util.Locale;
  * s'il le lit. Le SMS a donc été livré au rang 3, celui-ci vient après.
  *
  * <p><strong>Ce que le courriel apporte : la place.</strong> Un SMS est tronqué à
- * 320 caractères, et le constat agronomique complet — mesures, seuils, écarts —
+ * 320 caractères, et le constat agronomique complet, mesures, seuils, écarts -
  * y entre rarement. C'est le canal du <em>conseiller</em> et du technicien plus
  * que celui de l'exploitant. Il est particulièrement adapté aux alertes
  * {@code TECHNIQUE}, dont le motif rédigé par {@code SensorHealthAnalyzer} dit
@@ -34,7 +34,7 @@ import java.util.Locale;
  * <p><strong>Il remplace aussi un envoi commenté (A15).</strong> Les envois de
  * courriel étaient commentés dans le code d'authentification, si bien que les
  * codes de connexion à usage unique et de réinitialisation revenaient
- * <em>dans la réponse de l'API</em> — un contournement de développement qui, laissé
+ * <em>dans la réponse de l'API</em>, un contournement de développement qui, laissé
  * en place, rendrait tout compte accessible à quiconque sait appeler la route.
  * Ce canal fournit le transport qui manquait ; le rebranchement côté
  * authentification reste à faire et est signalé dans les documents de suivi.
@@ -45,19 +45,19 @@ import java.util.Locale;
  * retenu ici pour la même raison que les dix-neuf artefacts retirés du
  * {@code pom.xml} au lot 5 : ce projet vient de se débarrasser de dépendances
  * qu'aucun code n'utilisait, et en ajouter une pour un unique envoi de texte brut
- * irait à l'encontre du nettoyage. Le protocole employé ici — {@code EHLO},
- * {@code STARTTLS}, {@code AUTH LOGIN}, {@code DATA} — est celui que tout
+ * irait à l'encontre du nettoyage. Le protocole employé ici, {@code EHLO},
+ * {@code STARTTLS}, {@code AUTH LOGIN}, {@code DATA}, est celui que tout
  * fournisseur accepte, et il tient en une classe.
  *
  * <p><strong>La contrepartie est assumée</strong> : pas de pièce jointe, pas de
- * corps HTML, pas de multipart. Le jour où l'un devient nécessaire — un rapport
- * PDF en annexe, par exemple — le starter reprendra ses droits, et
+ * corps HTML, pas de multipart. Le jour où l'un devient nécessaire, un rapport
+ * PDF en annexe, par exemple, le starter reprendra ses droits, et
  * {@link NotificationChannel} l'accueillera sans que rien d'autre ne change.
  *
  * <p><strong>Inerte tant qu'il n'est pas configuré.</strong> {@link #isAvailable()}
  * répond faux sur un hôte vide, et {@code NotificationService} ne lui enfile alors
  * rien : aucune ligne en attente, aucun échec compté. C'est l'invariant du projet,
- * partagé avec le SMS et la météo — une capacité indisponible retire une
+ * partagé avec le SMS et la météo, une capacité indisponible retire une
  * capacité, elle ne casse rien.
  */
 @Slf4j
@@ -72,7 +72,7 @@ public class EmailNotificationChannel implements NotificationChannel {
      * Format de date exigé par la RFC 5322.
      *
      * <p>Un en-tête {@code Date} absent ou mal formé fait classer le message en
-     * indésirable par la plupart des filtres — ce qui produirait le pire des
+     * indésirable par la plupart des filtres, ce qui produirait le pire des
      * résultats : un canal qui se déclare disponible, n'échoue jamais, et dont
      * aucun message n'arrive.
      */
@@ -108,7 +108,7 @@ public class EmailNotificationChannel implements NotificationChannel {
      *
      * <p>Un canal « activé » sans serveur accumulerait des échecs pour rien, et
      * {@code availableChannels} annoncerait au frontend une capacité qui n'existe
-     * pas — le client proposerait alors de cocher « courriel » sans qu'aucun
+     * pas, le client proposerait alors de cocher « courriel » sans qu'aucun
      * message ne puisse partir.
      */
     @Override
@@ -142,7 +142,7 @@ public class EmailNotificationChannel implements NotificationChannel {
         // Microsoft 365 a désactivé l'authentification basique SMTP sur la plupart des
         // locataires : sur un locataire moderne, l'hôte reste vide faute de pouvoir
         // s'authentifier, isAvailable() rend donc faux, et AUCUNE ALERTE NE PART PAR
-        // COURRIEL — sans que rien ne le signale, puisqu'un canal indisponible n'est
+        // COURRIEL, sans que rien ne le signale, puisqu'un canal indisponible n'est
         // pas un canal en échec.
         //
         // Le service de courrier Graph existait déjà, mais ne servait qu'aux codes de
@@ -197,7 +197,7 @@ public class EmailNotificationChannel implements NotificationChannel {
      *
      * <p>Le sujet est encodé en Base64 selon la RFC 2047 : il contient de
      * l'urgence traduite en lingala ou en kituba, donc des caractères hors ASCII.
-     * Un en-tête non encodé les ferait arriver en mojibake — précisément sur le
+     * Un en-tête non encodé les ferait arriver en mojibake, précisément sur le
      * mot qui décide si le message est ouvert.
      */
     private String messageOf(NotificationOutbox notification, String recipient) {
@@ -226,7 +226,7 @@ public class EmailNotificationChannel implements NotificationChannel {
      *
      * <p>En SMTP, une ligne réduite à un point termine le corps du message. Un
      * constat agronomique dont une ligne commencerait par « . » tronquerait donc le
-     * message à cet endroit — et le serveur répondrait 250, si bien que rien ne
+     * message à cet endroit, et le serveur répondrait 250, si bien que rien ne
      * signalerait la troncature. Le doublement du point est la parade prévue par le
      * protocole.
      */
@@ -243,7 +243,7 @@ public class EmailNotificationChannel implements NotificationChannel {
      * Échange minimal avec le serveur, refermé automatiquement.
      *
      * <p>Chaque commande vérifie le code de réponse. Sans cette vérification, un
-     * refus du serveur — quota dépassé, destinataire rejeté — passerait inaperçu et
+     * refus du serveur, quota dépassé, destinataire rejeté, passerait inaperçu et
      * la ligne serait marquée comme envoyée alors que rien n'est parti. Un canal qui
      * mentirait sur ses succès serait pire que pas de canal.
      */
@@ -311,7 +311,7 @@ public class EmailNotificationChannel implements NotificationChannel {
          * <p>Un serveur répond à {@code EHLO} par autant de lignes qu'il annonce de
          * capacités, chacune préfixée {@code 250-} sauf la dernière en {@code 250 }.
          * S'arrêter à la première laisserait le reste dans le tampon, et chaque
-         * commande suivante lirait la réponse de la précédente — un décalage qui
+         * commande suivante lirait la réponse de la précédente, un décalage qui
          * ferait échouer l'envoi sans rapport apparent avec sa cause.
          */
         private String readResponse() throws IOException {

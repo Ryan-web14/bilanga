@@ -6,7 +6,7 @@ package com.sni.bilanga.enums;
  * <p><strong>Le rôle n'est pas décoratif : il module l'accès.</strong> Un
  * technicien venu changer une sonde a besoin de voir l'état du matériel ; il n'a
  * aucune raison de voir les marges. Confondre les deux reviendrait à ouvrir la
- * comptabilité à quiconque intervient sur un boîtier — ce qui, dans un milieu où
+ * comptabilité à quiconque intervient sur un boîtier, ce qui, dans un milieu où
  * tout le monde se connaît, est un problème social avant d'être technique.
  *
  * <p>Les droits sont volontairement <strong>en lecture</strong> dans un premier
@@ -21,7 +21,7 @@ public enum MembershipRole {
 
     /**
      * Travaille sur les parcelles. Voit l'agronomique et le matériel, pas les
-     * marges — non par défiance, mais parce que le résultat financier de
+     * marges, non par défiance, mais parce que le résultat financier de
      * l'exploitation ne le concerne pas dans son travail.
      */
     OUVRIER("Ouvrier", false, true, true),

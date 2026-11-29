@@ -13,7 +13,7 @@ import java.util.Map;
  * Synthèse de l'exploitation, tous plots confondus.
  *
  * <p>{@code PlotSummary} donnait déjà une ligne par parcelle ; il manquait le
- * niveau au-dessus — celui qu'on regarde le matin pour savoir où aller.
+ * niveau au-dessus, celui qu'on regarde le matin pour savoir où aller.
  * Répondre à « lequel de mes quarante membres a un problème aujourd'hui ? »
  * obligeait à parcourir la liste page par page.
  */
@@ -52,7 +52,7 @@ public class FarmOverview {
     /**
      * Ce que cette vue ne dit pas.
      *
-     * Le statut d'une parcelle est ici déduit d'agrégats — alertes ouvertes et
+     * Le statut d'une parcelle est ici déduit d'agrégats, alertes ouvertes et
      * dernier diagnostic. La vigilance fondée sur un <em>risque</em> élevé,
      * elle, suppose d'exécuter le moteur de risque sur le dernier relevé de
      * chaque parcelle : c'est ce que fait la vue détaillée, au prix d'un calcul

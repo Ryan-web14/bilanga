@@ -42,7 +42,7 @@ import java.util.Set;
  * qui relisent tous la base de connaissance : exigences de la culture, seuils du
  * stade, règles, maladies, conditions de risque, corrélations, arbitrages. Ces
  * tables comptent quelques dizaines de lignes et ne changent qu'à l'initiative
- * d'un administrateur — elles étaient pourtant relues intégralement à chaque
+ * d'un administrateur, elles étaient pourtant relues intégralement à chaque
  * relevé ingéré.
  *
  * <p><strong>Sérialisation en JSON, et non en Java.</strong> C'est ce qui avait
@@ -55,8 +55,8 @@ import java.util.Set;
  * schéma. Le JSON est tolérant à l'ajout d'un champ, et lisible depuis
  * {@code redis-cli}.
  *
- * <p>Les sept entités mises en cache sont plates — aucune association vers une
- * autre entité — ce qui écarte le piège habituel du cache d'entités JPA : la
+ * <p>Les sept entités mises en cache sont plates, aucune association vers une
+ * autre entité, ce qui écarte le piège habituel du cache d'entités JPA : la
  * sérialisation d'un proxy paresseux.
  *
  * <p><strong>Les deux durées de vie ne sont pas les mêmes, et c'est voulu.</strong>
@@ -150,14 +150,14 @@ public class CacheConfig implements CachingConfigurer, SmartInitializingSingleto
      * Abonnement au canal d'invalidation.
      *
      * <p>Sans lui, une instance publierait ses invalidations sans jamais recevoir
-     * celles des autres — le défaut ne se verrait qu'à partir du deuxième
+     * celles des autres, le défaut ne se verrait qu'à partir du deuxième
      * processus en service, c'est-à-dire en production.
      *
      * <p><strong>Le démarrage automatique est désactivé volontairement.</strong>
      * Ce conteneur ouvre sa connexion pendant l'initialisation du contexte : si
      * Redis est injoignable à cet instant, il fait échouer le démarrage de toute
-     * l'application. Ce serait contredire la règle qu'on s'est donnée — une
-     * dépendance absente dégrade le service, elle ne l'interrompt pas — et
+     * l'application. Ce serait contredire la règle qu'on s'est donnée, une
+     * dépendance absente dégrade le service, elle ne l'interrompt pas, et
      * rendre le cache plus fragile que l'absence de cache.
      *
      * <p>{@code recoveryInterval} assure la reconnexion en cas de coupure
@@ -191,7 +191,7 @@ public class CacheConfig implements CachingConfigurer, SmartInitializingSingleto
      * <p>Si Redis est absent au démarrage, {@code start()} ne lève rien : le
      * conteneur retente l'abonnement toutes les {@code RECOVERY_INTERVAL} et
      * s'attache dès que Redis revient. Entre-temps, c'est la durée de vie du
-     * cache local qui borne l'écart entre instances — exactement comme avant
+     * cache local qui borne l'écart entre instances, exactement comme avant
      * l'ajout de ce canal. Le {@code catch} ci-dessous ne couvre donc qu'un
      * échec immédiat et inattendu ; il est là pour garantir qu'aucun cas ne
      * puisse faire échouer le démarrage.
@@ -216,7 +216,7 @@ public class CacheConfig implements CachingConfigurer, SmartInitializingSingleto
     /**
      * Niveau local : rapide, et seul debout si Redis tombe. Sa taille est bornée
      * parce que les clés contiennent le nom de la culture, qui vient de la
-     * requête — sans borne, des cultures arbitraires feraient grossir le cache
+     * requête, sans borne, des cultures arbitraires feraient grossir le cache
      * indéfiniment.
      *
      * Exposé en bean pour que le diffuseur d'invalidation vide exactement les
@@ -263,7 +263,7 @@ public class CacheConfig implements CachingConfigurer, SmartInitializingSingleto
      * filtre est la faille de désérialisation classique : quiconque peut écrire
      * dans Redis fait alors instancier une classe arbitraire au démarrage de la
      * lecture. Le validateur n'accepte donc que les types du projet et les
-     * collections standard — tout le reste est refusé, même si une entrée
+     * collections standard, tout le reste est refusé, même si une entrée
      * malveillante parvenait jusqu'au cache.
      */
     private ObjectMapper cacheObjectMapper() {

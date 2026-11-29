@@ -17,7 +17,7 @@ import java.time.Instant;
  * <p><strong>Ce que ce verdict n'est pas.</strong> Une preuve de causalité. Une
  * humidité qui remonte après une irrigation a pu remonter grâce à elle, ou grâce
  * à une pluie survenue le même jour. {@link #limitation} le dit explicitement,
- * parce qu'un chiffre présenté sans réserve est lu comme une démonstration —
+ * parce qu'un chiffre présenté sans réserve est lu comme une démonstration -
  * et que l'échantillon d'une exploitation n'autorise pas cette lecture.
  */
 @AllArgsConstructor
@@ -69,7 +69,7 @@ public class InterventionEffect {
     /** Formulation chiffrée, directement affichable. */
     private String statement;
 
-    /** Diagnostics anormaux avant/après — le seul angle pour un traitement. */
+    /** Diagnostics anormaux avant/après, le seul angle pour un traitement. */
     private Integer abnormalDiagnosesBefore;
     private Integer abnormalDiagnosesAfter;
 

@@ -157,7 +157,7 @@ public class HarvestServiceImpl implements HarvestService {
      * brute : classer une parcelle de dix hectares devant une d'un demi-hectare
      * ne dit rien d'autre que leurs tailles respectives. Les parcelles sans
      * surface renseignée passent en fin de liste, faute de pouvoir être
-     * comparées — leur bilan reste consultable, il n'est simplement pas classé.
+     * comparées, leur bilan reste consultable, il n'est simplement pas classé.
      */
     @Override
     @Transactional(readOnly = true)

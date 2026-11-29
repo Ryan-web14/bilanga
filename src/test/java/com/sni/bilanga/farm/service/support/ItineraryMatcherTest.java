@@ -14,15 +14,15 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Rapprocher le prévu du réalisé — une inférence, et qui doit le rester.
+ * Rapprocher le prévu du réalisé, une inférence, et qui doit le rester.
  *
  * <p>La propriété qui compte est <strong>un pour un</strong> : deux opérations du même
  * type ne peuvent pas se réclamer de la même intervention. C'est exactement ce qu'un
- * appariement naïf — « pour chaque opération, l'intervention la plus proche » — produit,
+ * appariement naïf, « pour chaque opération, l'intervention la plus proche », produit,
  * et le défaut est invisible : la liste paraît complète, une opération est simplement
  * comptée deux fois.
  */
-@DisplayName("ItineraryMatcher — prévu ↔ réalisé")
+@DisplayName("ItineraryMatcher, prévu ↔ réalisé")
 class ItineraryMatcherTest {
 
     private final ItineraryMatcher matcher = new ItineraryMatcher();
@@ -34,7 +34,7 @@ class ItineraryMatcherTest {
         /**
          * Le cas qui justifie l'algorithme glouton. Un appariement naïf donnerait
          * l'intervention du 2 mai aux <em>deux</em> opérations, et laisserait celle du
-         * 10 mai orpheline — la campagne paraîtrait avoir tout réalisé alors qu'une
+         * 10 mai orpheline, la campagne paraîtrait avoir tout réalisé alors qu'une
          * opération manque.
          */
         @Test
@@ -106,7 +106,7 @@ class ItineraryMatcherTest {
          * une opération prévue en août.
          */
         @Test
-        @DisplayName("au-delà de dix jours, aucun rapprochement — pas un rapprochement faible")
+        @DisplayName("au-delà de dix jours, aucun rapprochement, pas un rapprochement faible")
         void beyondToleranceIsNoMatch() {
             assertThat(matcher.match(
                     List.of(planned(1L, "IRRIGATION", "2026-05-01")),
@@ -189,7 +189,7 @@ class ItineraryMatcherTest {
     }
 
     /**
-     * Un appariement qui change d'un affichage à l'autre serait illisible — et il sera
+     * Un appariement qui change d'un affichage à l'autre serait illisible, et il sera
      * affiché.
      */
     @Test

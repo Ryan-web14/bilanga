@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  *
  * <p>La mise à jour écrasait <strong>inconditionnellement</strong> tous les champs. Un
  * client qui n'envoyait que la variété effaçait la surface plantée, la densité, le lot
- * de semence et la date de plantation — sans erreur, sans trace.
+ * de semence et la date de plantation, sans erreur, sans trace.
  *
  * <p>Et la conséquence se manifestait <em>ailleurs et plus tard</em> :
  * {@code plantedArea} conditionne {@code yieldPerHectare} et {@code marginPerHectare},
@@ -31,10 +31,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * {@code null} des semaines après la cause, et rien ne reliait les deux.
  *
  * <p>Ces tests figent la nouvelle règle <strong>et</strong> le fait qu'effacer reste
- * possible — sans quoi on aurait troqué une perte silencieuse contre une donnée
+ * possible, sans quoi on aurait troqué une perte silencieuse contre une donnée
  * indélébile.
  */
-@DisplayName("CropUpdateMerger — ne plus effacer ce qu'on n'a pas demandé")
+@DisplayName("CropUpdateMerger, ne plus effacer ce qu'on n'a pas demandé")
 class CropUpdateMergerTest {
 
     private final CropUpdateMerger merger = new CropUpdateMerger();
@@ -66,7 +66,7 @@ class CropUpdateMergerTest {
 
             assertThat(crop.getVariety()).isEqualTo("Marmande");
             assertThat(crop.getPlantedArea())
-                    .as("effacée par l'ancien code — et le bilan économique devenait "
+                    .as("effacée par l'ancien code, et le bilan économique devenait "
                             + "incomparable, des semaines plus tard")
                     .isEqualTo(0.8);
             assertThat(crop.getPlantDensity()).isEqualTo(25000);
@@ -97,7 +97,7 @@ class CropUpdateMergerTest {
 
         /**
          * Le cas du formulaire de Rolle : un objet complet donne exactement le même
-         * résultat qu'avant la correction. C'est ce qui rend le changement sûr — il ne
+         * résultat qu'avant la correction. C'est ce qui rend le changement sûr, il ne
          * casse que le comportement sur lequel personne ne pouvait compter.
          */
         @Test
@@ -147,7 +147,7 @@ class CropUpdateMergerTest {
         /**
          * Sans ce mécanisme, la règle « null n'est pas touché » rendrait tout effacement
          * impossible : on aurait troqué une perte de données silencieuse contre une
-         * donnée indélébile. En JSON, « absent » et « null » sont indiscernables — d'où
+         * donnée indélébile. En JSON, « absent » et « null » sont indiscernables, d'où
          * une liste explicite.
          */
         @Test
@@ -207,7 +207,7 @@ class CropUpdateMergerTest {
          * <strong>Refusé, jamais ignoré.</strong> Ignorer produirait le défaut qu'on
          * vient de corriger, en sens inverse : un effacement qui n'a pas lieu et ne le
          * dit pas. L'appelant croirait la donnée supprimée et découvrirait le contraire
-         * des semaines plus tard — exactement le mode de défaillance qu'on élimine.
+         * des semaines plus tard, exactement le mode de défaillance qu'on élimine.
          */
         @Test
         @DisplayName("un nom inconnu est REFUSÉ, et le message liste les champs valides")

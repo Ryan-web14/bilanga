@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
  * <p>Sans cela, chaque classe devrait recevoir l'objet racine et écrire
  * {@code properties.getTrend().getWindowHours()} à chaque usage. En injectant
  * directement le groupe qui la concerne, une classe déclare exactement ce dont
- * elle dépend — et le compilateur refuse qu'elle lise un réglage d'un autre
+ * elle dépend, et le compilateur refuse qu'elle lise un réglage d'un autre
  * domaine, ce que la lecture par {@code @Value} autorisait sans broncher.
  */
 @Configuration

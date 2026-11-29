@@ -54,13 +54,13 @@ curl -s "$API/diagnosis?plotId=7279573782111453184&size=1" -H "$AUTH" | grep -o 
 ### 0.2 Les constantes à avoir sous la main
 
 ```bash
-HOST=https://bilanga-c65c6649bf37.herokuapp.com
+HOST=https://<HOTE_API>
 API=$HOST/sni/api/v1
-KEY="X-Device-Key: bilanga-demo-device-key-soutenance-2026"
+KEY="X-Device-Key: <DEVICE_KEY>"
 
 # jeton (à refaire le matin même, il expire en 24 h)
 TOKEN=$(curl -s -X POST "$API/auth/login" -H "Content-Type: application/json" \
-        -d '{"email":"admin@bilanga.cg","password":"Bilanga@Prod2026"}' \
+        -d '{"email":"admin@bilanga.cg","password":"<MOT_DE_PASSE>"}' \
         | python -c "import json,sys;print(json.load(sys.stdin)['data']['accessToken'])")
 AUTH="Authorization: Bearer $TOKEN"
 ```

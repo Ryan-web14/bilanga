@@ -15,7 +15,7 @@ import java.time.Instant;
  *
  * <p>Une exploitation regroupe des parcelles qui peuvent être dispersées à
  * plusieurs kilomètres. Les rattacher chacune à un utilisateur ne disait rien de
- * leur appartenance commune — ni qu'un ouvrier travaille sur les cinq, ni qu'un
+ * leur appartenance commune, ni qu'un ouvrier travaille sur les cinq, ni qu'un
  * conseiller les suit ensemble.
  *
  * <p><strong>Facultative.</strong> Une parcelle sans exploitation reste
@@ -39,7 +39,7 @@ public class Farm {
     @Column(name = "version", nullable = false)
     private Long version;
 
-    /** Nulle pour une exploitation indépendante — cas normal, pas une lacune. */
+    /** Nulle pour une exploitation indépendante, cas normal, pas une lacune. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cooperative_id", foreignKey = @ForeignKey(name = "fk_farm_cooperative"))
     private Cooperative cooperative;

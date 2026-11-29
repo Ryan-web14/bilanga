@@ -28,8 +28,8 @@ public class PlotCodeGenerator {
     private static final String PREFIX = "PARC";
 
     /**
-     * Bornée : si la séquence produisait durablement des codes déjà pris — ce
-     * qui supposerait des codes saisis à la main entrant en collision — mieux
+     * Bornée : si la séquence produisait durablement des codes déjà pris, ce
+     * qui supposerait des codes saisis à la main entrant en collision, mieux
      * vaut renoncer au code que boucler indéfiniment à la création.
      */
     private static final int MAX_ATTEMPTS = 5;

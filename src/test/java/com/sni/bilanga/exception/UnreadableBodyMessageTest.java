@@ -16,14 +16,14 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * <h2>Le cas réel qui a motivé ce test</h2>
  *
- * <p>Un appel à {@code POST /plots} portant {@code "userId": "USR-300726-82U3GVS3"} —
- * l'identifiant <em>lisible</em> à la place de l'identifiant numérique — recevait
+ * <p>Un appel à {@code POST /plots} portant {@code "userId": "USR-300726-82U3GVS3"} -
+ * l'identifiant <em>lisible</em> à la place de l'identifiant numérique, recevait
  * « Request body is missing or malformed. ». Techniquement exact, et sans aucune valeur :
  * ni le champ fautif, ni la valeur reçue, ni le type attendu.
  *
  * <p>La confusion est prévisible, pas étourdie : l'API expose les deux identifiants, les
  * routes d'administration s'adressent par {@code userCode}, et <strong>tous</strong> les
- * identifiants sortent en chaînes — ce qui efface le seul indice visuel qui aurait
+ * identifiants sortent en chaînes, ce qui efface le seul indice visuel qui aurait
  * distingué les deux.
  *
  * <p>Ces tests figent le message pour que la correction ne se perde pas : ils échouent si
@@ -117,7 +117,7 @@ class UnreadableBodyMessageTest {
     /**
      * Provoque l'échec de lecture pour de vrai, puis interroge le gestionnaire.
      *
-     * <p>Fabriquer l'exception à la main donnerait un chemin et un type inventés — donc
+     * <p>Fabriquer l'exception à la main donnerait un chemin et un type inventés, donc
      * un test qui valide le test, non le comportement.
      */
     private String describe(String json) {
@@ -138,7 +138,7 @@ class UnreadableBodyMessageTest {
             return (String) method.invoke(handler, ex);
         } catch (ReflectiveOperationException e) {
             throw new AssertionError(
-                    "describeUnreadableBody est introuvable — signature modifiée ?", e);
+                    "describeUnreadableBody est introuvable, signature modifiée ?", e);
         }
     }
 }

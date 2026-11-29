@@ -13,8 +13,8 @@ import java.util.Map;
  * Chronologie unifiée d'une parcelle : ce qui lui est arrivé, dans l'ordre.
  *
  * <p><strong>Ce que cela remplace.</strong> Reconstituer l'histoire d'une
- * parcelle demandait quatre appels — relevés, diagnostics, alertes,
- * observations — puis une fusion et un tri côté client. Chaque client la
+ * parcelle demandait quatre appels, relevés, diagnostics, alertes,
+ * observations, puis une fusion et un tri côté client. Chaque client la
  * refaisait à sa façon, avec ses propres décisions sur ce qui mérite d'y
  * figurer. Or c'est <em>la</em> vue qui explique une situation : un diagnostic
  * pris trois jours après un changement de stade et deux jours après un
@@ -23,7 +23,7 @@ import java.util.Map;
  * <p><strong>Ce qui n'y figure pas.</strong> Les relevés nominaux. Une parcelle
  * instrumentée en produit des milliers ; les verser tous rendrait la
  * chronologie illisible et noierait ce qu'on y cherche. Seuls les relevés
- * marquants — anomalie matérielle constatée — y entrent.
+ * marquants, anomalie matérielle constatée, y entrent.
  */
 @AllArgsConstructor
 @NoArgsConstructor
@@ -47,7 +47,7 @@ public class PlotTimeline {
     /** Décompte par nature, sur la fenêtre entière et non sur la page. */
     private Map<String, Integer> countsByType;
 
-    /** Natures effectivement interrogées — utile quand un filtre a été transmis. */
+    /** Natures effectivement interrogées, utile quand un filtre a été transmis. */
     private List<String> requestedTypes;
 
     /**
@@ -62,7 +62,7 @@ public class PlotTimeline {
      * croire à l'exhaustivité est une erreur de fond.
      *
      * <p>À afficher : « affichage limité aux {@code perSourceLimit} événements
-     * les plus récents par nature — resserrez la période pour tout voir ».
+     * les plus récents par nature, resserrez la période pour tout voir ».
      */
     private Boolean truncated;
 

@@ -24,7 +24,7 @@ public interface PlotRepository extends JpaRepository<Plot, Long> {
      * <p>Une séquence de base, et non un {@code count()} applicatif : deux
      * créations simultanées liraient le même total et produiraient le même code,
      * que l'index unique rejetterait ensuite. La séquence est créée par la
-     * migration V16 et n'est jamais rejouée en arrière — un trou dans la
+     * migration V16 et n'est jamais rejouée en arrière, un trou dans la
      * numérotation après une transaction annulée est sans conséquence, ce code
      * n'est qu'une référence de communication.
      */
@@ -36,11 +36,11 @@ public interface PlotRepository extends JpaRepository<Plot, Long> {
      *
      * Chaque critère nul est neutre : un seul appel couvre « toutes les
      * parcelles », « celles d'un exploitant », « les archivées », ou n'importe
-     * quelle combinaison — au lieu d'une méthode de dépôt par croisement.
+     * quelle combinaison, au lieu d'une méthode de dépôt par croisement.
      */
     /**
      * @param farmIds       exploitations dont l'appelant est membre
-     * @param hasFarmScope  faux quand {@code farmIds} ne doit pas peser — la
+     * @param hasFarmScope  faux quand {@code farmIds} ne doit pas peser, la
      *                      liste est alors une valeur muette. Un {@code in ()}
      *                      sur collection vide n'est pas du SQL valide, et un
      *                      drapeau explicite vaut mieux qu'un test de taille
@@ -67,7 +67,7 @@ public interface PlotRepository extends JpaRepository<Plot, Long> {
     /**
      * État de chaque parcelle en <strong>une</strong> requête.
      *
-     * <p>La vue d'ensemble interrogeait la base plusieurs fois par parcelle —
+     * <p>La vue d'ensemble interrogeait la base plusieurs fois par parcelle -
      * dernier relevé, alertes, culture, risques, dernier diagnostic, boîtiers.
      * Sur cinquante parcelles, cela faisait plusieurs centaines d'allers-retours
      * pour afficher un tableau. Ici, les jointures agrégées font le travail une

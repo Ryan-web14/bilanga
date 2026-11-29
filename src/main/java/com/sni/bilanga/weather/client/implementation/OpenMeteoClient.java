@@ -27,7 +27,7 @@ import java.util.Locale;
  * <p><strong>Pourquoi ce fournisseur.</strong> Il ne demande aucune clé d'API ni
  * inscription. Le système est donc démontrable sans compte à gérer, et sans
  * abonnement susceptible d'expirer entre l'écriture du mémoire et la
- * soutenance — un risque qui n'a rien d'hypothétique.
+ * soutenance, un risque qui n'a rien d'hypothétique.
  *
  * <p><strong>Le patron est celui de {@code MlHttpExchange}</strong> : JDK
  * {@code HttpClient}, délais d'attente courts, reprise bornée aux seules pannes
@@ -127,7 +127,7 @@ public class OpenMeteoClient implements WeatherClient {
      * <p>Open-Meteo rend des colonnes ({@code time[]}, {@code temperature_2m[]},
      * …) et non des lignes. Une valeur manquante est représentée par
      * {@code null} dans le tableau : elle reste {@code null} ici plutôt que de
-     * devenir zéro — « pas de donnée » et « zéro millimètre de pluie » ne se
+     * devenir zéro, « pas de donnée » et « zéro millimètre de pluie » ne se
      * confondent pas, et le moteur en tire des conclusions opposées.
      */
     private List<HourlyForecast> parse(String body) {

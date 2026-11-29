@@ -1,4 +1,4 @@
-# RBAC Bilanga — guide frontend
+# RBAC Bilanga, guide frontend
 
 > **Public** : Rolle (React) et toute personne qui construit une interface d'administration.
 > **Établi le 2026-07-30**, migration **V24**.
@@ -31,7 +31,7 @@ l'autre.
 
 ---
 
-## 1. État actuel — à lire avant de coder
+## 1. État actuel, à lire avant de coder
 
 > 🟡 **Le contrôle d'accès est semé et opérationnel, mais deux interrupteurs le neutralisent
 > encore.** C'est un choix : le frontend n'envoie pas encore de jeton, et l'activer
@@ -43,7 +43,7 @@ l'autre.
 | `app.security.auto-admin.enabled` | **`true`** | une requête **sans jeton** est authentifiée comme `admin@bilanga.cg`… **si ce compte existe**. Sinon elle est anonyme |
 | `app.security.ownership.enabled` | **`false`** | `AccessGuard` ne cloisonne rien : `?userId=` est pris au mot |
 
-**Ce qui marche donc déjà** — et que vous pouvez construire dès maintenant :
+**Ce qui marche donc déjà** : et que vous pouvez construire dès maintenant :
 
 - les routes `/admin/**` gardées par `@PreAuthorize` exigent un **vrai compte** : elles
   répondent 403 tant que personne n'est connecté avec la bonne permission ;
@@ -55,7 +55,7 @@ cloisonnement par propriétaire.
 
 > **Écrivez comme si les deux étaient actifs.** Envoyez le `Bearer` dès maintenant, masquez
 > les actions selon les autorités, et gérez les 403. Le durcissement est planifié et ne doit
-> pas vous prendre au dépourvu — il tient en trois lignes de configuration, décrites au §7.
+> pas vous prendre au dépourvu, il tient en trois lignes de configuration, décrites au §7.
 
 ---
 
@@ -78,7 +78,7 @@ Content-Type: application/json
 
 → **201**, crée un compte au rôle `ADMIN` et l'active.
 
-**Cette route est volontairement sans autorisation** — et c'est la seule du système. Exiger
+**Cette route est volontairement sans autorisation** : et c'est la seule du système. Exiger
 une permission pour créer le compte qui les délivre serait un cercle sans issue.
 
 Ce qui rend cette ouverture acceptable : **elle refuse de s'exécuter une seconde fois.**
@@ -107,10 +107,10 @@ Ensuite, tout passe par `POST /admin/users` (§5), authentifié et gardé.
 | Rôle | Pour qui | Ce qu'il peut |
 |---|---|---|
 | **`SUPER_ADMIN`** | un seul compte technique | **tout**, sans vérification de permission. Seul rôle capable d'atteindre une route non cartographiée |
-| **`ADMIN`** | administrateur de la plateforme | tout, mais par les permissions — donc traçable et réductible |
+| **`ADMIN`** | administrateur de la plateforme | tout, mais par les permissions, donc traçable et réductible |
 | **`AGRONOME`** | expert métier | pilote la base de connaissance, suit les diagnostics. **Aucun droit système** |
 | **`TECHNICIEN`** | responsable du parc | boîtiers, capteurs, relevés. **Ni agronomie, ni économie** |
-| **`EXPLOITANT`** | l'agriculteur — **rôle par défaut** | tout le métier sur **ses** parcelles |
+| **`EXPLOITANT`** | l'agriculteur, **rôle par défaut** | tout le métier sur **ses** parcelles |
 
 > **Renommages.** `STAFF` et `USER`, hérités d'un ancien projet, sont devenus `AGRONOME` et
 > `EXPLOITANT`. Si votre code porte encore les anciens noms, ils ne correspondent plus à rien
@@ -162,7 +162,7 @@ Format **`MODULE:ACTION`**. Actions dérivées du verbe HTTP : `GET`→`READ`, `
 **Trois choix qui méritent une explication** :
 
 - **L'`AGRONOME` peut supprimer une règle de connaissance, mais pas une parcelle.** Il est
-  l'expert des seuils — c'est son métier — et n'a pas à disposer du patrimoine foncier.
+  l'expert des seuils, c'est son métier, et n'a pas à disposer du patrimoine foncier.
 - **L'`EXPLOITANT` lit la base de connaissance sans pouvoir la modifier.** Un seuil engage
   **toutes** les exploitations, pas seulement la sienne.
 - **Le `TECHNICIEN` ne voit ni diagnostic ni récolte.** Réparer une sonde ne demande pas de
@@ -179,19 +179,19 @@ Format **`MODULE:ACTION`**. Actions dérivées du verbe HTTP : `GET`→`READ`, `
 | `/admin/notifications` | `SYSTEM:NOTIFICATIONS` |
 | `/admin/cooperatives`, `/admin/farms` | `ORGANIZATION:{action}` |
 | `/plots`, `/crops` | `FARM:{action}` |
-| 🆕 `/crops/{id}/calendar` | `FARM:READ` — couvert par le préfixe, aucune règle spécifique |
-| **`/plots/{id}/economics`** | **`HARVEST:READ`** — ce sont des marges, pas des parcelles |
+| 🆕 `/crops/{id}/calendar` | `FARM:READ` : couvert par le préfixe, aucune règle spécifique |
+| **`/plots/{id}/economics`** | **`HARVEST:READ`** : ce sont des marges, pas des parcelles |
 | `/devices`, `/sensors`, `/readings`, `/observations` | `IOT:{action}` |
 | `/diagnosis` | `DIAGNOSIS:{action}` |
-| 🆕 `/diagnosis/{id}/replay` | `DIAGNOSIS:READ` — c'est un `GET`, couvert par le préfixe |
+| 🆕 `/diagnosis/{id}/replay` | `DIAGNOSIS:READ` : c'est un `GET`, couvert par le préfixe |
 | `/alerts`, `/recommendations` | `DIAGNOSIS:READ` en `GET`, `DIAGNOSIS:UPDATE` sinon |
 | `/knowledge/**` | `KNOWLEDGE:{action}` |
 | `/interventions` | `INTERVENTION:{action}` |
 | `/harvests` | `HARVEST:{action}` |
 | `/overview` | `OVERVIEW:READ` |
 | **`/overview/economics`** | **`HARVEST:READ`** |
-| `/ingest/**` | **aucune** — clé `X-Device-Key`, pas de jeton |
-| `/auth/me`, `/auth/logout`, `/notifications/preferences` | **aucune** — tout compte authentifié |
+| `/ingest/**` | **aucune** : clé `X-Device-Key`, pas de jeton |
+| `/auth/me`, `/auth/logout`, `/notifications/preferences` | **aucune** : tout compte authentifié |
 
 > **Acquitter une alerte est un `UPDATE`, pas un `CREATE`.** `PATCH /alerts/{id}/acknowledge`
 > exige `DIAGNOSIS:UPDATE`. Seul le lancement d'un diagnostic crée quelque chose.
@@ -237,7 +237,7 @@ const can = (p: string) =>
 > **N'oubliez pas le `SUPER_ADMIN`** : il passe **sans porter** les permissions au niveau du
 > serveur. Si votre `can()` ne teste que le `Set`, son interface serait vide alors qu'il a tous
 > les droits. (La V24 lui sème néanmoins toutes les permissions, précisément pour que
-> l'affichage reste juste — mais ne comptez pas dessus.)
+> l'affichage reste juste, mais ne comptez pas dessus.)
 
 ### 5.2 Masquer, ne pas laisser échouer
 
@@ -246,7 +246,7 @@ const can = (p: string) =>
 {can('HARVEST:READ')     && <Tab label="Économie" />}
 ```
 
-**Masquer n'est pas sécuriser** — le serveur refuse de toute façon. Mais laisser un bouton qui
+**Masquer n'est pas sécuriser** : le serveur refuse de toute façon. Mais laisser un bouton qui
 répond 403 apprend à l'utilisateur que l'application est cassée.
 
 **Ce qu'il faut masquer en priorité**, parce que le refus y est le plus déroutant :
@@ -259,23 +259,23 @@ répond 403 apprend à l'utilisateur que l'application est cassée.
 | Suppression d'une parcelle | `FARM:DELETE` |
 | Retrait d'un boîtier | `IOT:DELETE` |
 | Gestion des exploitations | `ORGANIZATION:CREATE` |
-| 🆕 **Rejeu de diagnostic** (`/diagnosis/{id}/replay`) | `KNOWLEDGE:UPDATE` — voir la note ci-dessous |
+| 🆕 **Rejeu de diagnostic** (`/diagnosis/{id}/replay`) | `KNOWLEDGE:UPDATE` : voir la note ci-dessous |
 
 > ### 🆕 Le rejeu : masquez sur `KNOWLEDGE:UPDATE`, pas sur `DIAGNOSIS:READ`
 >
-> **Le serveur n'exige que `DIAGNOSIS:READ`** — c'est un `GET` sous `/diagnosis`, et
+> **Le serveur n'exige que `DIAGNOSIS:READ`** : c'est un `GET` sous `/diagnosis`, et
 > la route ne divulgue rien de plus que `/diagnosis/{id}`. Ce niveau est correct côté
 > serveur : refuser la lecture d'un rejeu à qui peut déjà lire le diagnostic n'aurait
 > aucun sens.
 >
 > **Mais l'écran ne s'adresse pas au même public.** Le rejeu répond à « qu'aurait dit
-> le système si ce seuil avait été à 32 % ? » — une question d'agronome qui règle la
+> le système si ce seuil avait été à 32 % ? », une question d'agronome qui règle la
 > base de connaissance, pas d'exploitant qui suit sa parcelle. Un `EXPLOITANT` porte
 > `DIAGNOSIS:READ` et pourrait donc l'appeler ; lui montrer le bouton l'inviterait à
 > un outil qu'il n'a aucune raison d'utiliser, et dont la lecture demande de savoir ce
 > qu'est un seuil agronomique.
 >
-> **Masquez donc sur `KNOWLEDGE:UPDATE`** — la permission de ceux qui *modifient* les
+> **Masquez donc sur `KNOWLEDGE:UPDATE`** : la permission de ceux qui *modifient* les
 > seuils, donc les seuls que l'écart intéresse. Placez-le près de `/knowledge/rules`
 > et de `/recommendations/uptake`, pas dans le détail d'une parcelle.
 >
@@ -285,7 +285,7 @@ répond 403 apprend à l'utilisateur que l'application est cassée.
 ### 5.3 Toujours gérer le 403
 
 Un droit peut être retiré entre le chargement de la page et l'action. Sur **403** :
-n'insistez pas, ne réessayez pas — rechargez les droits et informez.
+n'insistez pas, ne réessayez pas, rechargez les droits et informez.
 
 ```ts
 if (error.status === 403) {
@@ -298,7 +298,7 @@ if (error.status === 403) {
 
 ## 6. Administrer les rôles et permissions
 
-### 6.1 Comptes — `/admin/users` · `SYSTEM:USERS`
+### 6.1 Comptes, `/admin/users` · `SYSTEM:USERS`
 
 Les routes s'adressent par **`userCode`**, pas par identifiant numérique.
 
@@ -327,9 +327,9 @@ Les routes s'adressent par **`userCode`**, pas par identifiant numérique.
 - **`generatePassword: true`** ⇒ la réponse porte `generatedPassword`. **Affichez-le une fois**
   et n'en gardez aucune trace : il n'est plus jamais rendu.
 - **`phone`** est le destinataire des alertes SMS. Sans lui, l'utilisateur est injoignable au
-  champ — un libellé le disant vaut mieux qu'un champ nu.
+  champ, un libellé le disant vaut mieux qu'un champ nu.
 
-### 6.2 Rôles — `/admin/roles` · `SYSTEM:ROLES`
+### 6.2 Rôles, `/admin/roles` · `SYSTEM:ROLES`
 
 Adressés par **`name`** : `POST`, `PUT /{name}`, `GET /{name}`, `GET`,
 `GET /search/by-name?query=`, `PATCH /{name}/activate|deactivate`, `DELETE /{name}`.
@@ -337,9 +337,9 @@ Adressés par **`name`** : `POST`, `PUT /{name}`, `GET /{name}`, `GET`,
 > ⚠️ **Les cinq rôles semés portent `isSystemRole: true`.** Grisez leur suppression : les
 > désactiver ou les effacer briserait l'amorçage et le rôle par défaut.
 
-### 6.3 Permissions — `/admin/permissions` · `SYSTEM:PERMISSIONS`
+### 6.3 Permissions, `/admin/permissions` · `SYSTEM:PERMISSIONS`
 
-Mêmes formes. Les 36 permissions semées portent `isSystemPermission: true` — même
+Mêmes formes. Les 36 permissions semées portent `isSystemPermission: true` : même
 recommandation.
 
 > **Créer une permission depuis l'interface est presque toujours une erreur.** Le vocabulaire
@@ -359,10 +359,10 @@ recommandation.
 | DELETE | `/admin/roles/{roleId}/permissions` | `SYSTEM:PERMISSIONS` |
 
 **`PATCH /permissions` remplace l'ensemble**, il n'ajoute pas. Envoyez la liste complète.
-`permission-names` accepte les libellés `MODULE:ACTION` plutôt que les identifiants — plus
+`permission-names` accepte les libellés `MODULE:ACTION` plutôt que les identifiants, plus
 lisible dans une interface à cases à cocher.
 
-### 6.5 Appartenances aux exploitations — `/admin/farms/{id}/members`
+### 6.5 Appartenances aux exploitations, `/admin/farms/{id}/members`
 
 C'est le **second** mécanisme (§0). `POST` crée **ou met à jour** :
 
@@ -392,7 +392,7 @@ La réponse énumère les domaines ouverts :
 | `OUVRIER` | ✅ | ❌ | ✅ |
 | `TECHNICIEN` | ❌ | ❌ | ✅ |
 
-**Le propriétaire direct d'une parcelle voit tout, quoi qu'il arrive** — même s'il n'est pas
+**Le propriétaire direct d'une parcelle voit tout, quoi qu'il arrive** : même s'il n'est pas
 membre de l'exploitation. Une appartenance **ajoute** un accès, jamais n'en retire.
 Retirer le propriétaire de référence renvoie **400**.
 
@@ -411,7 +411,7 @@ Trois changements côté serveur, et ce qu'ils impliquent pour vous :
 **Ordre recommandé** : `ownership` d'abord (impact le plus faible), puis `auto-admin`, puis le
 `permitAll` en dernier.
 
-**Avant de retirer le `permitAll`, un compte administrateur doit exister et fonctionner** —
+**Avant de retirer le `permitAll`, un compte administrateur doit exister et fonctionner** -
 sinon plus personne n'entre.
 
 ### Ce qui changera pour vos écrans
@@ -420,7 +420,7 @@ sinon plus personne n'entre.
   test le refléteront.
 - `/plots/{id}/economics` répondra **403** à un `TECHNICIEN` : masquez l'onglet.
 - `/overview/economics` **écartera silencieusement** les parcelles interdites : la liste peut
-  être plus courte qu'ailleurs — prévoyez une mention plutôt qu'un décompte trompeur.
+  être plus courte qu'ailleurs, prévoyez une mention plutôt qu'un décompte trompeur.
 
 ---
 
@@ -428,7 +428,7 @@ sinon plus personne n'entre.
 
 1. **`SUPER_ADMIN` passe sans permission** au niveau du serveur. Testez le rôle en plus du
    `Set` de permissions.
-2. **`STAFF` et `USER` n'existent plus** — `AGRONOME` et `EXPLOITANT` les remplacent.
+2. **`STAFF` et `USER` n'existent plus** : `AGRONOME` et `EXPLOITANT` les remplacent.
 3. **`/plots/{id}/economics` relève de `HARVEST:READ`, pas de `FARM:READ`.** C'est un onglet à
    masquer séparément.
 4. **Deux mécanismes, deux refus.** Un 403 peut venir d'une permission manquante (rôle de
@@ -436,7 +436,7 @@ sinon plus personne n'entre.
    explicite : « votre rôle sur cette exploitation (technicien) ne donne pas accès à ces
    données ».
 5. **Une route non cartographiée est refusée**, pas ouverte. Si une route neuve répond 403 pour
-   tout le monde sauf `SUPER_ADMIN`, c'est côté serveur qu'il manque une ligne — signalez-le
+   tout le monde sauf `SUPER_ADMIN`, c'est côté serveur qu'il manque une ligne, signalez-le
    plutôt que de contourner.
 6. **`bootstrap-admin` ne fonctionne qu'une fois.** Un 409 sur cette route n'est pas une panne :
    c'est le garde-fou qui joue son rôle.

@@ -4,7 +4,7 @@ package com.sni.bilanga.enums;
  * Nature d'une alerte, qui détermine à qui elle s'adresse.
  *
  * <p>Les deux catégories n'appellent ni le même interlocuteur ni le même délai.
- * Les mêler dans une seule liste conduit chacun à filtrer celles de l'autre —
+ * Les mêler dans une seule liste conduit chacun à filtrer celles de l'autre -
  * et, à force, à ne plus lire les siennes non plus.
  */
 public enum AlertCategory {

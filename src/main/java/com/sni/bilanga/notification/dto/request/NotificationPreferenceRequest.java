@@ -34,18 +34,18 @@ public class NotificationPreferenceRequest {
      *
      * <p><strong>Ce champ existait et n'était lu par personne.</strong> La colonne
      * est là depuis la V18 ; le message était composé en français quelle qu'en soit
-     * la valeur. L'utilisateur pouvait la régler et constater que rien ne changeait —
+     * la valeur. L'utilisateur pouvait la régler et constater que rien ne changeait -
      * le pire des cas, puisqu'il en concluait que le réglage était décoratif plutôt
      * qu'à un défaut.
      *
      * <p><strong>Ce qui est traduit</strong> : l'urgence, la parcelle, l'appel à
-     * agir — ce qui décide de l'action et ce qu'on lit en premier sur un téléphone
+     * agir, ce qui décide de l'action et ce qu'on lit en premier sur un téléphone
      * simple. <strong>Ce qui ne l'est pas</strong> : le constat agronomique produit
      * par les moteurs, qui reste en français, et le message le dit explicitement.
      * Traduire une prose composée à la volée exigerait de traduire chaque règle de
      * la base de connaissance à trois exemplaires, et une traduction qui dérive
      * donnerait un conseil <em>faux</em> dans la langue que la personne comprend le
-     * mieux — donc celui qu'elle suivrait.
+     * mieux, donc celui qu'elle suivrait.
      *
      * <p>Insensible à la casse et aux formes régionales ({@code fr-CG} vaut
      * {@code fr}). Une valeur inconnue retombe sur le français sans échouer :

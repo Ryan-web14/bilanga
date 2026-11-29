@@ -7,7 +7,7 @@ package com.sni.bilanga.enums;
  * <p><strong>Pourquoi une confiance, et non un simple booléen.</strong> Le
  * rapprochement est une <em>inférence</em> : rien, dans les données, ne dit qu'une
  * fertilisation du 14 mai est celle qui était prévue le 12. On le suppose parce que
- * c'est la lecture la plus économique — et il faut que l'exploitant puisse voir la
+ * c'est la lecture la plus économique, et il faut que l'exploitant puisse voir la
  * différence entre « c'est certainement celle-là » et « c'est probablement celle-là ».
  *
  * <p>Miroir exact de {@code chk_planned_op_confidence} (V29).
@@ -60,7 +60,7 @@ public enum MatchConfidence {
 
     /**
      * Confiance déduite d'un écart en jours, ou {@code null} au-delà de toute
-     * tolérance — auquel cas il n'y a pas de rapprochement du tout.
+     * tolérance, auquel cas il n'y a pas de rapprochement du tout.
      */
     public static MatchConfidence forGap(long days) {
         long gap = Math.abs(days);

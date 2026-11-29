@@ -30,7 +30,7 @@ import static org.mockito.ArgumentMatchers.anyString;
  * n'y avait rien) ; la réserve mentionne l'absence de diagnostic <em>exactement</em>
  * quand il n'y en a pas ; et une mesure absente est omise, jamais rendue à zéro.
  */
-@DisplayName("PointInTimeAssembler — trois solidités inégales, dites comme telles")
+@DisplayName("PointInTimeAssembler, trois solidités inégales, dites comme telles")
 class PointInTimeAssemblerTest {
 
     private KnowledgeService knowledgeService;
@@ -127,7 +127,7 @@ class PointInTimeAssemblerTest {
 
         /**
          * <strong>Le piège de conception.</strong> Sans conclusion d'époque, rendre une
-         * liste d'écarts vide se lirait « rien n'a changé » — alors qu'il n'y avait
+         * liste d'écarts vide se lirait « rien n'a changé », alors qu'il n'y avait
          * rien à changer. La réserve doit le dire explicitement.
          */
         @Test

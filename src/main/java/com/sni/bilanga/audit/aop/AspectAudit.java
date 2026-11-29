@@ -63,9 +63,9 @@ public class AspectAudit {
             // ⚠️ Les métadonnées sont RELUES ici, et pas seulement au-dessus.
             //
             // Le défaut corrigé : la carte était figée AVANT pjp.proceed(), si bien
-            // que tout AuditContext.putMeta appelé par la méthode auditée — c'est-à-
+            // que tout AuditContext.putMeta appelé par la méthode auditée, c'est-à-
             // dire par le contrôleur lui-même, le seul endroit qui connaisse
-            // l'objet concerné — était perdu. Les hooks d'enrichissement étaient
+            // l'objet concerné, était perdu. Les hooks d'enrichissement étaient
             // câblés, appelables, et sans effet : ce qu'on y écrivait n'arrivait
             // jamais en base.
             //
@@ -97,7 +97,7 @@ public class AspectAudit {
         }finally {
             // Impératif : le ThreadLocal survit à la requête sur un fil réutilisé
             // du pool servlet. Sans ce nettoyage, les métadonnées d'une opération
-            // se retrouveraient attachées à la suivante — un audit qui attribue
+            // se retrouveraient attachées à la suivante, un audit qui attribue
             // un changement au mauvais objet est pire qu'un audit vide.
             AuditContext.clear();
         }

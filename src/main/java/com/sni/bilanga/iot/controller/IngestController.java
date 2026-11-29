@@ -77,8 +77,8 @@ public class IngestController {
      * Sonde de disponibilité, utile au boîtier avant d'émettre.
      *
      * Renvoie désormais un objet plutôt que la chaîne « UP » : le boîtier peut
-     * caler son horloge sur {@code serverTime} — sans quoi il ne peut pas
-     * horodater les relevés qu'il tamponne hors ligne — et savoir si la clé est
+     * caler son horloge sur {@code serverTime}, sans quoi il ne peut pas
+     * horodater les relevés qu'il tamponne hors ligne, et savoir si la clé est
      * configurée avant de tenter un envoi qui échouerait.
      */
     @GetMapping("/health")
@@ -89,8 +89,8 @@ public class IngestController {
         body.put("status", "UP");
         body.put("serverTime", Instant.now().toString());
 
-        // Un boîtier qui se signale sans avoir de mesure à déposer — sondes
-        // débranchées, cycle de veille — reste vivant. Le consigner évite de le
+        // Un boîtier qui se signale sans avoir de mesure à déposer, sondes
+        // débranchées, cycle de veille, reste vivant. Le consigner évite de le
         // compter parmi les muets et d'envoyer quelqu'un chercher une panne de
         // communication inexistante.
         if (technicalId != null && !technicalId.isBlank()) {

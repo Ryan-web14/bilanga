@@ -17,7 +17,7 @@ import java.util.Map;
  * aucune entrée.
  *
  * <p>Ce n'était pas le cas avant : le service écrasait inconditionnellement les champs
- * omis, si bien qu'un {@code PUT} partiel effaçait la surface plantée sans le dire — et
+ * omis, si bien qu'un {@code PUT} partiel effaçait la surface plantée sans le dire, et
  * rendait le bilan économique incomparable des semaines plus tard. Corrigé.
  */
 @AllArgsConstructor
@@ -42,7 +42,7 @@ public class CropJournalEntry {
      *
      * <p>Faux sur {@code STADE_RECALCULE} : c'est le temps qui passe, pas quelqu'un qui
      * agit. Les afficher au même rang ferait porter à un utilisateur des changements qui
-     * ne sont pas les siens — et noierait les vraies modifications sous les recalculs.
+     * ne sont pas les siens, et noierait les vraies modifications sous les recalculs.
      */
     private Boolean humanAction;
 
@@ -50,7 +50,7 @@ public class CropJournalEntry {
      * Ce qui a changé : {@code { champ: { before, after } }}.
      *
      * <p>Sur une {@code CREATION} et un {@code CLONAGE}, {@code before} vaut
-     * systématiquement {@code null} — c'est l'état initial, exprimé sous la même forme
+     * systématiquement {@code null}, c'est l'état initial, exprimé sous la même forme
      * qu'un diff pour qu'un seul gabarit d'affichage suffise.
      *
      * <p>⚠️ Les identifiants y sont des <strong>chaînes</strong>, comme partout dans
@@ -58,7 +58,7 @@ public class CropJournalEntry {
      */
     private Map<String, Object> changes;
 
-    /** Nombre de champs touchés — pour replier une entrée volumineuse. */
+    /** Nombre de champs touchés, pour replier une entrée volumineuse. */
     private Integer changeCount;
 
     private String reason;

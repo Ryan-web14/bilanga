@@ -1,6 +1,6 @@
-# ARCHITECTURE.md — Contexte technique complet du backend Bilanga
+# ARCHITECTURE.md, Contexte technique complet du backend Bilanga
 
-> Fichier « tout le contexte » référencé par `CLAUDE.md`. Décrit **comment le backend est
+> Fichier « tout le contexte » du backend. Décrit **comment le backend est
 > réellement orchestré** : modules, flux de requêtes, schéma, endpoints, config, et la dette
 > connue. Écrit à partir d'une lecture du code (Spring Boot 4.1, Java 25), pas des anciens
 > documents idéalisés. Source de vérité = code + migrations Flyway.
@@ -9,7 +9,7 @@
 
 ## 0. Avertissement : docs historiques vs réalité
 
-`PROJECT_CONTEXT.md` (racine) et l'ancien `CLAUDE.md` décrivaient une cible. Écarts majeurs
+Les premiers documents de conception décrivaient une cible. Écarts majeurs
 constatés dans le code :
 
 | Ancien doc affirmait | Réalité |
@@ -84,7 +84,7 @@ plus une **corroboration** (croise la maladie prédite avec les conditions mesur
 
 ---
 
-## 2. Domaine `farm` — parcelles & cultures
+## 2. Domaine `farm` : parcelles & cultures
 
 - **`Plot`** (`plots`) : appartient à un `Users`, `name`, `location`, `soilType` (String :
   ARGILEUX|LIMONEUX|SABLEUX), `area` (ha), `status`. Contrat clé : `PlotService.require(id)`.
@@ -96,17 +96,17 @@ plus une **corroboration** (croise la maladie prédite avec les conditions mesur
 - Endpoints : `POST|PUT|GET|DELETE /plots` (`GET /plots?userId=`),
   `POST|PUT|GET|DELETE /crops` (`GET /crops?plotId=`).
 
-## 3. Domaine `iot` — devices, capteurs, ingestion
+## 3. Domaine `iot` : devices, capteurs, ingestion
 
 - **`IotDevice`** (`iot_devices`) : `technicalId` unique (identité matérielle), rattaché à un
   plot. Un boîtier déplacé n'a rien à reprogrammer (la lecture suit le plot du device).
-- **`SensorReading`** (`sensor_readings`) : **relevé multi-métrique complet à l'instant t** —
+- **`SensorReading`** (`sensor_readings`) : **relevé multi-métrique complet à l'instant t** -
   `temperature, humiditeSol, humiditeAir, ph, azote, phosphore, potassium, luminosite,
   quality, anomalyDetected, recordedAt`. C'est l'entrée du modèle tabulaire et des moteurs.
 - `Sensor`, `Observation` : CRUD standard. Mapper partagé `iot/service/support/IotMapper`.
 - **Ingestion** (le point sensible) :
   - `IngestController` `/sni/api/v1/ingest` : `POST /readings` (header `X-Device-Key`),
-    `GET /health` (liveness du boîtier). Auth par **clé device partagée** (pas de JWT —
+    `GET /health` (liveness du boîtier). Auth par **clé device partagée** (pas de JWT -
     un microcontrôleur ne gère pas de cycle de vie de token). Clé attendue :
     `bilanga.ingest.device-key`. `requireValidKey` : 503 si non configurée côté serveur,
     401 si absente/mauvaise, comparaison **temps-constant** anti-timing.
@@ -115,7 +115,7 @@ plus une **corroboration** (croise la maladie prédite avec les conditions mesur
 - Autres endpoints : `/devices` (CRUD, `GET /devices/technical/{technicalId}`, `?plotId=`),
   `/sensors` (`?deviceId=`), `/readings` (`?plotId=`), `/observations` (`?plotId=`).
 
-## 4. Domaine `diagnosis` — orchestration IA, recommandations, alertes
+## 4. Domaine `diagnosis` : orchestration IA, recommandations, alertes
 
 ### 4.1 Client du microservice IA (`diagnosis/client/`)
 - **Fait main sur le JDK `java.net.http.HttpClient`** (HTTP/1.1) + Jackson. Pas de Feign/
@@ -148,7 +148,7 @@ FAIBLE ; fiable si ≥ low. **Corroboration** (image) : croise la maladie avec `
 `raiseIfNeeded` : **seuls les diagnostics fiables** lèvent une alerte, et il faut ≥1 reco
 `HAUTE`. Déduplication par **signature `source:cropName:result`** (une alerte porte sur une
 *situation*, pas un relevé). Niveau `CRITICAL` si ≥2 recos urgentes, sinon `HIGH`.
-`acknowledge/resolve/findOpen/findByPlot` existent **mais aucun `AlertController`** — les
+`acknowledge/resolve/findOpen/findByPlot` existent **mais aucun `AlertController`** : les
 alertes ne sortent que par `overview`.
 
 ### 4.4 Entités & endpoints
@@ -159,39 +159,39 @@ alertes ne sortent que par `overview`.
   `POST /image/predict` (multipart), `POST /sensor/predict` (params) ; `GET /{id}` ;
   `GET /diagnosis?plotId=&limit=20`.
 
-## 5. Domaine `knowledge` — moteur agronomique déterministe
+## 5. Domaine `knowledge` : moteur agronomique déterministe
 
 Couche « experte » explicable, complémentaire des modèles statistiques. `KnowledgeServiceImpl`
 est la façade dont dépend `diagnosis`. Les règles supportent le wildcard `'*'` (crop-agnostique).
 Cinq moteurs dans `knowledge/service/support` :
 
-1. **`RiskEngine`** (cœur du score de risque) — part des **mesures seules** pour estimer, par
+1. **`RiskEngine`** (cœur du score de risque), part des **mesures seules** pour estimer, par
    maladie, la fraction de conditions d'apparition réunies (alerte précoce, indépendante du
    modèle vision). **Score = poids satisfait / poids total** sur les `DiseaseRiskCondition`
    (`operator` ∈ `> < >= <= == BETWEEN`, `weight`, `measureField`). Conditions à mesure
    manquante = ignorées. Niveau : ≥0.85 ELEVE, ≥0.60 MODERE, sinon FAIBLE.
-2. **`AgronomicEngine`** — compare chaque mesure aux plages de `CropRequirement` (affinées par
+2. **`AgronomicEngine`** : compare chaque mesure aux plages de `CropRequirement` (affinées par
    stade via `CropStageRequirement`/`CropRequirementResolver`). Sévérité =
    `(écart/amplitude)·(1−tolérance)` clampée 0–1. Calcule aussi VPD (déficit de pression de
    vapeur) et déséquilibre NPK (`DerivedIndicators`). Priorité selon sévérité.
-3. **`TrendAnalyzer`** — anticipatif : régression **moindres carrés** (pente/heure) sur une
+3. **`TrendAnalyzer`** : anticipatif : régression **moindres carrés** (pente/heure) sur une
    fenêtre récente (hum sol/air, temp, pH) et projette le franchissement du seuil
    (horizon 12 h). Ignore les mesures déjà hors plage (c'est le rôle de l'agronomic).
-4. **`CorrelationEngine`** — chaîne image : filtre `CorrelationRule` par la valeur mesurée
+4. **`CorrelationEngine`** : chaîne image : filtre `CorrelationRule` par la valeur mesurée
    (catégorie `MALADIE_FOLIAIRE`).
-5. **`ConflictArbitrator`** — réconcilie les conseils contradictoires (ex. « baisser
+5. **`ConflictArbitrator`** : réconcilie les conseils contradictoires (ex. « baisser
    l'humidité » vs « irriguer ») : quand `categoryA` et `categoryB` coexistent, **ajoute**
    (ne retire jamais) une synthèse `ARBITRAGE` depuis `RecommendationArbitration`.
 
-6. **`WeatherEngine`** *(V20)* — sixième moteur, le seul qui regarde **devant** à partir
+6. **`WeatherEngine`** *(V20)*, sixième moteur, le seul qui regarde **devant** à partir
    d'une source externe (`TrendAnalyzer` extrapole les mesures internes, sans rien savoir du
    ciel). Trois règles : différer l'irrigation si la pluie cumulée annoncée dépasse
    `rain-threshold-mm` ; refuser un traitement si une averse tombe sous
    `treatment-rain-window-hours` (produit lessivé) ; alerte préventive si l'humidité annoncée
    dépasse `high-humidity-threshold` sur ≥12 h. **Rend une liste vide** si la météo est
-   désactivée, si la parcelle n'a pas de coordonnées ou si Open-Meteo ne répond pas — le
+   désactivée, si la parcelle n'a pas de coordonnées ou si Open-Meteo ne répond pas, le
    système reste utilisable sans météo, comme sans microservice d'inférence.
-7. **`IrrigationAdapter`** *(V16)* — dernière étape avant le tri : sur une parcelle
+7. **`IrrigationAdapter`** *(V16)*, dernière étape avant le tri : sur une parcelle
    `PLUVIAL`, un conseil `STRESS_HYDRIQUE` demandant d'irriguer est **reformulé** (paillage,
    ombrage, binage) et non supprimé. Le constat reste vrai ; seule la réponse change.
    La traçabilité (`measureField`/`observedValue`/`thresholdValue`) est conservée intacte.
@@ -202,7 +202,7 @@ Tables knowledge : `crop_requirement`, `crop_stage_requirement`, `knowledge_rule
 (`/sni/api/v1/knowledge/crop-requirements` + `/stages`) est exposé ; les autres services
 knowledge sont internes.
 
-## 6. Domaine `overview` — dashboards
+## 6. Domaine `overview` : dashboards
 
 `OverviewServiceImpl` (lecture seule, ne possède pas d'entité) compose farm+iot+diagnosis+
 knowledge. `forPlot(id)` → `PlotOverview` (crop actif, devices + batterie mini + statut
@@ -226,7 +226,7 @@ sinon NORMAL. Endpoints : `GET /overview/plots`, `GET /overview/plots/{plotId}`.
   maison sous `exception/customs/` (toutes `extends BaseException`, portent un `errorCode`) ;
   vocabulaire dans `utils/error/ErrorCode`.
 
-### 7.2 IDs — Snowflake + sérialisation string
+### 7.2 IDs, Snowflake + sérialisation string
 - `GeneratorOfId` (Hibernate `IdentifierGenerator`) : 64 bits = timestamp + 10 bits machine +
   12 bits séquence, epoch custom. Machine id = hash de `user.name` mod 1024. **Émet des
   `System.out.println` à chaque génération** (à nettoyer). Branché par `@IdGeneration`
@@ -234,11 +234,11 @@ sinon NORMAL. Endpoints : `GET /overview/plots`, `GET /overview/plots/{plotId}`.
 - `JacksonConfig` sérialise **tous les `Long`/`long` en String** (`ToStringSerializer`) pour
   protéger les IDs Snowflake à 19 chiffres du safe-integer JS (au-delà, arrondi silencieux →
   404 fantômes). ✅ Corrigé le 2026-07-28 : le bean déclare désormais un module **Jackson 3**
-  (`tools.jackson.databind.module.SimpleModule`) — Spring Boot 4 sérialise le web avec Jackson 3,
+  (`tools.jackson.databind.module.SimpleModule`), Spring Boot 4 sérialise le web avec Jackson 3,
   et `JacksonAutoConfiguration` auto-détecte les beans `JacksonModule` et les applique au
   `JsonMapper` HTTP. Vérifié : `"id":"1"` en réponse. Auparavant le bean était un module Jackson 2
   (`com.fasterxml`), ignoré par le mapper Jackson 3, d'où des IDs en nombres. ⚠️ Portée **globale** :
-  tout `Long` sort en chaîne (IDs mais aussi `PageInfo.totalElements`) — point de contrat frontend.
+  tout `Long` sort en chaîne (IDs mais aussi `PageInfo.totalElements`), point de contrat frontend.
   Seule exception non vérifiable : `Users.id` (primitif `long`), car `/admin/users` a un 500 propre.
 - `GeneratorOfVerificationCode` : codes numériques `SecureRandom` (flux OTT/vérif).
 
@@ -275,9 +275,9 @@ sinon NORMAL. Endpoints : `GET /overview/plots`, `GET /overview/plots/{plotId}`.
   `TokenHashProperties`).
 
 ### 7.6 Utils
-`ApiPath.V1 = "/sni/api/v1"` ; `ValidationUtils` (regex email/téléphone/NIU — **héritage
+`ApiPath.V1 = "/sni/api/v1"` ; `ValidationUtils` (regex email/téléphone/NIU, **héritage
 fintech Cameroun**) ; `DateTimeUtils` ; `Normalization` + `CodeComposer` (génération de codes
-métier lisibles — héritage fintech) ; `SystemActors.SYSTEM_USER_ID=0L`.
+métier lisibles, héritage fintech) ; `SystemActors.SYSTEM_USER_ID=0L`.
 
 ---
 
@@ -288,7 +288,7 @@ métier lisibles — héritage fintech) ; `SystemActors.SYSTEM_USER_ID=0L`.
   `role_permission` (clés composites). Autorités résolues par `UserPrincipal` :
   `ROLE_<name>` + `permission.name` + `module:action`.
 - **Auth** (`AuthenticationController` `/sni/api/v1/auth`) : `login`, `refresh` (rotation du
-  refresh token, seul le **hash HMAC** est stocké — `TokenHashService`), `ott/request|validate`
+  refresh token, seul le **hash HMAC** est stocké, `TokenHashService`), `ott/request|validate`
   (code 6 chiffres + token de vérification), `password-reset/request|confirm` (token = UUID,
   **hash SHA-256 nu** stocké), `me`, `logout`, `unlock-account(/confirm)`,
   `email/verify/resend`. `PasswordResetFormController` sert un formulaire Thymeleaf (CSRF
@@ -301,7 +301,7 @@ métier lisibles — héritage fintech) ; `SystemActors.SYSTEM_USER_ID=0L`.
   dérivée du path/méthode). Contrôleurs admin : `/admin/users`, `/admin/roles`,
   `/admin/permissions`, `/admin/*/roles|permissions`, `/admin/provisioning`, plus les vues
   audit/idempotency.
-- **⚠️ Faiblesses à durcir** (voir aussi CLAUDE.md §6) : `permitAll("/**")` fourre-tout qui
+- **⚠️ Faiblesses à durcir** : `permitAll("/**")` fourre-tout qui
   court-circuite `AdminApiAuthorizationManager` ; `JWTFilter` **auto-admin** par défaut
   (`admin@bokati.com` sans token) ; CORS `*` ; secret JWT par défaut en dur ; `bootstrap-admin`
   non gardé ; emails OTT/reset commentés (codes renvoyés dans la réponse) ; handlers 401/403
@@ -318,7 +318,7 @@ métier lisibles — héritage fintech) ; `SystemActors.SYSTEM_USER_ID=0L`.
   mappe même des modules `BILLING/PAYMENT/KYC/DOCUMENTS/...` inexistants côté métier.
   → Ne rien documenter ni construire dessus comme si c'était en place.
 - **Aucun async/worker/scheduler réel** (cf. 7.3).
-- **Dérive de config** `@Value` ↔ `application.yaml` (cf. CLAUDE.md §7) → défauts du code.
+- **Dérive de config** `@Value` ↔ `application.yaml` → défauts du code.
 - **`.env` incohérent** : `SPRING_DATASOURCE_URL` (port 5434) ≠ `application.yaml` (55820) ≠
   `compose.yaml` (55820→5432). Deux mots de passe DB différents (`bilanga25` vs `bokati25`).
   Vérifier la config effective avant de lancer.
@@ -336,29 +336,29 @@ Migrations dans `src/main/resources/db/migration/`. Conventions d'ID :
 `@IdGeneration` (Snowflake, fourni par l'app) → `BIGINT` ; `@GeneratedValue(IDENTITY)` →
 `BIGSERIAL` (uniquement `role` et `permission`).
 
-- **V1 — sécurité/audit/idempotency** : `users`, `role`, `permission`, `role_permission`,
+- **V1, sécurité/audit/idempotency** : `users`, `role`, `permission`, `role_permission`,
   `role_user`, `refresh_token`, `password_reset_token`, `one_time_token`, `audit_log`,
   `user_sessions`, `setting_audit_logs`, `idempotency_record`. Extension **`pg_trgm`** +
   fonctions `search_admin_user|role|permission` (recherche floue trigram, appelées en JOIN
   par les repos) + index GIN trigram.
-- **V2 — métier** : `plots`, `crops`, `iot_devices`, `sensors`, `sensor_readings`,
+- **V2, métier** : `plots`, `crops`, `iot_devices`, `sensors`, `sensor_readings`,
   `observations`, `crop_requirement`, `knowledge_rules`, `disease_knowledge`,
   `correlation_rules`, `ai_models`, `diagnostics`, `recommendations`, `alerts`.
-- **V3 — seed** : 3 `ai_models` (EfficientNet manioc 0.64 / tomate 0.98, RandomForest sol
+- **V3, seed** : 3 `ai_models` (EfficientNet manioc 0.64 / tomate 0.98, RandomForest sol
   0.82), `crop_requirement` tomate+manioc, 7 `knowledge_rules`, `disease_knowledge`
   (5 manioc + 6 tomate, codes maladie normalisés), 5 `correlation_rules`.
 - **V4** : `ai_models.crop_name` (manioc/tomate ; le tabulaire reste NULL).
 - **V5** : index FK + composites séries temporelles, dont
   `sensor_readings(plot_id, recorded_at DESC)`, `crops(plot_id, status, planting_date DESC)`,
   `diagnostics(plot_id, diagnosed_at DESC)`.
-- **V6** : `disease_risk_condition` (+ seed tomate/manioc) — moteur de risque.
-- **V7** : `recommendation_arbitration` (+ seed) — synthèses de conflits.
+- **V6** : `disease_risk_condition` (+ seed tomate/manioc), moteur de risque.
+- **V7** : `recommendation_arbitration` (+ seed), synthèses de conflits.
 - **V8** : lifecycle alertes (`signature`, `acknowledged_at`, `resolved_at`, index).
 - **V9** : traçabilité recommandations (`source_rule_id`, `measure_field`, `observed_value`,
   `threshold_value`).
-- **V10** : `crop_stage_requirement` — seuils agronomiques **par stade** (tomate 5 stades,
+- **V10** : `crop_stage_requirement` : seuils agronomiques **par stade** (tomate 5 stades,
   manioc 4). Ne porte que les écarts au `crop_requirement` général.
-- **V16** — champs métier & géolocalisation : `plots` (`latitude`, `longitude`, `altitude`,
+- **V16** : champs métier & géolocalisation : `plots` (`latitude`, `longitude`, `altitude`,
   `irrigation_type`, `plot_code` + séquence `plot_code_seq`), `crops` (`cycle_duration_days`,
   `expected_harvest_date`, `planted_area`, `plant_density`, `seed_lot`), `sensor_readings`
   (`temperature_sol`, `pluviometrie`, `conductivite_electrique`, `signal_strength`),
@@ -366,22 +366,22 @@ Migrations dans `src/main/resources/db/migration/`. Conventions d'ID :
   `alerts` (`assigned_to`, `due_at`), `recommendations` (`estimated_cost`).
   ⚠️ `temperature` **n'est pas renommée** : elle désigne l'air, et le contrat d'API comme la
   feature map ML en dépendent. `temperature_sol` s'ajoute à côté.
-- **V17** — santé des sondes : `iot_devices.sensor_health|_reason|_checked_at`,
+- **V17** : santé des sondes : `iot_devices.sensor_health|_reason|_checked_at`,
   `alerts.category` (AGRONOMIQUE | TECHNIQUE).
-- **V18** — acheminement des notifications : `users.phone`, table
+- **V18** : acheminement des notifications : `users.phone`, table
   `notification_preference`, `notification_outbox.group_key|deferred_until`. L'unicité
   `(alert_id, channel)` de la V15 est **remplacée** par un index simple : le regroupement
   déduplique désormais mieux qu'elle.
-- **V19** — `interventions` (journal des actions au champ ; `recommendation_id` nullable).
-- **V20** — `weather_forecast` (cache par parcelle et échéance) + `chk_recommendations_type`
+- **V19** : `interventions` (journal des actions au champ ; `recommendation_id` nullable).
+- **V20** : `weather_forecast` (cache par parcelle et échéance) + `chk_recommendations_type`
   étendue à `METEO`.
-- **V21** — `harvests` (quantité, qualité, prix unitaire ; `crop_id` **obligatoire**).
-- **V22** — organisation : `cooperatives`, `farms`, `farm_membership` (rôle), `plots.farm_id`.
+- **V21** : `harvests` (quantité, qualité, prix unitaire ; `crop_id` **obligatoire**).
+- **V22** : organisation : `cooperatives`, `farms`, `farm_membership` (rôle), `plots.farm_id`.
   ⚠️ **Purement additive** : `plots.farm_id` et `farms.cooperative_id` sont nullables, une
   parcelle sans exploitation se comporte comme avant, et une appartenance **ajoute** un accès
   sans jamais en retirer au propriétaire direct.
-- **V23** — complément de la V22 : `farms.contact_phone`, séquences `cooperative_code_seq` et
-  `farm_code_seq`, `idx_farms_owner`. Née d'un incident de checksum — la V22 avait été réécrite
+- **V23** : complément de la V22 : `farms.contact_phone`, séquences `cooperative_code_seq` et
+  `farm_code_seq`, `idx_farms_owner`. Née d'un incident de checksum, la V22 avait été réécrite
   après avoir été appliquée. **Tout y est conditionnel** : sans effet sur une base neuve, où la
   V22 crée déjà ces objets. Voir `IMPLEMENTATION_V16_V22.md` §1 bis.
 
@@ -435,7 +435,7 @@ reste sur `/actuator/*` (seuls `/actuator/health` et `/actuator/info` sont permi
 | `ObservationController` | `/observations` | | CRUD scopé par plot |
 | `IngestController` | `/ingest` | clé `X-Device-Key` | `readings`, `health` |
 | `DiagnosisController` | `/diagnosis` | | image/sensor (+ `/predict`), findById, `?plotId=` |
-| `AlertController` | `/alerts` | | GET (`?plotId=&category=&level=&status=&openOnly=`), `PATCH /{id}/acknowledge|resolve|assign` — pas de create/update (alertes levées par le moteur) |
+| `AlertController` | `/alerts` | | GET (`?plotId=&category=&level=&status=&openOnly=`), `PATCH /{id}/acknowledge|resolve|assign` : pas de create/update (alertes levées par le moteur) |
 | `OverviewController` | `/overview` | | `plots`, `plots/{plotId}`, `farm`, `economics` (comparaison entre parcelles) |
 | `CooperativeController` | `/admin/cooperatives` | admin | CRUD ; archivage, jamais suppression |
 | `FarmController` | `/admin/farms` | admin | CRUD exploitations (`?cooperativeId=&ownerId=`) + `GET|POST /{id}/members`, `DELETE /{id}/members/{userId}` |
@@ -454,7 +454,7 @@ manquait. Nouveaux contrôleurs, minces (aucun nouveau service/DTO/mapper) :
 
 | Route | Contrôleur | Service délégué |
 |---|---|---|
-| `/alerts` (GET liste ouverte ou `?plotId=&openOnly=`, `PATCH /{id}/acknowledge`, `PATCH /{id}/resolve`) | `AlertController` (diagnosis) | `AlertService` — lecture + cycle de vie seulement (les alertes sont **levées par le moteur**, pas créées par API) |
+| `/alerts` (GET liste ouverte ou `?plotId=&openOnly=`, `PATCH /{id}/acknowledge`, `PATCH /{id}/resolve`) | `AlertController` (diagnosis) | `AlertService` : lecture + cycle de vie seulement (les alertes sont **levées par le moteur**, pas créées par API) |
 | `/knowledge/diseases` (+ `/conditions`) CRUD | `DiseaseKnowledgeController` | `DiseaseKnowledgeService` |
 | `/knowledge/rules`, `/correlations`, `/arbitrations` CRUD | `DecisionRuleController` | `DecisionRuleService` |
 
@@ -469,7 +469,7 @@ manquait. Nouveaux contrôleurs, minces (aucun nouveau service/DTO/mapper) :
 1. **Avant d'écrire un contrôleur/service, ouvrir un équivalent existant et copier ses
    conventions** (enveloppe `ApiResponse`, scoping par `plotId`/user, pagination, gestion
    d'erreurs). `ObservationController` (+ son service/DTO) est un bon modèle « CRUD scopé par
-   parcelle » — notamment pour livrer le futur `AlertController` (une `Alert` ressemble à une
+   parcelle », notamment pour livrer le futur `AlertController` (une `Alert` ressemble à une
    `Observation` : rattachée à un plot, avec FK nullables vers `reading` et `diagnostic`).
 2. **Un 404 avec `errorCode: "ENDPOINT_NOT_FOUND"`** (message « The requested endpoint does
    not exist. ») = **route non implémentée**, pas un bug de sécurité ni de base. C'est le

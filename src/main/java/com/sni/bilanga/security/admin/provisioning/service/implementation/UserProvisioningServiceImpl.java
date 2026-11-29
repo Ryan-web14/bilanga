@@ -37,7 +37,7 @@ public class UserProvisioningServiceImpl implements UserProvisioningService {
      * <p><strong>Pourquoi cette route n'est pas gardée par une permission.</strong>
      * Au premier démarrage, aucun compte n'existe : exiger une autorisation pour
      * créer le compte qui les délivre serait un cercle sans issue. C'est le
-     * problème classique de l'amorçage, et il n'a que deux solutions — un compte
+     * problème classique de l'amorçage, et il n'a que deux solutions, un compte
      * semé par migration, ou une route qui s'auto-condamne.
      *
      * <p><strong>Pourquoi la seconde a été retenue.</strong> Un compte semé par
@@ -48,7 +48,7 @@ public class UserProvisioningServiceImpl implements UserProvisioningService {
      *
      * <p><strong>Le garde-fou était commenté.</strong> N'importe qui pouvait donc
      * créer autant d'administrateurs globaux qu'il le souhaitait, indéfiniment,
-     * sans authentification — la route n'en exige aucune. Il est rétabli ici :
+     * sans authentification, la route n'en exige aucune. Il est rétabli ici :
      * c'est ce qui rend l'absence d'autorisation acceptable.
      *
      * @throws ConflictException si un administrateur existe déjà
@@ -74,7 +74,7 @@ public class UserProvisioningServiceImpl implements UserProvisioningService {
      *
      * <p>Conservée pour l'amorçage : elle évite d'avoir à composer un
      * {@code POST /admin/users} complet juste après le premier administrateur.
-     * Pour tout le reste — choisir le rôle, l'auditer, le rejouer sans risque —
+     * Pour tout le reste, choisir le rôle, l'auditer, le rejouer sans risque -
      * {@code POST /admin/users} est la route à employer.
      */
     @Override

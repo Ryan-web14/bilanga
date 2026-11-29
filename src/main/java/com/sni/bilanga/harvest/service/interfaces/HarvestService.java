@@ -25,7 +25,7 @@ public interface HarvestService {
      * Bilan économique de la parcelle : produit, charges, marge, rendement.
      *
      * <p>Entièrement recalculé à la demande depuis les récoltes, les
-     * interventions et la surface de la culture — rien n'est stocké, un total
+     * interventions et la surface de la culture, rien n'est stocké, un total
      * mis en cache divergeant dès la première correction de saisie.
      *
      * <p>La réponse porte sa propre réserve : la mise en regard du taux de suivi
@@ -40,7 +40,7 @@ public interface HarvestService {
      *
      * <p>C'est la comparaison qui informe, pas le chiffre isolé : savoir qu'une
      * parcelle dégage 180 000 F de marge ne dit rien tant qu'on ignore ce que
-     * font les autres. Les résultats sont triés par marge à l'hectare — le seul
+     * font les autres. Les résultats sont triés par marge à l'hectare, le seul
      * critère comparable entre surfaces différentes.
      *
      * @param userId propriétaire ; le cloisonnement s'applique par-dessus

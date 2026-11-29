@@ -41,7 +41,7 @@ public class CropClosureRequest {
      * prévision en la présentant comme un fait. Le jour de saisie est approximatif mais
      * vrai ; la date prévue serait précise et fausse.
      *
-     * <p>Refusée si elle précède la plantation, ou si elle est dans le futur — une
+     * <p>Refusée si elle précède la plantation, ou si elle est dans le futur, une
      * campagne se clôt quand elle est finie, pas quand on prévoit qu'elle le sera.
      */
     private LocalDate actualEndDate;

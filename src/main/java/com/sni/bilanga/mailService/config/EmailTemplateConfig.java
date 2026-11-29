@@ -14,7 +14,7 @@ import org.thymeleaf.templateresolver.ITemplateResolver;
  * <p>{@code MicrosoftGraphMailProperties} a été retiré : la configuration Graph vit
  * désormais dans {@code BilangaProperties.Email.Graph}, avec le reste des réglages du
  * projet. Deux classes de configuration pour un même réglage est exactement la dérive que
- * le passage à {@code BilangaProperties} avait corrigée — une clé écrite dans le fichier
+ * le passage à {@code BilangaProperties} avait corrigée, une clé écrite dans le fichier
  * ne se liait pas à celle que le code lisait, et le réglage était ignoré en silence.
  */
 @Configuration

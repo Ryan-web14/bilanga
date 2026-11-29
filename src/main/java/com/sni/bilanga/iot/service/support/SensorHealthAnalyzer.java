@@ -26,7 +26,7 @@ import java.util.function.Function;
  * n'attrape que l'absurde : un pH de 22, une humidité de 130 %. Or une sonde qui
  * tombe en panne renvoie rarement une valeur absurde. Le plus souvent elle se
  * fige sur sa dernière lecture, elle dérive lentement à mesure que l'électrode
- * s'encrasse, ou elle décroche de ses voisines — en restant tout du long dans
+ * s'encrasse, ou elle décroche de ses voisines, en restant tout du long dans
  * des valeurs parfaitement crédibles.
  *
  * <p><strong>Pourquoi c'est le point le plus important du système.</strong> Un
@@ -34,17 +34,17 @@ import java.util.function.Function;
  * avec exactement la même assurance qu'un diagnostic juste. La confiance du
  * modèle mesure la certitude de la prédiction ; elle ne dit rien de la fiabilité
  * de la mesure qui l'a nourrie. C'est le seul angle mort qui puisse produire un
- * conseil <em>nuisible</em> — irriguer un sol déjà saturé parce que la sonde
+ * conseil <em>nuisible</em>, irriguer un sol déjà saturé parce que la sonde
  * d'humidité est bloquée à 20 %.
  *
  * <p><strong>Trois règles, par ordre de gravité.</strong>
  * <ol>
- *   <li><em>Valeur figée</em> — la même valeur exacte sur N relevés consécutifs.
+ *   <li><em>Valeur figée</em>, la même valeur exacte sur N relevés consécutifs.
  *       Un sol vivant ne produit pas deux fois la même décimale ; c'est la
  *       signature d'une sonde bloquée. Verdict : défaillante.</li>
- *   <li><em>Décrochage</em> — écart massif à la médiane des boîtiers voisins de
+ *   <li><em>Décrochage</em>, écart massif à la médiane des boîtiers voisins de
  *       la même parcelle. Verdict : défaillante.</li>
- *   <li><em>Dérive</em> — écart modéré mais net à cette même médiane. Verdict :
+ *   <li><em>Dérive</em>, écart modéré mais net à cette même médiane. Verdict :
  *       suspecte, sans inhiber le diagnostic.</li>
  * </ol>
  *
@@ -120,7 +120,7 @@ public class SensorHealthAnalyzer {
      *
      * <p>Ne lève jamais : l'appelant est le chemin d'ingestion, et un défaut
      * d'analyse ne doit en aucun cas coûter un relevé. Faute de données
-     * suffisantes, le verdict est {@code SAINE} — on ne déclare pas une panne
+     * suffisantes, le verdict est {@code SAINE}, on ne déclare pas une panne
      * sur une absence d'information.
      */
     public Verdict analyze(IotDevice device) {
@@ -147,7 +147,7 @@ public class SensorHealthAnalyzer {
     }
 
     // ============================================================
-    // Règle 1 — valeur figée
+    // Règle 1, valeur figée
     // ============================================================
 
     /**
@@ -206,7 +206,7 @@ public class SensorHealthAnalyzer {
     }
 
     // ============================================================
-    // Règles 2 et 3 — décrochage et dérive
+    // Règles 2 et 3, décrochage et dérive
     // ============================================================
 
     /**
@@ -304,8 +304,8 @@ public class SensorHealthAnalyzer {
      *
      * <p>L'étendue observée chez les voisins dit combien la mesure varie
      * naturellement sur cette parcelle : c'est la bonne unité pour juger si un
-     * écart est anormal. Quand les voisins sont tous d'accord — étendue
-     * quasi nulle — on retombe sur la valeur de référence, faute de mieux, et
+     * écart est anormal. Quand les voisins sont tous d'accord, étendue
+     * quasi nulle, on retombe sur la valeur de référence, faute de mieux, et
      * sur 1 en dernier recours pour ne jamais diviser par zéro.
      */
     private double amplitude(List<SensorReading> peers,
