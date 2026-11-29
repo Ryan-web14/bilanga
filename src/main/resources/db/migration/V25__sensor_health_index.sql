@@ -1,5 +1,5 @@
 -- ============================================================
--- V25, index composite pour l'analyse de santé des sondes
+-- V25 — index composite pour l'analyse de santé des sondes
 --
 -- Le constat qui la motive. « Aucun index sur sensor_readings(device_id, …) »
 -- était FAUX : idx_readings_device existe depuis la V5. Ce qui manque est le
@@ -11,7 +11,7 @@
 -- décroissant, prendre les N premiers.
 --
 -- Avec le seul index sur (device_id), PostgreSQL sait trouver les lignes du
--- boîtier, puis doit les RAPPORTER TOUTES pour les trier. Sur un boîtier qui
+-- boîtier — puis doit les RAPPORTER TOUTES pour les trier. Sur un boîtier qui
 -- émet toutes les cinq minutes, cela fait quelques milliers de lignes lues et
 -- triées à chaque relevé reçu, pour n'en garder que six. Le coût croît avec
 -- l'historique, ce qui est le pire profil : le système ralentit à mesure qu'il
@@ -34,7 +34,7 @@ COMMENT ON INDEX idx_readings_device_date IS
     'l''historique du boîtier pour n''en garder que les derniers relevés.';
 
 -- L'index simple de la V5 devient redondant : (device_id, recorded_at) le
--- couvre pour toute requête qui ne filtre que sur device_id, un index
+-- couvre pour toute requête qui ne filtre que sur device_id — un index
 -- composite sert aussi de préfixe. Il n'est PAS supprimé ici : une suppression
 -- d'index est irréversible sans reconstruction (coûteuse sur une grosse table),
 -- et le gain d'espace ne justifie pas le risque. À traiter séparément si la

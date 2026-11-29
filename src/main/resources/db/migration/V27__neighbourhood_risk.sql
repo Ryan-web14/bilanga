@@ -1,12 +1,12 @@
 -- ============================================================
--- V27, risque de voisinage : le huitième moteur
+-- V27 — risque de voisinage : le huitième moteur
 --
 -- CE QUE CETTE MIGRATION FAIT, ET POURQUOI ELLE EST INDISPENSABLE
 --
 -- Elle étend chk_recommendations_type à 'VOISINAGE'. C'est LE piège du projet,
 -- et il a déjà failli coûter cher au rang 6 : la contrainte de la V11 énumérait
 -- les moteurs d'alors, et la première recommandation météo aurait fait échouer
--- son insertion. Or cette insertion survient AU CŒUR DU DIAGNOSTIC, l'échec
+-- son insertion. Or cette insertion survient AU CŒUR DU DIAGNOSTIC — l'échec
 -- aurait donc fait perdre le diagnostic entier, pour un type de conseil non
 -- déclaré. La V20 avait dû reprendre la contrainte ; la V27 fait de même.
 --
@@ -16,13 +16,13 @@
 -- été écartée : les deux ne se lisent pas de la même façon, et l'exploitant doit
 -- pouvoir les distinguer.
 --
---   · 'RISQUE'   , VOS mesures réunissent les conditions d'apparition. C'est
+--   · 'RISQUE'    — VOS mesures réunissent les conditions d'apparition. C'est
 --                   observable sur votre parcelle, vérifiable par vous.
---   · 'VOISINAGE', une maladie a été DÉTECTÉE CHEZ UN VOISIN. Rien n'est
+--   · 'VOISINAGE' — une maladie a été DÉTECTÉE CHEZ UN VOISIN. Rien n'est
 --                   observable chez vous, et c'est justement l'intérêt : le
 --                   conseil est préventif.
 --
--- Les confondre produirait un conseil incompréhensible, « conditions favorables
+-- Les confondre produirait un conseil incompréhensible — « conditions favorables
 -- au mildiou » alors que les mesures locales ne le disent pas. L'exploitant
 -- chercherait l'erreur dans ses sondes.
 --
@@ -63,8 +63,8 @@ ALTER TABLE recommendations ADD CONSTRAINT chk_recommendations_type
 --
 -- La requête filtre sur plot_id ∈ (voisins), diagnosed_at récent, et result
 -- différent de NORMAL. idx_diagnostics_plot_date (V5) couvre les deux premiers
--- critères ; le troisième est sélectif dans le bon sens, la plupart des
--- diagnostics SONT normaux, ce qui en fait un bon candidat pour un index
+-- critères ; le troisième est sélectif dans le bon sens — la plupart des
+-- diagnostics SONT normaux — ce qui en fait un bon candidat pour un index
 -- partiel.
 -- ------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_diagnostics_abnormal_recent

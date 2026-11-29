@@ -1,5 +1,5 @@
 -- ============================================================
--- V10, Seuils agronomiques par stade de croissance
+-- V10 — Seuils agronomiques par stade de croissance
 --
 -- Les seuils de crop_requirement valent pour la culture en général. Or les
 -- besoins d'une plante varient fortement au cours de son cycle : une tomate

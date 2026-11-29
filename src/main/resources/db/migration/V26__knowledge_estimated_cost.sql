@@ -1,5 +1,5 @@
 -- ============================================================
--- V26, coût estimé porté par la base de connaissance
+-- V26 — coût estimé porté par la base de connaissance
 --
 -- LE DÉFAUT CORRIGÉ (A11). recommendations.estimated_cost existe depuis la V16
 -- et RecommendationResponse l'expose au frontend. Mais AUCUNE source ne la
@@ -8,14 +8,14 @@
 -- Ce n'est pas une simple omission. C'est une promesse faite au frontend et non
 -- tenue : Rolle voit le champ dans le contrat, prévoit une colonne « coût
 -- estimé » dans son tableau de conseils, et n'obtient jamais de valeur. Il en
--- conclut soit que la donnée n'est pas saisie, soit que le backend est cassé -
+-- conclut soit que la donnée n'est pas saisie, soit que le backend est cassé —
 -- deux mauvaises réponses. Une capacité annoncée mais inerte est plus coûteuse
 -- qu'une capacité absente.
 --
 -- POURQUOI LE COÛT APPARTIENT À LA RÈGLE, ET NON AU CONSEIL. Le conseil est
 -- produit à la volée par le moteur ; la règle, elle, est pilotable par API
 -- (/knowledge/rules). Poser le coût sur la règle permet à l'agronome de le
--- renseigner une fois, « un traitement cuivrique coûte environ 32 000 XAF/ha » -
+-- renseigner une fois — « un traitement cuivrique coûte environ 32 000 XAF/ha » —
 -- et à tous les conseils qui en découlent de le porter, sans code ni
 -- redéploiement.
 --
@@ -26,7 +26,7 @@
 --
 -- POURQUOI NUMERIC ET NON DOUBLE. C'est de l'argent. Un double introduit des
 -- erreurs de représentation qui, additionnées sur une campagne, produisent des
--- totaux qui ne se recoupent pas, et personne ne sait alors lequel croire.
+-- totaux qui ne se recoupent pas — et personne ne sait alors lequel croire.
 -- NUMERIC(14,2) suit exactement le choix fait en V16 sur recommendations.
 -- ============================================================
 
@@ -45,7 +45,7 @@ COMMENT ON COLUMN disease_knowledge.estimated_cost IS
     'Coût indicatif du traitement, en devise locale PAR HECTARE. Même contrat '
     'que knowledge_rules.estimated_cost.';
 
--- Un coût négatif n'existe pas ; zéro est licite, certaines actions
+-- Un coût négatif n'existe pas ; zéro est licite — certaines actions
 -- (aération, binage manuel) ne coûtent que du temps, et le distinguer de
 -- « non renseigné » est précisément l'intérêt d'accepter zéro.
 ALTER TABLE knowledge_rules
@@ -72,6 +72,6 @@ ALTER TABLE disease_knowledge
 --
 -- Le champ reste donc null jusqu'à ce qu'un agronome ou un fournisseur local
 -- fournisse des valeurs sourcées. La différence avec l'état antérieur est que
--- la donnée est désormais SAISISSABLE, par PUT /knowledge/rules/{id}, au lieu
+-- la donnée est désormais SAISISSABLE — par PUT /knowledge/rules/{id} — au lieu
 -- d'être impossible à renseigner.
 -- ============================================================

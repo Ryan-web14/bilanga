@@ -1,10 +1,10 @@
 -- ============================================================
--- V13, Cycle de vie complet des alertes
+-- V13 — Cycle de vie complet des alertes
 --
 -- Jusqu'ici une alerte ne se refermait que si un humain la résolvait à la main.
 -- Rien ne la fermait quand la situation redevenait normale : les alertes
 -- s'accumulaient en statut NOUVELLE, et overallStatus restait bloqué sur
--- ALERTE / CRITIQUE indéfiniment, au point de rendre le tableau de bord
+-- ALERTE / CRITIQUE indéfiniment — au point de rendre le tableau de bord
 -- inutilisable au bout de quelques jours.
 --
 -- Trois colonnes suffisent à corriger cela sans introduire d'ordonnanceur :

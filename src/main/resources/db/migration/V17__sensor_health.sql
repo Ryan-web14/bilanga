@@ -1,10 +1,10 @@
 -- ============================================================
--- V17, Santé des sondes
+-- V17 — Santé des sondes
 --
 -- Le contrôle de plausibilité (PlausibilityChecker) n'attrape que l'absurde :
 -- pH 22, humidité 130 %. Or une sonde qui tombe en panne renvoie rarement une
 -- valeur absurde. Elle se fige, elle dérive lentement, ou elle décroche de ses
--- voisines, en restant tout du long dans les bornes physiques.
+-- voisines — en restant tout du long dans les bornes physiques.
 --
 -- C'est le seul angle mort du système qui puisse produire un conseil NUISIBLE.
 -- Un diagnostic fondé sur une sonde qui dérive est faux, et il est présenté
@@ -19,7 +19,7 @@
 -- ============================================================
 
 -- ------------------------------------------------------------
--- 1. iot_devices, verdict de santé
+-- 1. iot_devices — verdict de santé
 -- ------------------------------------------------------------
 ALTER TABLE iot_devices ADD COLUMN IF NOT EXISTS sensor_health            VARCHAR(20) DEFAULT 'SAINE';
 ALTER TABLE iot_devices ADD COLUMN IF NOT EXISTS sensor_health_reason     VARCHAR(300);
@@ -37,7 +37,7 @@ CREATE INDEX IF NOT EXISTS idx_devices_sensor_health
     ON iot_devices (sensor_health) WHERE sensor_health <> 'SAINE';
 
 -- ------------------------------------------------------------
--- 2. alerts, nature de l'alerte
+-- 2. alerts — nature de l'alerte
 --
 -- Une panne de matériel n'est pas un conseil de culture. Les confondre revient
 -- à noyer l'un dans l'autre : l'exploitant filtre les alertes agronomiques, le

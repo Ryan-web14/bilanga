@@ -1,10 +1,10 @@
 -- ============================================================
--- V21, Récoltes et économie de la parcelle
+-- V21 — Récoltes et économie de la parcelle
 --
 -- Le système dit ce qu'il faut faire. Il ne dit pas si cela a rapporté.
 --
 -- C'est ce qui manque pour QUANTIFIER l'apport de la plateforme au lieu de le
--- postuler, et une évaluation chiffrée vaut mieux qu'une démonstration
+-- postuler — et une évaluation chiffrée vaut mieux qu'une démonstration
 -- fonctionnelle. Avec les coûts déjà portés par `interventions` (V19) et la
 -- surface plantée portée par `crops` (V16), cette table complète le triangle :
 -- produit brut, charges, marge.

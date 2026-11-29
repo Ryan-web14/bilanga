@@ -1,5 +1,5 @@
 -- ============================================================
--- V23, Complément de la V22
+-- V23 — Complément de la V22
 --
 -- POURQUOI CETTE MIGRATION EXISTE. La V22 a été écrite en trois passes au cours
 -- d'une même séance (coopérative → exploitation seule → organisation complète),
@@ -7,7 +7,7 @@
 -- ensuite changé, d'où le refus de Flyway : « checksum mismatch for version 22 ».
 --
 -- C'est exactement la règle « ne jamais éditer une migration appliquée », et
--- elle a été enfreinte. La réparation se fait ici, pas en retouchant la V22 -
+-- elle a été enfreinte. La réparation se fait ici, pas en retouchant la V22 —
 -- une migration appliquée ailleurs ne doit plus bouger.
 --
 -- CE QUI MANQUAIT, par rapport à V22__organization.sql :
@@ -18,7 +18,7 @@
 --
 -- ⚠️ TOUT EST CONDITIONNEL. Sur une base NEUVE, la V22 crée déjà ces objets et
 -- cette migration ne fait rien. Sur la base de développement, elle comble le
--- trou. Les deux chemins convergent vers le même schéma, c'est la condition
+-- trou. Les deux chemins convergent vers le même schéma — c'est la condition
 -- pour que ce rattrapage ne devienne pas lui-même une source de divergence.
 -- ============================================================
 
@@ -38,7 +38,7 @@ ALTER TABLE farms ADD COLUMN IF NOT EXISTS contact_phone VARCHAR(30);
 -- simultanées liraient le même total et produiraient le même code, que l'index
 -- unique rejetterait ensuite.
 --
--- Sans elles, nextval() lève une erreur SQL et la création échoue, non pas au
+-- Sans elles, nextval() lève une erreur SQL et la création échoue — non pas au
 -- démarrage, mais à la première coopérative créée, ce qui est plus difficile à
 -- rattacher à sa cause.
 -- ------------------------------------------------------------
@@ -48,7 +48,7 @@ CREATE SEQUENCE IF NOT EXISTS farm_code_seq        START WITH 1 INCREMENT BY 1;
 -- ------------------------------------------------------------
 -- 3. Index sur le propriétaire de référence
 --
--- « Quelles exploitations cette personne possède-t-elle ? », le filtre
+-- « Quelles exploitations cette personne possède-t-elle ? » — le filtre
 -- ownerId de la recherche d'exploitations.
 -- ------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_farms_owner

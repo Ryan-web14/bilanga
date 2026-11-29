@@ -1,11 +1,11 @@
 -- ============================================================
--- V18, Acheminement réel des notifications
+-- V18 — Acheminement réel des notifications
 --
 -- La V15 a posé l'outbox, la reprise et l'accroche au commit. Il y manquait
 -- deux choses sans lesquelles rien ne sort du serveur :
 --
 --   1. UN DESTINATAIRE. La colonne notification_outbox.recipient existe depuis
---      la V15 et n'a jamais été renseignée, pour cause : aucune table ne porte
+--      la V15 et n'a jamais été renseignée — pour cause : aucune table ne porte
 --      de numéro de téléphone. Le seul canal implémenté (LOG) n'en avait pas
 --      besoin, ce qui a masqué le manque.
 --   2. DES PRÉFÉRENCES. Notifier tout le monde de la même façon revient à ne
@@ -19,7 +19,7 @@
 -- ============================================================
 
 -- ------------------------------------------------------------
--- 1. users, le numéro, qui n'existait nulle part
+-- 1. users — le numéro, qui n'existait nulle part
 -- ------------------------------------------------------------
 ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(30);
 
@@ -29,7 +29,7 @@ CREATE INDEX IF NOT EXISTS idx_users_phone
     ON users (phone) WHERE phone IS NOT NULL;
 
 -- ------------------------------------------------------------
--- 2. notification_preference, à qui, par quoi, à quelle heure
+-- 2. notification_preference — à qui, par quoi, à quelle heure
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS notification_preference (
     id              BIGINT PRIMARY KEY,
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS notification_preference (
 );
 
 -- ------------------------------------------------------------
--- 3. notification_outbox, report et regroupement
+-- 3. notification_outbox — report et regroupement
 -- ------------------------------------------------------------
 
 -- Empreinte de regroupement : cinq alertes en dix minutes doivent faire un
@@ -99,7 +99,7 @@ CREATE INDEX IF NOT EXISTS idx_notification_outbox_group
 -- Elle datait de la V15, quand une alerte donnait au plus un envoi par canal.
 -- Le regroupement change cela : une même alerte peut être portée par un message
 -- groupé puis, si elle se répète après acquittement, par un second envoi. La
--- déduplication est désormais du ressort de group_key, qui la traite mieux -
+-- déduplication est désormais du ressort de group_key, qui la traite mieux —
 -- elle couvre plusieurs alertes, là où l'index ne couvrait qu'une.
 -- ------------------------------------------------------------
 DROP INDEX IF EXISTS uq_notification_alert_channel;
