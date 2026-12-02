@@ -254,8 +254,8 @@ sinon NORMAL. Endpoints : `GET /overview/plots`, `GET /overview/plots/{plotId}`.
   absent** → exécution **synchrone** de fait.
 - `SettingsAuditLogs` : flux d'audit de configuration séparé (`setting_audit_logs`).
 - `UserSession` (`user_sessions`) : cycle de vie des sessions (crée access+refresh JWT, hashe
-  le refresh, parse le device via `ua_parser`, IP via `X-Forwarded-For`). Code GeoIP MaxMind
-  commenté. Lit `AdminAuditController` / `AdminSettingsAuditController` (GET paginés).
+  le refresh, parse le device via `ua_parser`, IP via `X-Forwarded-For`). La géolocalisation
+  par IP n'est pas implémentée. Lit `AdminAuditController` / `AdminSettingsAuditController` (GET paginés).
 
 ### 7.4 Idempotency (AOP)
 - `@Idempotent(operation, requestBodyArgIndex=0, keyHeader="Idempotency-Key", required=false)`

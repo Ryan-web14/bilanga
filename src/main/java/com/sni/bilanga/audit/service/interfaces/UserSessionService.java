@@ -1,7 +1,6 @@
 package com.sni.bilanga.audit.service.interfaces;
 
 
-
 import com.sni.bilanga.audit.dto.response.UserSessionResponse;
 import com.sni.bilanga.audit.dto.response.UserSessionToken;
 import com.sni.bilanga.audit.model.UserSession;
@@ -39,7 +38,5 @@ public interface UserSessionService {
     UserSession getSessionByTokenService(String token);
     boolean isSessionValid(String token);
     boolean isSessionRevoked(String sessionId);
-    //List<UserSessionResponse> getAllSessionsByUser(Users user);
-    //List<UserSessionResponse> getAllSessionsByIp(String ip);
 
 }

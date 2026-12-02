@@ -277,44 +277,6 @@ public class UserSessionServiceImpl implements UserSessionService {
         return request.getRemoteAddr();
     }
 
-//    private String getLocationByIp(String clientIp) {
-//        DatabaseReader reader = null;
-//
-//        try {
-//            File db = new File("C:/java-project/ohada-bokati/addon-resources/GeoLite2-City_20251125");
-//
-//            reader = new DatabaseReader.Builder(db)
-//                    .withCache(new CHMCache())
-//                    .build();
-//
-//            InetAddress ipAddress = InetAddress.getByName(clientIp);
-//            CityResponse cityResponse = reader.city(ipAddress);
-//
-//            Country country = cityResponse.country();
-//
-//            String isoCode = country.isoCode();
-//            String countryName = country.name();
-//            String city = cityResponse.city().name();
-//
-//            Double latitude = cityResponse.location().latitude();
-//            Double longitude = cityResponse.location().longitude();
-//
-//            return city + ", " + countryName + ", " + isoCode + ", " + latitude + ", " + longitude;
-//
-//        } catch (Exception e) {
-//            log.error("Error getting location by ip: {}", e.getMessage());
-//        } finally {
-//            if (reader != null) {
-//                try {
-//                    reader.close();
-//                } catch (Exception e) {
-//                    log.error("Error closing database reader: {}", e.getMessage());
-//                }
-//            }
-//        }
-//
-//        return "no location";
-//    }
 //
     private UUID extractSessionId(String token) {
         try {

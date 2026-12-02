@@ -117,11 +117,8 @@ public class PasswordResetServiceImpl implements PasswordResetService {
         log.info("Password successfully reset for user: {} (triggered by: {})",
                 userEmail, triggeredBy != null ? triggeredBy : "self");
 
-        // Fire async notifications after commit · non-blocking, no thread held
-//        runAfterCommit(() -> {
-//            notifier.sendPasswordChangedConfirmation(userEmail);
-//            notifier.notifyAdminResetCompleted(triggeredBy, userEmail);
-//        });
+        // Les notifications par courriel sont desactivees : le code de
+        // reinitialisation revient dans la reponse de l'API.
     }
 
     private void runAfterCommit(Runnable task) {

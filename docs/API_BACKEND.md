@@ -955,7 +955,7 @@ docker compose up -d postgres  # base de dev (port 55820)
 | Réglages MinIO, outbox/document workers, rate-limits mobile-money dans `.env` | idem |
 | `AdminApiAuthorizationManager` mappe `BILLING`, `PAYMENT`, `KYC`, `DOCUMENTS` | Modules **inexistants** côté métier |
 | `diagnosis/dto/response/SoilPrediction` et `VisionPrediction` | **Doublons morts** : utiliser ceux de `client/dto/response` |
-| Code GeoIP MaxMind dans `UserSessionServiceImpl` | Commenté |
+| Géolocalisation par IP dans `UserSessionServiceImpl` | Non implémentée |
 | Envoi d'e-mails | **Commenté** : les codes OTT et de réinitialisation reviennent dans la réponse API |
 
 ### 13.2 Sécurité, posture actuelle

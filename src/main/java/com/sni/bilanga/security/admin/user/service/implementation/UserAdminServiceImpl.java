@@ -49,7 +49,6 @@ public class UserAdminServiceImpl implements UserAdminService {
     private final UserRepository userRepository;
     private final RoleUserService roleUserService;
     private final RoleUserRepository roleUserRepository;
-    //private final DefaultEmailSender emailSender;
     private final PasswordResetService passwordResetService;
 
 
@@ -286,7 +285,6 @@ public class UserAdminServiceImpl implements UserAdminService {
         Runnable task = () -> {
             try {
                 String html = buildAdminWelcomeEmail(user, roleNames);
-                //emailSender.sendHtmlEmail(user.getEmail(), "Votre accès administrateur Bilanga", html);
             } catch (MessagingException ex) {
                 log.warn("Unable to send admin user creation email to {}", user.getEmail(), ex);
             }

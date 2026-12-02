@@ -1,7 +1,6 @@
 package com.sni.bilanga.security.admin.user.service.implementation;
 
 
-
 import com.sni.bilanga.config.properties.AppProperties;
 import com.sni.bilanga.exception.customs.BadRequestException;
 import com.sni.bilanga.exception.customs.ResourceAlreadyExistException;
@@ -255,7 +254,6 @@ public class UserServiceImpl implements UserService {
         Users user = userRepo.findByEmail(email).orElseThrow(
                 () -> new ResourceNotFoundException("User with email " + email + " not found"));
         user.setLastLogin(LocalDateTime.now());
-        //userRepo.save(user);
     }
 
     @Override
@@ -264,7 +262,6 @@ public class UserServiceImpl implements UserService {
         userRepo.findByEmailIgnoreCase(email).ifPresent(user -> {
             user.setFailedLoginAttempts(0);
             user.setLastLogin(LocalDateTime.now());
-            //userRepo.save(user);
         });
     }
 
@@ -279,10 +276,8 @@ public class UserServiceImpl implements UserService {
                 user.setIsAccountLocked(true);
                 log.warn("User {} locked after {} failed login attempts", email, nextFailures);
             }
-           // userRepo.save(user);
         });
     }
-
 
 
     @Override

@@ -40,7 +40,5 @@ public interface UserService {
 
     //TODO implement later
     // Search and filter
-//    List<UserResponse> searchUsers(String keyword);
-//    List<UserResponse> filterUsersByRole(Long roleId);
 //    List<UserResponse> filterUsersByStatus(UserStatus)
 }
